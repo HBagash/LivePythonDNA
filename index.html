@@ -1,0 +1,2555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Basics — Do Now Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:   #3b82f6;
+      --blue-d: #1d4ed8;
+      --green:  #22c55e;
+      --red:    #ef4444;
+      --bg:     #f0f4ff;
+      --card:   #ffffff;
+      --border: #e2e8f0;
+      --text:   #1e293b;
+      --muted:  #64748b;
+      --radius: 12px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ─────────────────────────────────── */
+    header {
+      background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+      color: white;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 12px rgba(29,78,216,.25);
+    }
+    header .icon { font-size: 2rem; }
+    header h1 { font-size: 1.5rem; font-weight: 700; }
+    header p  { font-size: 0.9rem; opacity: .85; margin-top: 2px; }
+    header .student-tag {
+      margin-left: auto;
+      background: rgba(255,255,255,.18);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+
+    /* ── Layout ──────────────────────────────────── */
+    main {
+      max-width: 820px;
+      margin: 32px auto;
+      padding: 0 16px 64px;
+    }
+
+    /* ── Progress bar ────────────────────────────── */
+    #progress-bar-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    #progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #60a5fa);
+      width: 0%;
+      transition: width .4s ease;
+      border-radius: 999px;
+    }
+    #progress-label {
+      text-align: right;
+      font-size: .8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    /* ── Question cards ──────────────────────────── */
+    .question-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 30px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.05);
+      transition: border-color .2s;
+    }
+    .question-card.answered { border-color: var(--blue); }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 13px;
+      flex-wrap: wrap;
+    }
+    .q-num {
+      background: var(--blue);
+      color: white;
+      font-size: .72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .q-topic {
+      font-size: .72rem;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .q-type-badge {
+      font-size: .72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .q-type-badge.mc   { background: #ede9fe; color: #6d28d9; }
+    .q-type-badge.tf   { background: #fff7ed; color: #c2410c; }
+    .q-type-badge.fill { background: #ecfdf5; color: #065f46; }
+
+    .q-text {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+    .q-text code, .option span code, .fill-hint code {
+      background: #f1f5f9;
+      border: 1px solid #dde4ed;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: .88em;
+      color: #0f172a;
+    }
+    .q-text pre {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-top: 10px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: .88rem;
+      color: #0f172a;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    /* ── Multiple Choice ─────────────────────────── */
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 16px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all .15s;
+      user-select: none;
+    }
+    .option:hover { border-color: var(--blue); background: #eff6ff; }
+    .option-letter {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .8rem; font-weight: 700;
+      flex-shrink: 0;
+      transition: all .15s;
+      color: var(--muted);
+    }
+    .option span { font-size: .95rem; }
+    .option.selected { border-color: var(--blue); background: #eff6ff; }
+    .option.selected .option-letter { background: var(--blue); border-color: var(--blue); color: white; }
+
+    /* ── True / False ────────────────────────────── */
+    .tf-options {
+      display: flex;
+      gap: 14px;
+    }
+    .tf-btn {
+      flex: 1;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      cursor: pointer;
+      transition: all .15s;
+      color: var(--muted);
+    }
+    .tf-btn:hover { background: #f8fafc; }
+    .tf-btn.tf-true.selected  { border-color: var(--green); background: #f0fdf4; color: #15803d; }
+    .tf-btn.tf-false.selected { border-color: var(--red);   background: #fef2f2; color: #b91c1c; }
+    .tf-btn.tf-true:not(.selected):hover  { border-color: var(--green); }
+    .tf-btn.tf-false:not(.selected):hover { border-color: var(--red); }
+
+    /* ── Fill in the Blank ───────────────────────── */
+    .fill-wrap { display: flex; flex-direction: column; gap: 8px; }
+    .fill-hint { font-size: .82rem; color: var(--muted); }
+    .fill-input {
+      padding: 11px 14px;
+      font-size: .97rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color .2s;
+      font-family: inherit;
+      width: 100%;
+      max-width: 340px;
+    }
+    .fill-input:focus { border-color: var(--blue); }
+
+    /* ── Submit section ───────────────────────────── */
+    #submit-section {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    #submit-note { font-size: .82rem; color: var(--muted); text-align: center; }
+    #btn-submit {
+      padding: 14px 52px;
+      background: var(--green);
+      color: white;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(34,197,94,.35);
+      transition: all .2s;
+    }
+    #btn-submit:hover { background: #16a34a; transform: translateY(-1px); }
+    #btn-submit:active { transform: translateY(0); }
+    #btn-submit:disabled { background: #94a3b8; box-shadow: none; transform: none; cursor: default; }
+
+    /* ── Modal (name prompt + admin) ──────────────── */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(15, 23, 42, .65);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 32px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0,0,0,.25);
+    }
+    .modal h2 { font-size: 1.3rem; margin-bottom: 6px; color: var(--blue-d); }
+    .modal p  { font-size: .9rem; color: var(--muted); margin-bottom: 18px; }
+    .modal input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color .2s;
+      font-family: inherit;
+      margin-bottom: 14px;
+    }
+    .modal input:focus { border-color: var(--blue); }
+    .modal-label { display: block; font-size: .82rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .modal-label + input { margin-bottom: 12px; }
+    .modal button {
+      width: 100%;
+      padding: 12px;
+      background: var(--blue);
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .modal button:hover { background: var(--blue-d); }
+    .modal .err { color: var(--red); font-size: .82rem; margin-top: -6px; margin-bottom: 10px; min-height: 1em; }
+
+    /* ── Admin Panel ──────────────────────────────── */
+    #admin-panel {
+      position: fixed; inset: 0;
+      background: rgba(240, 244, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 999;
+      overflow-y: auto;
+      padding: 24px;
+    }
+    .admin-header {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1200px; margin: 0 auto 20px;
+      padding: 18px 24px;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: white;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.15), 0 8px 10px -6px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .admin-header h2 { font-size: 1.25rem; }
+    .admin-header .actions { display: flex; gap: 8px; }
+    .admin-header button {
+      padding: 8px 14px;
+      background: rgba(255,255,255,.15);
+      color: white;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+    .admin-header button:hover { background: rgba(255,255,255,.25); }
+    .admin-header button.danger { background: rgba(239,68,68,.2); border-color: rgba(239,68,68,.5); }
+
+    .admin-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.025);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+    }
+    .stat-card .label { font-size: .8rem; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .5px; font-weight: 600; }
+    .stat-card .value { font-size: 2rem; font-weight: 700; color: var(--blue-d); letter-spacing: -0.5px; }
+    .stat-card .sub   { font-size: .8rem; color: var(--muted); margin-top: 4px; }
+
+    .admin-section {
+      max-width: 1200px;
+      margin: 0 auto 20px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      transition: box-shadow 0.2s ease;
+    }
+    .admin-section:hover {
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    }
+    .admin-section h3 { font-size: 1.05rem; margin-bottom: 14px; color: var(--text); }
+
+    .topic-row {
+      display: grid;
+      grid-template-columns: 160px 1fr 80px;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: .9rem;
+    }
+    .topic-bar-wrap {
+      background: #f1f5f9;
+      height: 22px;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+    .topic-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--red) 0%, #f59e0b 50%, var(--green) 100%);
+      transition: width .4s ease;
+    }
+    .topic-pct { font-weight: 600; text-align: right; }
+
+    table.submissions {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+    }
+    table.submissions th, table.submissions td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    table.submissions th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: .72rem;
+      letter-spacing: .5px;
+    }
+    table.submissions tbody tr:hover { background: #f8fafc; }
+    .score-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .78rem;
+    }
+    .score-pill.good { background: #dcfce7; color: #166534; }
+    .score-pill.mid  { background: #fef3c7; color: #92400e; }
+    .score-pill.bad  { background: #fee2e2; color: #991b1b; }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .firebase-status {
+      max-width: 1200px;
+      margin: 0 auto 20px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: .85rem;
+    }
+    .firebase-status.ok   { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .firebase-status.warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .firebase-status.err  { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* ── Admin v2: Action callout ─────────────────── */
+    .filter-group { display: inline-flex; background: rgba(255,255,255,.1); border-radius: 6px; overflow: hidden; margin-right: 4px; }
+    .filter-group button {
+      padding: 6px 12px; background: transparent; color: rgba(255,255,255,.7);
+      border: none; border-radius: 0; font-size: .82rem; font-weight: 600;
+    }
+    .filter-group button.active { background: rgba(255,255,255,.25); color: white; }
+    .filter-group button:hover { color: white; }
+
+    .action-callout {
+      max-width: 1200px;
+      margin: 0 auto 20px;
+      display: flex; gap: 18px; align-items: center;
+      padding: 22px 26px;
+      border-radius: var(--radius);
+      border-left: 6px solid;
+      box-shadow: 0 4px 15px -3px rgba(0,0,0,.08);
+      transition: transform 0.2s ease;
+    }
+    .action-callout:hover {
+      transform: translateY(-1px);
+    }
+    .action-callout.warn { background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%); border-left-color: #ea580c; }
+    .action-callout.good { background: linear-gradient(135deg, #f0fdf4 0%, #bbf7d0 100%); border-left-color: #15803d; }
+    .action-callout.info { background: linear-gradient(135deg, #eff6ff 0%, #bfdbfe 100%); border-left-color: var(--blue); }
+    .action-icon { font-size: 2.5rem; flex-shrink: 0; }
+    .action-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .action-detail { font-size: .92rem; color: #475569; line-height: 1.5; }
+
+    /* ── Side-by-side dashboard row ───────────────── */
+    .dashboard-row {
+      max-width: 1200px;
+      margin: 0 auto 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 800px) { .dashboard-row { grid-template-columns: 1fr; } }
+    .chart-card { margin: 0; }
+    .section-sub { font-size: .82rem; color: var(--muted); margin-bottom: 14px; margin-top: -8px; }
+
+    /* ── Topic / question bar charts ──────────────── */
+    .topic-chart { display: flex; flex-direction: column; gap: 8px; }
+    .topic-row-v2 {
+      display: grid;
+      grid-template-columns: 130px 1fr 70px;
+      gap: 12px;
+      align-items: center;
+    }
+    .topic-name { font-weight: 600; font-size: .9rem; }
+    .topic-bar-wrap-v2 {
+      background: #f1f5f9;
+      height: 26px;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      display: flex; align-items: center;
+    }
+    .topic-bar-wrap-v2.small { height: 22px; }
+    .topic-bar-v2 {
+      height: 100%;
+      transition: width .5s ease;
+      display: flex; align-items: center;
+      padding: 0 8px;
+      min-width: 4px;
+    }
+    .topic-bar-v2.good { background: linear-gradient(90deg, #22c55e, #16a34a); }
+    .topic-bar-v2.mid  { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+    .topic-bar-v2.bad  { background: linear-gradient(90deg, #f87171, #dc2626); }
+    .bar-label { color: white; font-weight: 700; font-size: .8rem; }
+    .bar-label-out { position: absolute; left: calc(var(--w, 0) + 8px); color: var(--text); font-weight: 700; font-size: .8rem; padding-left: 8px; }
+    .topic-count { font-size: .82rem; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* ── Question rows ─────────────────────────────── */
+    .q-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 200px 70px;
+      gap: 12px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .q-row:last-child { border-bottom: none; }
+    .q-meta-cell { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .q-num-mini { background: var(--blue); color: white; padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 700; }
+    .q-type-mini { font-size: .72rem; font-weight: 700; }
+    .q-topic-mini { font-size: .78rem; color: var(--muted); }
+    .q-text-mini { font-size: .85rem; color: #334155; line-height: 1.4; }
+
+    @media (max-width: 800px) {
+      .q-row { grid-template-columns: 1fr; gap: 6px; padding: 12px 0; }
+      .topic-row-v2 { grid-template-columns: 100px 1fr 60px; }
+    }
+
+    /* ── Intervention section ──────────────────────── */
+    .intervention-section { border: 2px solid #fecaca; background: linear-gradient(180deg, #fff 0%, #fef2f2 100%); }
+    .topic-chip {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+    .link-btn {
+      background: transparent;
+      color: var(--blue);
+      border: none;
+      cursor: pointer;
+      font-size: .82rem;
+      font-weight: 600;
+      padding: 4px 0;
+    }
+    .link-btn:hover { color: var(--blue-d); text-decoration: underline; }
+
+    /* ── Tab bar ──────────────────────────────────── */
+    .tab-bar {
+      max-width: 1200px;
+      margin: 0 auto 16px;
+      display: flex;
+      gap: 4px;
+      border-bottom: 2px solid var(--border);
+      padding: 0 4px;
+    }
+    .tab-btn {
+      padding: 10px 22px;
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      font-size: .95rem;
+      font-weight: 600;
+      margin-bottom: -2px;
+      transition: all .15s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--blue-d); border-bottom-color: var(--blue); }
+
+    /* ── Mini stats grid (detail tab) ─────────────── */
+    .mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .mini-stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .mini-stat span { color: var(--muted); font-size: .85rem; }
+    .mini-stat strong { color: var(--text); font-weight: 700; }
+
+    /* ── Class selector ───────────────────────────── */
+    .class-badge {
+      background: rgba(255,255,255,.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 600;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+    .class-selector-wrap {
+      max-width: 1200px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-wrap: wrap;
+    }
+    .class-selector-label {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .class-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .class-pill {
+      padding: 6px 14px;
+      background: #f1f5f9;
+      color: var(--text);
+      border: 2px solid transparent;
+      border-radius: 999px;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .class-pill:hover { background: #e2e8f0; }
+    .class-pill.active { background: var(--blue); color: white; border-color: var(--blue-d); }
+    .class-pill-count {
+      background: rgba(255,255,255,.3);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+    .class-pill:not(.active) .class-pill-count { background: rgba(0,0,0,.08); color: var(--muted); }
+
+    .class-tag-mini {
+      display: inline-block;
+      padding: 2px 8px;
+      background: #ede9fe;
+      color: #6d28d9;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    /* ── Active class bar ─────────────────────────── */
+    .active-class-bar {
+      max-width: 1200px;
+      margin: 0 auto 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .active-class-bar.set { background: linear-gradient(90deg, #f0fdf4 0%, #fff 60%); border-color: #86efac; }
+    .active-class-bar.unset { background: linear-gradient(90deg, #fff7ed 0%, #fff 60%); border-color: #fdba74; }
+    .active-class-info { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .active-class-label { font-size: .82rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+    .active-class-pill {
+      background: #15803d;
+      color: white;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: .92rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+    .active-class-none {
+      color: #c2410c;
+      font-weight: 700;
+      font-size: .9rem;
+    }
+    .active-class-hint { color: var(--muted); font-size: .82rem; }
+    .active-class-actions { display: flex; gap: 6px; }
+    .active-class-actions button {
+      padding: 6px 14px;
+      background: var(--blue);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+    .active-class-actions button:hover { background: var(--blue-d); }
+    .active-class-actions button.danger { background: #94a3b8; }
+    .active-class-actions button.danger:hover { background: #64748b; }
+
+    /* ── Delete row button ────────────────────────── */
+    .delete-btn {
+      background: transparent;
+      color: #dc2626;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: .85rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 6px;
+      opacity: .55;
+      transition: all .15s;
+    }
+    .delete-btn:hover { opacity: 1; background: #fee2e2; border-color: #fca5a5; }
+
+    /* ── Header toggle (active state) ─────────────── */
+    .admin-header button.btn-toggled {
+      background: rgba(34,197,94,.3);
+      border-color: rgba(134,239,172,.6);
+    }
+
+    /* ── Blank badge ──────────────────────────────── */
+    .blank-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: .7rem;
+      font-weight: 600;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* ════════════════════════════════════════════════
+       PDF REPORT — only visible during print()
+       ════════════════════════════════════════════════ */
+    #pdf-report { display: none; }
+
+    @media print {
+      /* Hide the live app, show only the PDF report */
+      body.printing > *:not(#pdf-report) { display: none !important; }
+      body.printing #pdf-report { display: block !important; }
+
+      @page { size: A4; margin: 14mm; }
+      body { background: white !important; }
+    }
+
+    /* PDF report layout (also visible if you toggle display in dev) */
+    #pdf-report {
+      background: white;
+      color: #1e293b;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.4;
+      max-width: 100%;
+    }
+    .pdf-page { padding: 0; }
+    .pdf-page-break { page-break-before: always; }
+
+    .pdf-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      border-bottom: 3px solid #1d4ed8;
+      padding-bottom: 12px; margin-bottom: 18px;
+    }
+    .pdf-header h1 { font-size: 14pt; font-weight: 700; color: #1d4ed8; margin: 0; }
+    .pdf-header h2 { font-size: 18pt; font-weight: 700; margin: 4px 0 0 0; color: #0f172a; }
+    .pdf-meta { text-align: right; font-size: 9.5pt; color: #475569; }
+    .pdf-meta-sub { font-size: 9pt; color: #94a3b8; margin-top: 2px; }
+
+    .pdf-stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .pdf-stat {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px 14px;
+      background: #f8fafc;
+    }
+    .pdf-stat-label { font-size: 8.5pt; color: #64748b; text-transform: uppercase; letter-spacing: .5px; font-weight: 600; }
+    .pdf-stat-value { font-size: 22pt; font-weight: 700; color: #1d4ed8; line-height: 1.1; margin-top: 2px; }
+    .pdf-stat-sub { font-size: 8.5pt; color: #94a3b8; margin-top: 2px; }
+
+    .pdf-section-h {
+      font-size: 12pt; font-weight: 700; color: #0f172a;
+      margin: 18px 0 10px 0; padding-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    /* Distribution chart (vertical bars) */
+    .pdf-dist-chart {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      height: 130px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+    .pdf-dist-col { display: flex; flex-direction: column; align-items: center; height: 100%; }
+    .pdf-dist-count { font-size: 11pt; font-weight: 700; color: #0f172a; margin-bottom: 3px; }
+    .pdf-dist-bar-wrap { width: 100%; flex: 1; display: flex; align-items: flex-end; justify-content: center; }
+    .pdf-dist-bar { width: 80%; min-height: 2px; border-radius: 4px 4px 0 0; }
+    .pdf-dist-label { font-size: 8.5pt; color: #64748b; margin-top: 4px; font-weight: 600; }
+
+    /* Topic chart */
+    .pdf-topic-chart { display: flex; flex-direction: column; gap: 6px; }
+    .pdf-topic-row {
+      display: grid;
+      grid-template-columns: 130px 1fr 90px;
+      gap: 10px;
+      align-items: center;
+    }
+    .pdf-topic-name { font-weight: 600; font-size: 10pt; }
+    .pdf-topic-bar-wrap {
+      background: #f1f5f9;
+      height: 18px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .pdf-topic-bar { height: 100%; }
+    .pdf-topic-bar.good { background: #16a34a; }
+    .pdf-topic-bar.mid  { background: #f59e0b; }
+    .pdf-topic-bar.bad  { background: #dc2626; }
+    .pdf-topic-pct { font-size: 10pt; font-weight: 700; text-align: right; }
+    .pdf-topic-frac { color: #94a3b8; font-weight: 400; font-size: 8.5pt; margin-left: 4px; }
+
+    /* Tables */
+    .pdf-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+    .pdf-table th, .pdf-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: middle;
+    }
+    .pdf-table th {
+      background: #1d4ed8;
+      color: white;
+      text-transform: uppercase;
+      font-size: 8.5pt;
+      letter-spacing: .5px;
+    }
+    .pdf-table tbody tr:nth-child(even) { background: #f8fafc; }
+    .pdf-q-text { color: #334155; max-width: 0; }
+    .pdf-frac { color: #94a3b8; font-weight: 400; font-size: 8.5pt; }
+    .pdf-blank-note { color: #92400e; font-size: 8pt; margin-left: 4px; font-weight: 600; }
+    .pdf-bar-wrap-mini { background: #f1f5f9; height: 12px; border-radius: 3px; overflow: hidden; min-width: 70px; }
+    .pdf-bar-mini { height: 100%; }
+    .pdf-bar-mini.good { background: #16a34a; }
+    .pdf-bar-mini.mid  { background: #f59e0b; }
+    .pdf-bar-mini.bad  { background: #dc2626; }
+
+    .pdf-score-pill {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 9pt;
+    }
+    .pdf-score-pill.good { background: #dcfce7; color: #166534; }
+    .pdf-score-pill.mid  { background: #fef3c7; color: #92400e; }
+    .pdf-score-pill.bad  { background: #fee2e2; color: #991b1b; }
+
+    .pdf-footer {
+      margin-top: 18px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 8.5pt;
+      color: #94a3b8;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="icon">🐍</div>
+  <div>
+    <h1>Python Basics — Do Now</h1>
+    <p>Casting · Data types · Print · Syntax errors · Logic errors</p>
+  </div>
+  <div class="student-tag" id="student-tag" style="display:none;"></div>
+</header>
+
+<main id="quiz-main" style="display:none;">
+  <div id="progress-label">0 / 10 answered</div>
+  <div id="progress-bar-wrap"><div id="progress-bar"></div></div>
+  <div id="questions-container"></div>
+  <div id="submit-section">
+    <div id="submit-note">You can submit at any time — unanswered questions will be marked as incorrect.</div>
+    <button id="btn-submit" onclick="submitQuiz()">Submit &amp; Download Report</button>
+  </div>
+</main>
+
+<!-- ── Name Prompt Modal ─────────────────────────── -->
+<div id="name-modal" class="modal-backdrop">
+  <div class="modal">
+    <h2>Welcome! 👋</h2>
+    <p>Please enter your full name before starting the Do Now activity. Your teacher will see your results.</p>
+    <input id="name-input" type="text" placeholder="e.g. Jane Smith" autocomplete="off" />
+    <div class="err" id="name-err"></div>
+    <button onclick="submitName()">Start Quiz</button>
+  </div>
+</div>
+
+<!-- ── Admin Password Modal ──────────────────────── -->
+<div id="admin-modal" class="modal-backdrop" style="display:none;">
+  <div class="modal">
+    <h2>🔒 Admin Access</h2>
+    <p>Enter the admin password to view student submissions.</p>
+    <input id="admin-pw-input" type="password" placeholder="Password" autocomplete="off" />
+    <div class="err" id="admin-pw-err"></div>
+    <button onclick="checkAdminPassword()">Unlock</button>
+    <button style="margin-top:8px;background:#94a3b8;" onclick="closeAdminModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- ── Firebase SDK (compat build for simple inline use) ── -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+/* ════════════════════════════════════════════════════
+   FIREBASE CONFIG — paste your own config below
+   (see the setup guide printed in the README / chat)
+   ════════════════════════════════════════════════════ */
+const firebaseConfig = {
+  apiKey: "AIzaSyATu409bi165kNB4Yfa9prr9zAYUDcJRiY",
+  authDomain: "python-do-now.firebaseapp.com",
+  projectId: "python-do-now",
+  storageBucket: "python-do-now.firebasestorage.app",
+  messagingSenderId: "836283614470",
+  appId: "1:836283614470:web:9e0614986adb05964a8a87"
+};
+
+let db = null;
+let firebaseReady = false;
+try {
+  if (!firebaseConfig.apiKey.startsWith('PASTE_')) {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+    firebaseReady = true;
+  } else {
+    console.warn('Firebase not configured yet — submissions will be saved locally only.');
+  }
+} catch (e) {
+  console.error('Firebase init failed:', e);
+}
+
+/* ════════════════════════════════════════════════════
+   QUESTIONS  (types: 'mc' | 'tf' | 'fill')
+   ════════════════════════════════════════════════════ */
+const QUESTIONS = [
+  // ── Multiple Choice ──────────────────────────────
+  {
+    type: 'mc',
+    topic: 'Syntax Errors',
+    text: 'Which of the following lines contains a <strong>syntax error</strong>?',
+    options: ['<code>print("Hi")</code>', '<code>print("Hi"</code>', '<code>x = int("5")</code>', '<code># A comment</code>'],
+    answer: 1
+  },
+  {
+    type: 'mc',
+    topic: 'Logic Errors',
+    text: 'A student runs this code but it prints the wrong thing. What type of error is this?<pre>print("Hllo World")</pre>',
+    options: ['Syntax error', 'Logic error', 'No error — it works correctly', 'Runtime error'],
+    answer: 1
+  },
+
+  // ── True / False ─────────────────────────────────
+  {
+    type: 'tf',
+    topic: 'Casting',
+    text: '<code>str(42)</code> converts the integer <code>42</code> into a string.',
+    answer: true
+  },
+  {
+    type: 'tf',
+    topic: 'Data Types',
+    text: 'The value <code>3.14</code> is an <code>int</code> in Python.',
+    answer: false
+  },
+  {
+    type: 'tf',
+    topic: 'Syntax Errors',
+    text: 'A syntax error will always stop your program from running.',
+    answer: true
+  },
+  {
+    type: 'tf',
+    topic: 'Input',
+    text: 'The <code>input()</code> function in Python always returns a value of type <code>str</code>, even if the user types a number.',
+    answer: true
+  },
+
+  // ── Fill in the Blank ────────────────────────────
+  {
+    type: 'fill',
+    topic: 'Print',
+    text: 'What is the exact output of the following code?<pre>name = "Sam"\nage = 14\nprint("Hello " + name + ", you are " + str(age))</pre><span class="fill-hint">Pay attention to spaces and punctuation.</span>',
+    accepted: ['hello sam, you are 14'],
+    display: 'Hello Sam, you are 14',
+    placeholder: 'Type the exact output…'
+  },
+  {
+    type: 'fill',
+    topic: 'Casting',
+    text: 'What function would you use to convert the string <code>"10"</code> into an integer?<br><span class="fill-hint">Type the function name, e.g. str, float…</span>',
+    accepted: ['int', 'int()', 'int(10)', 'int("10")'],
+    display: 'int',
+    placeholder: 'e.g. str, float…'
+  },
+  {
+    type: 'fill',
+    topic: 'Data Types',
+    text: 'What is the data type of <code>True</code> in Python?<br><span class="fill-hint">Write the type name (full word or short form).</span>',
+    accepted: ['bool', 'boolean'],
+    display: 'bool / boolean',
+    placeholder: 'e.g. int, str…'
+  },
+  {
+    type: 'fill',
+    topic: 'Logic Errors',
+    text: 'A student wrote this code expecting it to print <code>HelloWorld</code> with no space, but it prints something different. What is the <strong>actual</strong> output?<pre>print("Hello", "World")</pre><span class="fill-hint">Remember: a comma in print() adds a space automatically.</span>',
+    accepted: ['hello world'],
+    display: 'Hello World',
+    placeholder: 'Type the actual output…'
+  }
+];
+
+const LETTERS = ['A', 'B', 'C', 'D'];
+const TYPE_LABELS = { mc: 'Multiple Choice', tf: 'True / False', fill: 'Fill in the Blank' };
+
+/* ════════════════════════════════════════════════════
+   STATE
+   ════════════════════════════════════════════════════ */
+const answers = new Array(QUESTIONS.length).fill(null);
+let studentName = '';
+let classCode = '';
+let quizStartTime = null;
+
+/* ════════════════════════════════════════════════════
+   NAME PROMPT
+   ════════════════════════════════════════════════════ */
+document.getElementById('name-input').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') submitName();
+});
+
+// Pull the currently active class label from Firestore (set by the teacher in admin).
+// If unset/offline, returns '' and the student is tagged as Unassigned.
+async function fetchActiveClass() {
+  if (!firebaseReady || !db) return '';
+  try {
+    const doc = await db.collection('config').doc('activeClass').get();
+    if (!doc.exists) return '';
+    const v = doc.data();
+    return (v && typeof v.label === 'string') ? v.label.trim() : '';
+  } catch (e) {
+    console.warn('Could not fetch active class:', e);
+    return '';
+  }
+}
+
+function renderStudentTag() {
+  const tag = document.getElementById('student-tag');
+  const classBadge = classCode
+    ? '<span style="opacity:.6;margin:0 6px;">·</span><span style="background:rgba(255,255,255,.25);padding:2px 8px;border-radius:999px;font-size:.78rem;">' + escapeHtml(classCode) + '</span>'
+    : '';
+  tag.innerHTML = '👤 ' + escapeHtml(studentName) + classBadge +
+    ' <a href="#" onclick="forgetMe();return false;" style="color:white;opacity:.7;margin-left:8px;font-size:.78rem;text-decoration:underline;">not you?</a>';
+  tag.style.display = 'inline-block';
+}
+
+function startQuizFor(name) {
+  studentName = name;
+  classCode = '';
+  quizStartTime = Date.now();
+  document.getElementById('name-modal').style.display = 'none';
+  document.getElementById('quiz-main').style.display = 'block';
+  renderStudentTag();
+  renderQuestions();
+  // Fetch active class in the background; lock it in once available so
+  // it doesn't change if the teacher switches class mid-quiz.
+  fetchActiveClass().then(c => {
+    classCode = c;
+    renderStudentTag();
+  });
+}
+
+function submitName() {
+  const input = document.getElementById('name-input');
+  const err = document.getElementById('name-err');
+  const val = input.value.trim();
+  if (val.length < 2) {
+    err.textContent = 'Please enter your full name (at least 2 characters).';
+    return;
+  }
+  if (!/[a-zA-Z]/.test(val)) {
+    err.textContent = 'Name must contain letters.';
+    return;
+  }
+  try { localStorage.setItem('studentName', val); } catch (e) {}
+  startQuizFor(val);
+}
+
+function forgetMe() {
+  try {
+    localStorage.removeItem('studentName');
+  } catch (e) {}
+  location.reload();
+}
+
+// Auto-start if we already know who you are
+(function tryRememberedName() {
+  try {
+    const remembered = localStorage.getItem('studentName');
+    if (remembered && remembered.trim().length >= 2) {
+      startQuizFor(remembered.trim());
+    }
+  } catch (e) {}
+})();
+
+/* ════════════════════════════════════════════════════
+   RENDER
+   ════════════════════════════════════════════════════ */
+function renderQuestions() {
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+
+  QUESTIONS.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = `card-${qi}`;
+
+    let inputHtml = '';
+
+    if (q.type === 'mc') {
+      inputHtml = `<div class="options">${q.options.map((opt, oi) => `
+        <label class="option" id="opt-${qi}-${oi}" onclick="selectMC(${qi},${oi})">
+          <div class="option-letter">${LETTERS[oi]}</div>
+          <span>${opt}</span>
+        </label>`).join('')}</div>`;
+
+    } else if (q.type === 'tf') {
+      inputHtml = `<div class="tf-options">
+        <button class="tf-btn tf-true"  id="tf-${qi}-true"  onclick="selectTF(${qi},true)">True</button>
+        <button class="tf-btn tf-false" id="tf-${qi}-false" onclick="selectTF(${qi},false)">False</button>
+      </div>`;
+
+    } else {
+      inputHtml = `<div class="fill-wrap">
+        <input class="fill-input" id="fill-${qi}" type="text"
+          placeholder="${q.placeholder}" autocomplete="off" autocorrect="off" spellcheck="false"
+          oninput="typeFill(${qi}, this.value)" />
+      </div>`;
+    }
+
+    card.innerHTML = `
+      <div class="q-meta">
+        <span class="q-num">Q${qi + 1}</span>
+        <span class="q-topic">${q.topic}</span>
+        <span class="q-type-badge ${q.type}">${TYPE_LABELS[q.type]}</span>
+      </div>
+      <div class="q-text">${q.text}</div>
+      ${inputHtml}`;
+
+    container.appendChild(card);
+  });
+  document.getElementById('progress-label').textContent = `0 / ${QUESTIONS.length} answered`;
+}
+
+/* ════════════════════════════════════════════════════
+   INTERACTION
+   ════════════════════════════════════════════════════ */
+function selectMC(qi, oi) {
+  if (answers[qi] !== null) {
+    const prev = document.getElementById(`opt-${qi}-${answers[qi]}`);
+    if (prev) prev.classList.remove('selected');
+  }
+  answers[qi] = oi;
+  document.getElementById(`opt-${qi}-${oi}`).classList.add('selected');
+  markAnswered(qi);
+}
+
+function selectTF(qi, val) {
+  answers[qi] = val;
+  document.getElementById(`tf-${qi}-true`).classList.toggle('selected',  val === true);
+  document.getElementById(`tf-${qi}-false`).classList.toggle('selected', val === false);
+  markAnswered(qi);
+}
+
+function typeFill(qi, val) {
+  answers[qi] = val;
+  const card = document.getElementById(`card-${qi}`);
+  if (val.trim().length > 0) {
+    card.classList.add('answered');
+  } else {
+    card.classList.remove('answered');
+  }
+  updateProgress();
+}
+
+function markAnswered(qi) {
+  document.getElementById(`card-${qi}`).classList.add('answered');
+  updateProgress();
+}
+
+function isAnswered(qi) {
+  const a = answers[qi];
+  if (a === null) return false;
+  if (typeof a === 'string') return a.trim().length > 0;
+  return true;
+}
+
+function updateProgress() {
+  const done = answers.filter((_, i) => isAnswered(i)).length;
+  const total = QUESTIONS.length;
+  document.getElementById('progress-bar').style.width = (done / total * 100) + '%';
+  document.getElementById('progress-label').textContent = `${done} / ${total} answered`;
+}
+
+/* ════════════════════════════════════════════════════
+   SCORING
+   ════════════════════════════════════════════════════ */
+function checkCorrect(qi) {
+  const q = QUESTIONS[qi];
+  const a = answers[qi];
+  if (!isAnswered(qi)) return false;
+  if (q.type === 'mc') return a === q.answer;
+  if (q.type === 'tf') return a === q.answer;
+  if (q.type === 'fill') return q.accepted.includes(a.toLowerCase().trim());
+  return false;
+}
+
+function getDisplayAnswer(qi) {
+  const q = QUESTIONS[qi];
+  const a = answers[qi];
+  if (!isAnswered(qi)) return 'Not answered';
+  if (q.type === 'mc') return stripHtml(q.options[a]);
+  if (q.type === 'tf') return a ? 'True' : 'False';
+  return a;
+}
+
+function getCorrectDisplay(qi) {
+  const q = QUESTIONS[qi];
+  if (q.type === 'mc') return stripHtml(q.options[q.answer]);
+  if (q.type === 'tf') return q.answer ? 'True' : 'False';
+  return q.display;
+}
+
+/* ════════════════════════════════════════════════════
+   SUBMIT
+   ════════════════════════════════════════════════════ */
+async function submitQuiz() {
+  const btn = document.getElementById('btn-submit');
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+
+  const total  = QUESTIONS.length;
+  const score  = QUESTIONS.map((_, i) => checkCorrect(i)).filter(Boolean).length;
+  const pct    = Math.round(score / total * 100);
+  const durationSec = Math.round((Date.now() - quizStartTime) / 1000);
+
+  const perQuestion = QUESTIONS.map((q, i) => ({
+    qIndex: i,
+    topic: q.topic,
+    type: q.type,
+    questionText: stripHtml(q.text),
+    studentAnswer: getDisplayAnswer(i),
+    correctAnswer: getCorrectDisplay(i),
+    correct: checkCorrect(i),
+    answered: isAnswered(i)
+  }));
+
+  const submission = {
+    studentName,
+    classCode,
+    score,
+    total,
+    percentage: pct,
+    durationSec,
+    submittedAt: new Date().toISOString(),
+    perQuestion
+  };
+
+  // Always save locally as backup
+  saveLocalSubmission(submission);
+
+  // Generate downloadable PNG report for the student
+  try { generateStudentReport(); } catch (e) { console.error('Report generation failed:', e); }
+
+  // Send to Firebase
+  if (firebaseReady && db) {
+    try {
+      await db.collection('quizSubmissions').add({
+        ...submission,
+        serverTimestamp: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      btn.textContent = '✓ Submitted & Report Downloaded!';
+      btn.style.background = '#1d4ed8';
+    } catch (e) {
+      console.error('Firebase submit failed:', e);
+      btn.textContent = '✓ Report Downloaded (saved locally)';
+      btn.style.background = '#f59e0b';
+    }
+  } else {
+    btn.textContent = '✓ Report Downloaded (saved locally)';
+    btn.style.background = '#f59e0b';
+  }
+
+  // Show student a friendly result
+  setTimeout(() => {
+    alert(`Thanks ${studentName}! You scored ${score}/${total} (${pct}%).`);
+  }, 200);
+}
+
+function saveLocalSubmission(sub) {
+  try {
+    const key = 'quizSubmissions';
+    const existing = JSON.parse(localStorage.getItem(key) || '[]');
+    existing.push(sub);
+    localStorage.setItem(key, JSON.stringify(existing));
+  } catch (e) { console.error('Local save failed:', e); }
+}
+
+function stripHtml(html) {
+  const d = document.createElement('div');
+  d.innerHTML = html;
+  return d.textContent || d.innerText || '';
+}
+
+/* ════════════════════════════════════════════════════
+   ADMIN PANEL  —  Shift + d, e, v then password
+   ════════════════════════════════════════════════════ */
+const ADMIN_PW_HASH = 'd0ee5d3a44a09ca1051338eaef18808a570a2f801cafc51b83c8bf253aa27d62';
+let adminUnlocked = false;
+let adminFailedAttempts = 0;
+let adminLockoutUntil = 0;
+
+// Restore "remembered" admin unlock from previous session (this device only).
+// We don't store the password — just a flag, plus the hash so it can't be flipped
+// by editing localStorage to a random truthy value.
+try {
+  if (localStorage.getItem('adminToken') === ADMIN_PW_HASH) {
+    adminUnlocked = true;
+  }
+} catch (e) {}
+
+let adminBuffer = '';
+let adminTimer = null;
+document.addEventListener('keydown', (e) => {
+  if (!e.shiftKey) { adminBuffer = ''; return; }
+  const ch = e.key.toLowerCase();
+  if (ch.length !== 1) return;
+  adminBuffer += ch;
+  clearTimeout(adminTimer);
+  adminTimer = setTimeout(() => { adminBuffer = ''; }, 1500);
+  if (adminBuffer.endsWith('dev')) {
+    adminBuffer = '';
+    requestAdminAccess();
+  }
+});
+
+function requestAdminAccess() {
+  if (adminUnlocked) { openAdminPanel(); return; }
+  if (Date.now() < adminLockoutUntil) {
+    const secs = Math.ceil((adminLockoutUntil - Date.now()) / 1000);
+    alert(`Too many failed attempts. Try again in ${secs}s.`);
+    return;
+  }
+  const modal = document.getElementById('admin-modal');
+  modal.style.display = 'flex';
+  const input = document.getElementById('admin-pw-input');
+  input.value = '';
+  document.getElementById('admin-pw-err').textContent = '';
+  setTimeout(() => input.focus(), 50);
+}
+
+function closeAdminModal() {
+  document.getElementById('admin-modal').style.display = 'none';
+}
+
+document.getElementById('admin-pw-input').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') checkAdminPassword();
+});
+
+async function sha256Hex(str) {
+  const buf = new TextEncoder().encode(str);
+  const hash = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function checkAdminPassword() {
+  const input = document.getElementById('admin-pw-input');
+  const err = document.getElementById('admin-pw-err');
+  const pw = input.value;
+  if (!pw) { err.textContent = 'Enter the password.'; return; }
+  const h = await sha256Hex(pw);
+  if (h === ADMIN_PW_HASH) {
+    adminUnlocked = true;
+    adminFailedAttempts = 0;
+    try { localStorage.setItem('adminToken', ADMIN_PW_HASH); } catch (e) {}
+    closeAdminModal();
+    openAdminPanel();
+  } else {
+    adminFailedAttempts += 1;
+    if (adminFailedAttempts >= 5) {
+      adminLockoutUntil = Date.now() + 60_000;
+      adminFailedAttempts = 0;
+      err.textContent = 'Too many failed attempts. Locked for 60s.';
+      setTimeout(closeAdminModal, 1500);
+    } else {
+      err.textContent = `Wrong password. ${5 - adminFailedAttempts} attempt(s) left.`;
+      input.value = '';
+    }
+  }
+}
+
+async function openAdminPanel() {
+  // Pull from Firebase if available, otherwise from localStorage
+  let submissions = [];
+  let source = 'local';
+  if (firebaseReady && db) {
+    try {
+      const [snap] = await Promise.all([
+        db.collection('quizSubmissions').orderBy('submittedAt', 'desc').get(),
+        loadActiveClassLabel()
+      ]);
+      submissions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      source = 'firebase';
+    } catch (e) {
+      console.error('Firebase fetch failed, falling back to local:', e);
+    }
+  }
+  if (submissions.length === 0) {
+    try {
+      submissions = JSON.parse(localStorage.getItem('quizSubmissions') || '[]')
+        .sort((a, b) => (b.submittedAt || '').localeCompare(a.submittedAt || ''));
+    } catch (e) { submissions = []; }
+  }
+  renderAdminPanel(submissions, source);
+}
+
+function closeAdminPanel() {
+  const panel = document.getElementById('admin-panel');
+  if (panel) panel.remove();
+}
+
+// Filter / view state for the admin panel
+let adminFilter = 'all';      // 'today' | '7d' | 'all'
+let adminTab = 'overview';    // 'overview' | 'detail'
+let adminHideNames = false;   // toggle for screen sharing
+let adminClass = 'ALL';       // class code filter, 'ALL' = every class
+let activeClassLabel = '';    // currently active class (set by teacher, applied to new submissions)
+let adminIgnoreBlanks = false; // when true, unanswered questions don't count against stats
+
+function toggleIgnoreBlanks() {
+  adminIgnoreBlanks = !adminIgnoreBlanks;
+  renderAdminPanel(window.__allSubmissions || [], window.__adminSource || 'local');
+}
+
+function setAdminClass(c) {
+  adminClass = c;
+  renderAdminPanel(window.__allSubmissions || [], window.__adminSource || 'local');
+}
+
+async function loadActiveClassLabel() {
+  if (!firebaseReady || !db) { activeClassLabel = ''; return; }
+  try {
+    const doc = await db.collection('config').doc('activeClass').get();
+    activeClassLabel = (doc.exists && doc.data()?.label) ? doc.data().label : '';
+  } catch (e) {
+    console.warn('Could not load active class:', e);
+    activeClassLabel = '';
+  }
+}
+
+async function setActiveClass() {
+  if (!firebaseReady || !db) {
+    alert('Firebase is not connected — cannot set active class.');
+    return;
+  }
+  const current = activeClassLabel || '';
+  const input = prompt('Set the active class label.\nNew submissions will be automatically tagged with this class until you change it.\n\nLeave blank to clear (submissions will arrive untagged).', current);
+  if (input === null) return; // cancelled
+  const label = input.trim().toUpperCase().replace(/\s+/g, '');
+  if (label.length > 20) { alert('Class label must be 20 characters or fewer.'); return; }
+  if (label && !/^[A-Z0-9-]+$/.test(label)) { alert('Class label can only contain letters, numbers, and hyphens.'); return; }
+  try {
+    await db.collection('config').doc('activeClass').set({
+      label,
+      setBy: 'admin',
+      setAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    activeClassLabel = label;
+    renderAdminPanel(window.__allSubmissions || [], window.__adminSource || 'local');
+  } catch (e) {
+    console.error(e);
+    alert('Could not update active class. Check your Firestore rules allow writes to config/activeClass.');
+  }
+}
+
+async function clearActiveClass() {
+  if (!firebaseReady || !db) return;
+  if (!confirm('Clear the active class? New submissions will arrive untagged until you set one again.')) return;
+  try {
+    await db.collection('config').doc('activeClass').set({
+      label: '',
+      setBy: 'admin',
+      setAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    activeClassLabel = '';
+    renderAdminPanel(window.__allSubmissions || [], window.__adminSource || 'local');
+  } catch (e) {
+    console.error(e);
+    alert('Could not clear active class.');
+  }
+}
+
+async function deleteSubmission(name, classCode, submittedAt) {
+  if (!firebaseReady || !db) {
+    alert('Firebase is not connected — cannot delete submissions remotely.');
+    return;
+  }
+  if (!confirm(`Delete ${name}'s submission from ${classCode || 'untagged'}?\n\nThis cannot be undone. The student would need to re-take the quiz.`)) return;
+  try {
+    // Find the matching doc(s) — match on name + classCode + submittedAt for safety
+    const snap = await db.collection('quizSubmissions')
+      .where('studentName', '==', name)
+      .get();
+    let deleted = 0;
+    for (const d of snap.docs) {
+      const data = d.data();
+      if ((data.classCode || '') === (classCode || '') && data.submittedAt === submittedAt) {
+        await d.ref.delete();
+        deleted++;
+      }
+    }
+    if (deleted === 0) {
+      alert('Could not find that submission in Firebase. It may have been deleted already, or is only saved locally.');
+    }
+    // Refresh from Firebase
+    openAdminPanel();
+  } catch (e) {
+    console.error(e);
+    alert('Delete failed. Check your Firestore rules allow deletes on quizSubmissions.');
+  }
+}
+
+function setAdminTab(t) {
+  adminTab = t;
+  renderAdminPanel(window.__allSubmissions || [], window.__adminSource || 'local');
+}
+
+function toggleHideNames() {
+  adminHideNames = !adminHideNames;
+  renderAdminPanel(window.__allSubmissions || [], window.__adminSource || 'local');
+}
+
+// Mask a name to initials (e.g. "Jane Smith" → "J. S.") when hide-names is on
+function displayName(name) {
+  if (!adminHideNames) return name || 'Unknown';
+  if (!name) return 'Student';
+  const parts = name.trim().split(/\s+/);
+  return parts.map(p => p[0].toUpperCase() + '.').join(' ');
+}
+
+function filterSubmissions(submissions, filter) {
+  if (!filter || filter === 'all') return submissions;
+  const now = Date.now();
+  const cutoff = filter === 'today'
+    ? new Date().setHours(0, 0, 0, 0)
+    : now - 7 * 24 * 60 * 60 * 1000;
+  return submissions.filter(s => {
+    const t = s.submittedAt ? new Date(s.submittedAt).getTime() : 0;
+    return t >= cutoff;
+  });
+}
+
+function setAdminFilter(f) {
+  adminFilter = f;
+  renderAdminPanel(window.__allSubmissions || [], window.__adminSource || 'local');
+}
+
+// Keep only each student's BEST attempt (so a student who retries doesn't skew stats).
+// Keyed by name+class so the same student in two classes is counted in each.
+function deduplicateBestPerStudent(submissions) {
+  const best = new Map();
+  for (const s of submissions) {
+    const name = (s.studentName || '').trim().toLowerCase();
+    if (!name) continue;
+    const key = name + '|' + (s.classCode || '').toUpperCase();
+    const existing = best.get(key);
+    if (!existing || (s.percentage || 0) > (existing.percentage || 0)) {
+      best.set(key, s);
+    }
+  }
+  return Array.from(best.values());
+}
+
+function renderAdminPanel(submissions, source) {
+  closeAdminPanel();
+  window.__allSubmissions = submissions;
+  window.__adminSource = source;
+
+  const panel = document.createElement('div');
+  panel.id = 'admin-panel';
+
+  // Build the list of classes seen in the data (for the class selector)
+  const classCodes = Array.from(new Set(
+    submissions.map(s => (s.classCode || '').toUpperCase()).filter(Boolean)
+  )).sort();
+
+  // If the current class filter no longer exists in the data, fall back to ALL
+  if (adminClass !== 'ALL' && !classCodes.includes(adminClass)) {
+    adminClass = 'ALL';
+  }
+
+  const dateFiltered = filterSubmissions(submissions, adminFilter);
+  const filtered = adminClass === 'ALL'
+    ? dateFiltered
+    : adminClass === '__UNTAGGED__'
+      ? dateFiltered.filter(s => !s.classCode)
+      : dateFiltered.filter(s => (s.classCode || '').toUpperCase() === adminClass);
+
+  // For multi-class view: dedupe per student per class (a student in two classes counts twice)
+  const bestAttempts = deduplicateBestPerStudent(filtered);
+
+  // When "ignore blanks" is on, recompute each student's percentage as correct/answered
+  // (instead of correct/total). The ORIGINAL stored percentage is preserved on the object
+  // for the "best attempt" comparison, but the displayed percentage is the adjusted one.
+  bestAttempts.forEach(s => {
+    const answered = (s.perQuestion || []).filter(q => q.answered).length;
+    s._answered = answered;
+    s._completionPct = s.total ? Math.round(answered / s.total * 100) : 0;
+    s._adjustedPercentage = adminIgnoreBlanks
+      ? (answered > 0 ? Math.round(s.score / answered * 100) : 0)
+      : (s.percentage || 0);
+  });
+
+  // Aggregate stats — based on best attempt per student
+  const total = filtered.length;
+  const studentCount = bestAttempts.length;
+  const percentages = bestAttempts.map(x => x._adjustedPercentage);
+  const avgPct = studentCount ? Math.round(percentages.reduce((a, b) => a + b, 0) / studentCount) : 0;
+  const highest = studentCount ? Math.max(...percentages) : 0;
+  const lowest  = studentCount ? Math.min(...percentages) : 0;
+  const median = studentCount ? medianOf(percentages) : 0;
+  const avgCompletion = studentCount
+    ? Math.round(bestAttempts.reduce((a, s) => a + s._completionPct, 0) / studentCount)
+    : 0;
+  const blankCount = bestAttempts.reduce((a, s) => a + (s.total - s._answered), 0);
+
+  // Distribution buckets (band thresholds tuned for a Year 7-9 quiz)
+  const bands = [
+    { label: '90-100%', min: 90, color: '#15803d' },
+    { label: '70-89%',  min: 70, color: '#65a30d' },
+    { label: '50-69%',  min: 50, color: '#f59e0b' },
+    { label: '30-49%',  min: 30, color: '#ea580c' },
+    { label: '0-29%',   min: 0,  color: '#dc2626' }
+  ];
+  const distribution = bands.map(b => ({
+    ...b,
+    count: percentages.filter(p => p >= b.min && p < (b.min === 90 ? 101 : b.min + (b.label === '70-89%' ? 20 : 20))).length
+  }));
+  // Fix overlapping boundary math — recompute cleanly
+  distribution[0].count = percentages.filter(p => p >= 90).length;
+  distribution[1].count = percentages.filter(p => p >= 70 && p < 90).length;
+  distribution[2].count = percentages.filter(p => p >= 50 && p < 70).length;
+  distribution[3].count = percentages.filter(p => p >= 30 && p < 50).length;
+  distribution[4].count = percentages.filter(p => p < 30).length;
+
+  // Per-topic accuracy (using best attempt per student)
+  // Denominator counts each student×question as 1; if ignoring blanks, unanswered ones don't count
+  const topicStats = {};
+  bestAttempts.forEach(sub => {
+    (sub.perQuestion || []).forEach(q => {
+      if (adminIgnoreBlanks && !q.answered) return;
+      if (!topicStats[q.topic]) topicStats[q.topic] = { correct: 0, total: 0, blanks: 0 };
+      topicStats[q.topic].total += 1;
+      if (q.correct) topicStats[q.topic].correct += 1;
+      if (!q.answered) topicStats[q.topic].blanks += 1;
+    });
+  });
+  const topicRows = Object.entries(topicStats)
+    .map(([topic, s]) => ({
+      topic,
+      pct: s.total ? Math.round(s.correct / s.total * 100) : 0,
+      correct: s.correct,
+      total: s.total,
+      blanks: s.blanks
+    }))
+    .sort((a, b) => a.pct - b.pct);
+
+  // Per-question difficulty
+  const qStats = QUESTIONS.map((q, idx) => ({
+    idx,
+    topic: q.topic,
+    type: q.type,
+    text: stripHtml(q.text),
+    correct: 0,
+    total: 0,
+    blanks: 0
+  }));
+  bestAttempts.forEach(sub => {
+    (sub.perQuestion || []).forEach(pq => {
+      const idx = pq.qIndex;
+      if (!qStats[idx]) return;
+      if (adminIgnoreBlanks && !pq.answered) return;
+      qStats[idx].total += 1;
+      if (pq.correct) qStats[idx].correct += 1;
+      if (!pq.answered) qStats[idx].blanks += 1;
+    });
+  });
+  const qRows = qStats
+    .filter(q => q.total > 0)
+    .map(q => ({ ...q, pct: Math.round(q.correct / q.total * 100) }))
+    .sort((a, b) => a.pct - b.pct);
+
+  // Students needing intervention (using adjusted percentage)
+  const struggling = bestAttempts
+    .filter(s => s._adjustedPercentage < 60)
+    .sort((a, b) => a._adjustedPercentage - b._adjustedPercentage);
+
+  // The headline action callout
+  const action = computeTeacherAction(topicRows, qRows, struggling, studentCount);
+
+  // Header status
+  const fbStatus = firebaseReady
+    ? `<div class="firebase-status ok">✓ Connected to Firebase — ${submissions.length} submission(s) total.</div>`
+    : `<div class="firebase-status warn">⚠ Firebase not configured. Showing data from this device only.</div>`;
+  const sourceNote = source === 'local' && firebaseReady
+    ? `<div class="firebase-status err">⚠ Could not fetch from Firebase — falling back to local data.</div>`
+    : '';
+
+  // Build the two tab views
+  const overviewView = studentCount === 0 ? '' : `
+    <!-- HEADLINE: One thing to do next -->
+    <div class="action-callout ${action.severity}">
+      <div class="action-icon">${action.icon}</div>
+      <div class="action-body">
+        <div class="action-title">${action.title}</div>
+        <div class="action-detail">${action.detail}</div>
+      </div>
+    </div>
+
+    <!-- 4 KEY NUMBERS -->
+    <div class="admin-grid">
+      <div class="stat-card"><div class="label">Students</div><div class="value">${studentCount}</div><div class="sub">submitted</div></div>
+      <div class="stat-card"><div class="label">Class Average</div><div class="value" style="color:${pctColor(avgPct)};">${avgPct}%</div><div class="sub">median ${median}%</div></div>
+      <div class="stat-card"><div class="label">Top Score</div><div class="value" style="color:#15803d;">${highest}%</div><div class="sub">lowest ${lowest}%</div></div>
+      <div class="stat-card"><div class="label">Need Help</div><div class="value" style="color:${struggling.length === 0 ? '#15803d' : '#dc2626'};">${struggling.length}</div><div class="sub">below 60%</div></div>
+    </div>
+
+    <!-- TOPIC MASTERY (the most useful single chart) -->
+    <div class="admin-section">
+      <h3>Topic Mastery</h3>
+      <p class="section-sub">Sorted lowest to highest. ${adminIgnoreBlanks ? 'Blanks excluded.' : 'Blanks count as wrong.'} Red &lt;60%, amber 60-79%, green ≥80%.</p>
+      ${renderTopicChart(topicRows)}
+    </div>
+
+    <!-- Students needing intervention -->
+    ${struggling.length > 0 ? `
+      <div class="admin-section intervention-section">
+        <h3>Students below 60%</h3>
+        <table class="submissions">
+          <thead><tr><th>Student</th><th>Score</th><th>Weakest Topics</th><th></th></tr></thead>
+          <tbody>
+            ${struggling.map(s => {
+              const wrongTopics = (s.perQuestion || [])
+                .filter(q => !q.correct)
+                .map(q => q.topic);
+              const counts = {};
+              wrongTopics.forEach(t => counts[t] = (counts[t] || 0) + 1);
+              const weakList = Object.entries(counts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 3)
+                .map(([t, n]) => `<span class="topic-chip">${escapeHtml(t)} (${n})</span>`)
+                .join(' ');
+              return `<tr>
+                <td><strong>${escapeHtml(displayName(s.studentName))}</strong></td>
+                <td><span class="score-pill bad">${s._adjustedPercentage}%</span>${(s.total - s._answered) > 0 ? `<span class="blank-badge" title="${s.total - s._answered} unanswered">·${s.total - s._answered} blank</span>` : ''}</td>
+                <td>${weakList || '<span style="color:var(--muted);">—</span>'}</td>
+                <td>
+                  <button onclick="showDetailByName('${escapeAttr(s.studentName)}','${escapeAttr(s.classCode || '')}')" class="link-btn">View answers →</button>
+                  <button onclick="deleteSubmission('${escapeAttr(s.studentName)}','${escapeAttr(s.classCode || '')}','${escapeAttr(s.submittedAt || '')}')" class="delete-btn" title="Delete this submission">✕</button>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    ` : `
+      <div class="admin-section" style="text-align:center; padding:24px;">
+        <div style="color:#15803d; margin-bottom:8px;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <p style="color:var(--muted); margin-top:6px;">No students below 60% — class is on track.</p>
+      </div>
+    `}
+  `;
+
+  const detailView = studentCount === 0 ? '' : `
+    <!-- Score distribution + per-question difficulty -->
+    <div class="dashboard-row">
+      <div class="admin-section chart-card">
+        <h3>Score Distribution</h3>
+        <p class="section-sub">How many students fell into each grade band.</p>
+        ${renderDistributionChart(distribution, studentCount)}
+      </div>
+      <div class="admin-section chart-card">
+        <h3>Quiz Stats</h3>
+        <p class="section-sub">At-a-glance averages.</p>
+        <div class="mini-stats">
+          <div class="mini-stat"><span>Avg time</span><strong>${avgDurationDisplay(bestAttempts)}</strong></div>
+          <div class="mini-stat"><span>Avg completion</span><strong>${avgCompletion}% <span style="color:var(--muted);font-weight:400;font-size:.78rem;">(${blankCount} blanks)</span></strong></div>
+          <div class="mini-stat"><span>Total submissions</span><strong>${total}</strong></div>
+          <div class="mini-stat"><span>Retakes</span><strong>${total - studentCount}</strong></div>
+          <div class="mini-stat"><span>≥80% (mastery)</span><strong>${distribution[0].count + distribution[1].count} students</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Per-question difficulty -->
+    <div class="admin-section">
+      <h3>Question Difficulty</h3>
+      <p class="section-sub">Sorted lowest accuracy first. ${adminIgnoreBlanks ? 'Showing accuracy among students who attempted each question.' : 'Blanks count as wrong — toggle "Ignoring blanks" in the header to filter them out.'}</p>
+      ${renderQuestionChart(qRows)}
+    </div>
+
+    <!-- All students -->
+    <div class="admin-section">
+      <h3>All Students <span style="font-weight:400;color:var(--muted);font-size:.85rem;">(best attempt)</span></h3>
+      <table class="submissions">
+        <thead>
+          <tr><th>Student</th>${adminClass === 'ALL' ? '<th>Class</th>' : ''}<th>Score</th><th>Time taken</th><th>Submitted</th><th></th></tr>
+        </thead>
+        <tbody>
+          ${[...bestAttempts].sort((a, b) => b._adjustedPercentage - a._adjustedPercentage).map(s => {
+            const pct = s._adjustedPercentage;
+            const cls = pct >= 80 ? 'good' : pct >= 60 ? 'mid' : 'bad';
+            const dt = s.submittedAt ? formatRelative(s.submittedAt) : '—';
+            const dur = s.durationSec != null ? `${Math.floor(s.durationSec/60)}m ${s.durationSec%60}s` : '—';
+            const blankBadge = (s.total - s._answered) > 0
+              ? `<span class="blank-badge" title="${s.total - s._answered} unanswered">·${s.total - s._answered} blank</span>` : '';
+            const denom = adminIgnoreBlanks ? s._answered : s.total;
+            return `<tr>
+              <td><strong>${escapeHtml(displayName(s.studentName))}</strong></td>
+              ${adminClass === 'ALL' ? `<td><span class="class-tag-mini">${escapeHtml(s.classCode || '—')}</span></td>` : ''}
+              <td><span class="score-pill ${cls}">${pct}%</span> <span style="color:var(--muted);font-size:.78rem;">${s.score}/${denom}</span> ${blankBadge}</td>
+              <td>${dur}</td>
+              <td>${dt}</td>
+              <td>
+                <button onclick="showDetailByName('${escapeAttr(s.studentName)}','${escapeAttr(s.classCode || '')}')" class="link-btn">Detail →</button>
+                <button onclick="deleteSubmission('${escapeAttr(s.studentName)}','${escapeAttr(s.classCode || '')}','${escapeAttr(s.submittedAt || '')}')" class="delete-btn" title="Delete this submission">✕</button>
+              </td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  panel.innerHTML = `
+    <div class="admin-header">
+      <h2 style="display:flex; align-items:center; gap:8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Teacher Dashboard <span class="class-badge">${adminClass === 'ALL' ? 'All classes' : 'Class ' + escapeHtml(adminClass)}</span></h2>
+      <div class="actions">
+        <div class="filter-group">
+          <button class="${adminFilter === 'today' ? 'active' : ''}" onclick="setAdminFilter('today')">Today</button>
+          <button class="${adminFilter === '7d' ? 'active' : ''}" onclick="setAdminFilter('7d')">7 days</button>
+          <button class="${adminFilter === 'all' ? 'active' : ''}" onclick="setAdminFilter('all')">All time</button>
+        </div>
+        <button onclick="toggleHideNames()" title="Mask names for screen sharing">${adminHideNames ? 'Show names' : 'Hide names'}</button>
+        <button onclick="toggleIgnoreBlanks()" class="${adminIgnoreBlanks ? 'btn-toggled' : ''}" title="${adminIgnoreBlanks ? 'Currently: blanks are excluded from accuracy' : 'Currently: blanks count as wrong'}">${adminIgnoreBlanks ? 'Ignoring blanks' : 'Counting blanks'}</button>
+        <button onclick="exportCsv()">Export CSV</button>
+        <button onclick="exportPdf()" title="Export a printable class report PDF">Export PDF</button>
+        <button class="danger" onclick="adminSignOut()">Sign Out</button>
+        <button onclick="closeAdminPanel()">Close</button>
+      </div>
+    </div>
+
+    <div class="active-class-bar ${activeClassLabel ? 'set' : 'unset'}">
+      <div class="active-class-info">
+        <span class="active-class-label">Active class:</span>
+        ${activeClassLabel
+          ? `<span class="active-class-pill">${escapeHtml(activeClassLabel)}</span><span class="active-class-hint">New submissions are tagged with this class</span>`
+          : `<span class="active-class-none">— not set —</span><span class="active-class-hint">New submissions arrive untagged</span>`}
+      </div>
+      <div class="active-class-actions">
+        <button onclick="setActiveClass()">${activeClassLabel ? 'Change' : 'Set class'}</button>
+        ${activeClassLabel ? `<button class="danger" onclick="clearActiveClass()">Clear</button>` : ''}
+      </div>
+    </div>
+
+    ${classCodes.length > 0 ? `
+      <div class="class-selector-wrap">
+        <span class="class-selector-label">View:</span>
+        <div class="class-pills">
+          <button class="class-pill ${adminClass === 'ALL' ? 'active' : ''}" onclick="setAdminClass('ALL')">All classes (${classCodes.length})</button>
+          ${classCodes.map(c => {
+            const count = submissions.filter(s => (s.classCode || '').toUpperCase() === c).length;
+            return `<button class="class-pill ${adminClass === c ? 'active' : ''}" onclick="setAdminClass('${escapeAttr(c)}')">${escapeHtml(c)} <span class="class-pill-count">${count}</span></button>`;
+          }).join('')}
+          ${submissions.some(s => !s.classCode) ? `<button class="class-pill ${adminClass === '__UNTAGGED__' ? 'active' : ''}" onclick="setAdminClass('__UNTAGGED__')">Untagged <span class="class-pill-count">${submissions.filter(s => !s.classCode).length}</span></button>` : ''}
+        </div>
+      </div>
+    ` : ''}
+
+    ${fbStatus}
+    ${sourceNote}
+
+    ${studentCount === 0 ? `
+      <div class="admin-section" style="text-align:center; padding:60px 20px;">
+        <div style="color:var(--muted); margin-bottom:16px;"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></div>
+        <h3>No submissions in this view</h3>
+        <p style="color:var(--muted); margin-top:6px;">Try switching the time filter, or wait for students to submit.</p>
+      </div>
+    ` : `
+      <div class="tab-bar">
+        <button class="tab-btn ${adminTab === 'overview' ? 'active' : ''}" onclick="setAdminTab('overview')">Overview</button>
+        <button class="tab-btn ${adminTab === 'detail' ? 'active' : ''}" onclick="setAdminTab('detail')">More detail</button>
+      </div>
+      ${adminTab === 'overview' ? overviewView : detailView}
+    `}
+
+    <div class="admin-section" id="detail-section" style="display:none;"></div>
+  `;
+  document.body.appendChild(panel);
+
+  window.__adminSubmissions = bestAttempts;
+}
+
+function avgDurationDisplay(attempts) {
+  const durs = attempts.map(a => a.durationSec).filter(d => d != null);
+  if (durs.length === 0) return '—';
+  const avg = Math.round(durs.reduce((a, b) => a + b, 0) / durs.length);
+  return `${Math.floor(avg / 60)}m ${avg % 60}s`;
+}
+
+function medianOf(arr) {
+  const sorted = [...arr].sort((a, b) => a - b);
+  const m = Math.floor(sorted.length / 2);
+  return sorted.length % 2 === 0 ? Math.round((sorted[m - 1] + sorted[m]) / 2) : sorted[m];
+}
+
+function pctColor(p) {
+  if (p >= 80) return '#15803d';
+  if (p >= 60) return '#ca8a04';
+  return '#dc2626';
+}
+
+function formatRelative(iso) {
+  const t = new Date(iso).getTime();
+  const diff = Date.now() - t;
+  const mins = Math.floor(diff / 60000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  const days = Math.floor(hrs / 24);
+  if (days < 7) return `${days}d ago`;
+  return new Date(iso).toLocaleDateString();
+}
+
+function escapeAttr(s) {
+  return String(s).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+
+function computeTeacherAction(topicRows, qRows, struggling, studentCount) {
+  const iconEmpty = `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>`;
+  const iconWarn = `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-4 4"/></svg>`;
+  const iconGood = `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3.3"/></svg>`;
+  const iconInfo = `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`;
+
+  if (studentCount === 0) {
+    return { severity: 'info', icon: iconEmpty, title: 'No data yet', detail: 'Waiting for student submissions.' };
+  }
+  const worstTopic = topicRows[0];
+  const worstQ = qRows[0];
+  const blankSuffix = (q) => q.blanks > 0 && !adminIgnoreBlanks
+    ? ` (${q.blanks} left blank)` : '';
+
+  if (worstTopic && worstTopic.pct < 60) {
+    return {
+      severity: 'warn',
+      icon: iconWarn,
+      title: `Hardest topic: ${worstTopic.topic} — ${worstTopic.pct}%`,
+      detail: `${worstTopic.correct} of ${worstTopic.total} answers correct${worstTopic.blanks && !adminIgnoreBlanks ? `, ${worstTopic.blanks} left blank` : ''}.${worstQ ? ` Hardest question: Q${worstQ.idx + 1} at ${worstQ.pct}%${blankSuffix(worstQ)}.` : ''} ${struggling.length} student${struggling.length === 1 ? '' : 's'} below 60%.`
+    };
+  }
+  if (worstQ && worstQ.pct < 50) {
+    return {
+      severity: 'warn',
+      icon: iconWarn,
+      title: `Hardest question: Q${worstQ.idx + 1} (${worstQ.topic}) — ${worstQ.pct}%`,
+      detail: `${worstQ.correct} of ${worstQ.total} got it right${blankSuffix(worstQ)}. Hardest topic: ${worstTopic.topic} at ${worstTopic.pct}%.`
+    };
+  }
+  if (worstTopic) {
+    return {
+      severity: 'good',
+      icon: iconGood,
+      title: `Hardest topic: ${worstTopic.topic} — ${worstTopic.pct}%`,
+      detail: `${struggling.length} student${struggling.length === 1 ? '' : 's'} below 60%. ${worstQ ? `Hardest question: Q${worstQ.idx + 1} at ${worstQ.pct}%${blankSuffix(worstQ)}.` : ''}`
+    };
+  }
+  return { severity: 'info', icon: iconInfo, title: 'Summary', detail: `${studentCount} student${studentCount === 1 ? '' : 's'} submitted.` };
+}
+
+function renderDistributionChart(dist, studentCount) {
+  if (studentCount === 0) return '<div class="empty-state">No data.</div>';
+  const max = Math.max(...dist.map(d => d.count), 1);
+  const W = 100, H = 160;
+  const barW = W / dist.length;
+  return `
+    <svg viewBox="0 0 ${W * 4} ${H + 40}" style="width:100%;height:200px;" preserveAspectRatio="none">
+      ${dist.map((d, i) => {
+        const h = (d.count / max) * H;
+        const x = i * barW * 4 + 8;
+        const y = H - h + 4;
+        const w = barW * 4 - 16;
+        return `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${d.color}" rx="4" />
+          ${d.count > 0 ? `<text x="${x + w/2}" y="${y - 6}" text-anchor="middle" font-size="14" font-weight="700" fill="${d.color}">${d.count}</text>` : ''}
+          <text x="${x + w/2}" y="${H + 22}" text-anchor="middle" font-size="11" fill="#64748b">${d.label}</text>
+        `;
+      }).join('')}
+    </svg>
+  `;
+}
+
+function renderTopicChart(topicRows) {
+  if (topicRows.length === 0) return '<div class="empty-state">No data.</div>';
+  return `<div class="topic-chart">
+    ${topicRows.map(r => {
+      const cls = r.pct >= 80 ? 'good' : r.pct >= 60 ? 'mid' : 'bad';
+      return `
+        <div class="topic-row-v2">
+          <div class="topic-name">${escapeHtml(r.topic)}</div>
+          <div class="topic-bar-wrap-v2">
+            <div class="topic-bar-v2 ${cls}" style="width:${r.pct}%;">
+              ${r.pct >= 25 ? `<span class="bar-label">${r.pct}%</span>` : ''}
+            </div>
+            ${r.pct < 25 ? `<span class="bar-label-out">${r.pct}%</span>` : ''}
+          </div>
+          <div class="topic-count">${r.correct}/${r.total}</div>
+        </div>
+      `;
+    }).join('')}
+  </div>`;
+}
+
+function renderQuestionChart(qRows) {
+  if (qRows.length === 0) return '<div class="empty-state">No data.</div>';
+  return `<div class="topic-chart">
+    ${qRows.map(q => {
+      const cls = q.pct >= 80 ? 'good' : q.pct >= 60 ? 'mid' : 'bad';
+      const typeBadge = q.type === 'mc' ? 'MC' : q.type === 'tf' ? 'T/F' : 'Fill';
+      const typeColor = q.type === 'mc' ? '#6d28d9' : q.type === 'tf' ? '#c2410c' : '#065f46';
+      return `
+        <div class="q-row">
+          <div class="q-meta-cell">
+            <span class="q-num-mini">Q${q.idx + 1}</span>
+            <span class="q-type-mini" style="color:${typeColor};">${typeBadge}</span>
+            <span class="q-topic-mini">${escapeHtml(q.topic)}</span>
+          </div>
+          <div class="q-text-mini">${escapeHtml(truncate(q.text, 90))}${q.blanks > 0 && !adminIgnoreBlanks ? `<span class="blank-badge" style="margin-left:6px;">${q.blanks} blank</span>` : ''}</div>
+          <div class="topic-bar-wrap-v2 small">
+            <div class="topic-bar-v2 ${cls}" style="width:${q.pct}%;">
+              ${q.pct >= 30 ? `<span class="bar-label">${q.pct}%</span>` : ''}
+            </div>
+            ${q.pct < 30 ? `<span class="bar-label-out">${q.pct}%</span>` : ''}
+          </div>
+          <div class="topic-count">${q.correct}/${q.total}</div>
+        </div>
+      `;
+    }).join('')}
+  </div>`;
+}
+
+function showDetailByName(name, classCode) {
+  const subs = window.__adminSubmissions || [];
+  const cc = (classCode || '').toUpperCase();
+  const sub = subs.find(s => s.studentName === name && (cc === '' || (s.classCode || '').toUpperCase() === cc))
+           || subs.find(s => s.studentName === name);
+  if (!sub) return;
+  showDetail(subs.indexOf(sub));
+}
+
+function showDetail(idx) {
+  const sub = (window.__adminSubmissions || [])[idx];
+  if (!sub) return;
+  const sec = document.getElementById('detail-section');
+  sec.style.display = 'block';
+  sec.innerHTML = `
+    <h3>🔎 ${escapeHtml(displayName(sub.studentName))} — ${sub.score}/${sub.total} (${sub.percentage}%)</h3>
+    <table class="submissions" style="margin-top:8px;">
+      <thead><tr><th>#</th><th>Topic</th><th>Question</th><th>Their Answer</th><th>Correct</th><th>Result</th></tr></thead>
+      <tbody>
+        ${(sub.perQuestion || []).map((q, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${escapeHtml(q.topic)}</td>
+            <td style="max-width:300px;">${escapeHtml(q.questionText.slice(0, 80))}${q.questionText.length > 80 ? '…' : ''}</td>
+            <td style="color:${q.correct ? '#166534' : '#991b1b'};">${escapeHtml(String(q.studentAnswer))}</td>
+            <td style="color:#166534;">${escapeHtml(String(q.correctAnswer))}</td>
+            <td>${q.correct ? '<span class="score-pill good">✓</span>' : '<span class="score-pill bad">✗</span>'}</td>
+          </tr>`).join('')}
+      </tbody>
+    </table>
+  `;
+  sec.scrollIntoView({ behavior: 'smooth' });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function exportCsv() {
+  const subs = window.__adminSubmissions || [];
+  if (subs.length === 0) { alert('No submissions to export.'); return; }
+  const rows = [['Student', 'Class', 'Score', 'Total', 'Answered', 'Blank', 'Raw %', 'Adjusted % (answered only)', 'DurationSec', 'SubmittedAt']];
+  subs.forEach(s => {
+    const answered = s._answered != null ? s._answered : (s.perQuestion || []).filter(q => q.answered).length;
+    const blanks = s.total - answered;
+    const adjusted = answered > 0 ? Math.round(s.score / answered * 100) : 0;
+    rows.push([s.studentName, s.classCode || '', s.score, s.total, answered, blanks, s.percentage, adjusted, s.durationSec || '', s.submittedAt || '']);
+  });
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  const suffix = adminClass === 'ALL' ? 'all-classes' : adminClass;
+  link.download = `quiz_${suffix}_${Date.now()}.csv`;
+  link.click();
+}
+
+function clearLocalData() {
+  if (!confirm('Clear submissions saved on THIS device only? (Firebase data is unaffected.)')) return;
+  localStorage.removeItem('quizSubmissions');
+  openAdminPanel();
+}
+
+/* ════════════════════════════════════════════════════
+   PDF EXPORT  —  builds a print-only report and calls
+   window.print(), which gives "Save as PDF" in every
+   modern browser. No external libraries needed.
+   ════════════════════════════════════════════════════ */
+function exportPdf() {
+  const subs = window.__adminSubmissions || [];
+  if (subs.length === 0) { alert('No submissions to export.'); return; }
+
+  const defaultLabel = adminClass === 'ALL'
+    ? 'All Classes'
+    : adminClass === '__UNTAGGED__' ? 'Untagged' : adminClass;
+  const label = prompt('Class name for this report (shown on the PDF cover):', defaultLabel);
+  if (label === null) return; // cancelled
+  const className = label.trim() || defaultLabel;
+
+  // Recompute stats fresh for the print view (matches what's on screen)
+  const studentCount = subs.length;
+  const percentages = subs.map(s => s._adjustedPercentage != null ? s._adjustedPercentage : (s.percentage || 0));
+  const avgPct = studentCount ? Math.round(percentages.reduce((a, b) => a + b, 0) / studentCount) : 0;
+  const median = studentCount ? medianOf(percentages) : 0;
+  const highest = studentCount ? Math.max(...percentages) : 0;
+  const lowest  = studentCount ? Math.min(...percentages) : 0;
+  const struggling = subs.filter(s => (s._adjustedPercentage != null ? s._adjustedPercentage : s.percentage) < 60).length;
+
+  const dist = [
+    { label: '90-100%', count: percentages.filter(p => p >= 90).length, color: '#15803d' },
+    { label: '70-89%',  count: percentages.filter(p => p >= 70 && p < 90).length, color: '#65a30d' },
+    { label: '50-69%',  count: percentages.filter(p => p >= 50 && p < 70).length, color: '#f59e0b' },
+    { label: '30-49%',  count: percentages.filter(p => p >= 30 && p < 50).length, color: '#ea580c' },
+    { label: '0-29%',   count: percentages.filter(p => p < 30).length, color: '#dc2626' }
+  ];
+  const distMax = Math.max(...dist.map(d => d.count), 1);
+
+  // Topic stats
+  const topicStats = {};
+  subs.forEach(sub => {
+    (sub.perQuestion || []).forEach(q => {
+      if (adminIgnoreBlanks && !q.answered) return;
+      if (!topicStats[q.topic]) topicStats[q.topic] = { correct: 0, total: 0, blanks: 0 };
+      topicStats[q.topic].total += 1;
+      if (q.correct) topicStats[q.topic].correct += 1;
+      if (!q.answered) topicStats[q.topic].blanks += 1;
+    });
+  });
+  const topicRows = Object.entries(topicStats)
+    .map(([topic, s]) => ({ topic, pct: s.total ? Math.round(s.correct / s.total * 100) : 0, correct: s.correct, total: s.total, blanks: s.blanks }))
+    .sort((a, b) => a.pct - b.pct);
+
+  // Question stats
+  const qStats = QUESTIONS.map((q, idx) => ({
+    idx, topic: q.topic, type: q.type, text: stripHtml(q.text),
+    correct: 0, total: 0, blanks: 0
+  }));
+  subs.forEach(sub => {
+    (sub.perQuestion || []).forEach(pq => {
+      const idx = pq.qIndex;
+      if (!qStats[idx]) return;
+      if (adminIgnoreBlanks && !pq.answered) return;
+      qStats[idx].total += 1;
+      if (pq.correct) qStats[idx].correct += 1;
+      if (!pq.answered) qStats[idx].blanks += 1;
+    });
+  });
+  const qRows = qStats.filter(q => q.total > 0)
+    .map(q => ({ ...q, pct: Math.round(q.correct / q.total * 100) }))
+    .sort((a, b) => a.pct - b.pct);
+
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const blanksMode = adminIgnoreBlanks ? 'Blanks excluded from accuracy' : 'Blanks counted as wrong';
+
+  const sortedSubs = [...subs].sort((a, b) =>
+    (b._adjustedPercentage != null ? b._adjustedPercentage : b.percentage)
+    - (a._adjustedPercentage != null ? a._adjustedPercentage : a.percentage));
+
+  // Build the print container
+  const container = document.createElement('div');
+  container.id = 'pdf-report';
+  container.innerHTML = `
+    <div class="pdf-page">
+      <div class="pdf-header">
+        <div>
+          <h1>Python Basics — Do Now</h1>
+          <h2>Class Report: ${escapeHtml(className)}</h2>
+        </div>
+        <div class="pdf-meta">
+          <div>${dateStr}</div>
+          <div class="pdf-meta-sub">${studentCount} student${studentCount === 1 ? '' : 's'}  ·  ${blanksMode}</div>
+        </div>
+      </div>
+
+      <div class="pdf-stats-row">
+        <div class="pdf-stat"><div class="pdf-stat-label">Class Average</div><div class="pdf-stat-value" style="color:${pctColor(avgPct)};">${avgPct}%</div><div class="pdf-stat-sub">median ${median}%</div></div>
+        <div class="pdf-stat"><div class="pdf-stat-label">Range</div><div class="pdf-stat-value" style="font-size:1.6rem;">${lowest}–${highest}%</div><div class="pdf-stat-sub">lowest – highest</div></div>
+        <div class="pdf-stat"><div class="pdf-stat-label">Below 60%</div><div class="pdf-stat-value" style="color:${struggling === 0 ? '#15803d' : '#dc2626'};">${struggling}</div><div class="pdf-stat-sub">need support</div></div>
+        <div class="pdf-stat"><div class="pdf-stat-label">Mastery (≥80%)</div><div class="pdf-stat-value" style="color:#15803d;">${dist[0].count + dist[1].count}</div><div class="pdf-stat-sub">students</div></div>
+      </div>
+
+      <h3 class="pdf-section-h">Score Distribution</h3>
+      <div class="pdf-dist-chart">
+        ${dist.map(d => {
+          const h = (d.count / distMax) * 100;
+          return `<div class="pdf-dist-col">
+            <div class="pdf-dist-count">${d.count}</div>
+            <div class="pdf-dist-bar-wrap"><div class="pdf-dist-bar" style="height:${h}%;background:${d.color};"></div></div>
+            <div class="pdf-dist-label">${d.label}</div>
+          </div>`;
+        }).join('')}
+      </div>
+
+      <h3 class="pdf-section-h">Topic Mastery</h3>
+      <div class="pdf-topic-chart">
+        ${topicRows.map(r => {
+          const cls = r.pct >= 80 ? 'good' : r.pct >= 60 ? 'mid' : 'bad';
+          return `<div class="pdf-topic-row">
+            <div class="pdf-topic-name">${escapeHtml(r.topic)}</div>
+            <div class="pdf-topic-bar-wrap">
+              <div class="pdf-topic-bar ${cls}" style="width:${r.pct}%;"></div>
+            </div>
+            <div class="pdf-topic-pct">${r.pct}% <span class="pdf-topic-frac">${r.correct}/${r.total}</span></div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="pdf-page pdf-page-break">
+      <h3 class="pdf-section-h">Question Difficulty</h3>
+      <table class="pdf-table">
+        <thead><tr><th>Q</th><th>Type</th><th>Topic</th><th>Question</th><th>Accuracy</th><th>Bar</th></tr></thead>
+        <tbody>
+          ${qRows.map(q => {
+            const cls = q.pct >= 80 ? 'good' : q.pct >= 60 ? 'mid' : 'bad';
+            const typeLabel = q.type === 'mc' ? 'MC' : q.type === 'tf' ? 'T/F' : 'Fill';
+            const blankNote = q.blanks > 0 && !adminIgnoreBlanks ? ` (${q.blanks} blank)` : '';
+            return `<tr>
+              <td><strong>Q${q.idx + 1}</strong></td>
+              <td>${typeLabel}</td>
+              <td>${escapeHtml(q.topic)}</td>
+              <td class="pdf-q-text">${escapeHtml(q.text)}${blankNote ? `<span class="pdf-blank-note">${blankNote}</span>` : ''}</td>
+              <td><strong>${q.pct}%</strong> <span class="pdf-frac">${q.correct}/${q.total}</span></td>
+              <td><div class="pdf-bar-wrap-mini"><div class="pdf-bar-mini ${cls}" style="width:${q.pct}%;"></div></div></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pdf-page pdf-page-break">
+      <h3 class="pdf-section-h">All Students <span style="font-weight:400;color:#64748b;font-size:.8rem;">(best attempt, sorted by score)</span></h3>
+      <table class="pdf-table">
+        <thead><tr><th>#</th><th>Student</th><th>Class</th><th>Score</th><th>Answered</th><th>Time</th></tr></thead>
+        <tbody>
+          ${sortedSubs.map((s, i) => {
+            const pct = s._adjustedPercentage != null ? s._adjustedPercentage : s.percentage;
+            const cls = pct >= 80 ? 'good' : pct >= 60 ? 'mid' : 'bad';
+            const answered = s._answered != null ? s._answered : (s.perQuestion || []).filter(q => q.answered).length;
+            const dur = s.durationSec != null ? `${Math.floor(s.durationSec/60)}m ${s.durationSec%60}s` : '—';
+            return `<tr>
+              <td>${i + 1}</td>
+              <td><strong>${escapeHtml(displayName(s.studentName))}</strong></td>
+              <td>${escapeHtml(s.classCode || '—')}</td>
+              <td><span class="pdf-score-pill ${cls}">${pct}%</span> <span class="pdf-frac">${s.score}/${s.total}</span></td>
+              <td>${answered}/${s.total}${(s.total - answered) > 0 ? ` <span class="pdf-blank-note">·${s.total - answered} blank</span>` : ''}</td>
+              <td>${dur}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+      <div class="pdf-footer">Generated ${now.toLocaleString('en-GB')}  ·  Python Do Now Quiz</div>
+    </div>
+  `;
+  document.body.appendChild(container);
+  document.body.classList.add('printing');
+
+  // Cleanup once the print dialog closes (or after a fallback timeout)
+  const cleanup = () => {
+    document.body.classList.remove('printing');
+    if (container.parentNode) container.parentNode.removeChild(container);
+    window.removeEventListener('afterprint', cleanup);
+  };
+  window.addEventListener('afterprint', cleanup);
+
+  // Trigger the browser's print dialog
+  setTimeout(() => window.print(), 100);
+  // Safety net in case afterprint doesn't fire on this browser
+  setTimeout(cleanup, 60_000);
+}
+
+function adminSignOut() {
+  if (!confirm('Sign out of admin on this device? You will need the password again next time.')) return;
+  adminUnlocked = false;
+  try { localStorage.removeItem('adminToken'); } catch (e) {}
+  closeAdminPanel();
+}
+
+/* ════════════════════════════════════════════════════
+   STUDENT REPORT (Canvas → PNG download)
+   ════════════════════════════════════════════════════ */
+function truncate(str, max) {
+  return str.length > max ? str.slice(0, max - 1) + '…' : str;
+}
+
+function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);      ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+  if (fill)   { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke(); }
+}
+
+function generateStudentReport() {
+  const total  = QUESTIONS.length;
+  const score  = QUESTIONS.map((_, i) => checkCorrect(i)).filter(Boolean).length;
+  const pct    = Math.round(score / total * 100);
+  const wrong  = QUESTIONS.map((_, i) => i).filter(i => !checkCorrect(i));
+  const dateStr = new Date().toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  const scoreColor = pct >= 80 ? '#22c55e' : pct >= 60 ? '#f59e0b' : '#ef4444';
+
+  const W            = 940;
+  const PAD          = 36;
+  const HEADER_H     = 110;
+  const SUMMARY_H    = 110;
+  const SEC_GAP      = 28;
+  const TBL_HEAD_H   = 38;
+  const TBL_ROW_H    = 44;
+  const WRONG_ROW_H  = 86;
+  const FOOTER_H     = 50;
+
+  const H = HEADER_H
+    + SEC_GAP + SUMMARY_H
+    + SEC_GAP + 22 + TBL_HEAD_H + TBL_ROW_H * total
+    + (wrong.length > 0 ? SEC_GAP + 22 + wrong.length * (WRONG_ROW_H + 8) : 0)
+    + SEC_GAP + FOOTER_H;
+
+  const canvas = document.createElement('canvas');
+  canvas.width  = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  ctx.fillStyle = '#f0f4ff';
+  ctx.fillRect(0, 0, W, H);
+
+  // Header
+  const hGrad = ctx.createLinearGradient(0, 0, W, 0);
+  hGrad.addColorStop(0, '#1d4ed8');
+  hGrad.addColorStop(1, '#3b82f6');
+  ctx.fillStyle = hGrad;
+  ctx.fillRect(0, 0, W, HEADER_H);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.07)';
+  ctx.beginPath(); ctx.arc(W - 50, 50, 90, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 26px "Segoe UI", sans-serif';
+  ctx.fillText('Python Basics Quiz — Do Now', PAD, 38);
+  ctx.font = 'bold 16px "Segoe UI", sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,.95)';
+  ctx.fillText(classCode ? `${studentName}  ·  Class ${classCode}` : studentName, PAD, 62);
+  ctx.font = '13px "Segoe UI", sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,.82)';
+  ctx.fillText('Casting · Data Types · Print · Syntax & Logic Errors · Input', PAD, 82);
+  ctx.fillText(dateStr, PAD, 100);
+
+  // Score Summary
+  let y = HEADER_H + SEC_GAP;
+  roundRect(ctx, PAD, y, W - PAD * 2, SUMMARY_H, 12, '#fff', '#e2e8f0');
+
+  ctx.fillStyle = scoreColor;
+  ctx.font = 'bold 50px "Segoe UI", sans-serif';
+  ctx.fillText(`${score}/${total}`, PAD + 22, y + 62);
+  ctx.font = 'bold 20px "Segoe UI", sans-serif';
+  ctx.fillText(`${pct}%`, PAD + 22, y + 88);
+
+  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(PAD + 145, y + 16); ctx.lineTo(PAD + 145, y + SUMMARY_H - 16); ctx.stroke();
+
+  ctx.fillStyle = '#64748b';
+  ctx.font = '14px "Segoe UI", sans-serif';
+  ctx.fillText(`Correct: ${score}   ·   Incorrect: ${total - score}   ·   Score: ${pct}%`, PAD + 164, y + 38);
+
+  const grade = pct >= 80 ? 'Great work!' : pct >= 60 ? 'Good effort — keep practising!' : 'Keep going — you can do it!';
+  ctx.fillStyle = scoreColor;
+  ctx.font = 'bold 14px "Segoe UI", sans-serif';
+  ctx.fillText(grade, PAD + 164, y + 62);
+
+  // All Questions Table
+  y += SUMMARY_H + SEC_GAP;
+  ctx.fillStyle = '#1e293b';
+  ctx.font = 'bold 15px "Segoe UI", sans-serif';
+  ctx.fillText('Question Breakdown', PAD, y);
+  y += 18;
+
+  roundRect(ctx, PAD, y, W - PAD * 2, TBL_HEAD_H, 8, '#1d4ed8', null);
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 12px "Segoe UI", sans-serif';
+  const colX = [PAD + 10, PAD + 44, PAD + 120, PAD + 400, PAD + 600, PAD + 768];
+  ['#', 'Type', 'Topic / Question', 'Your Answer', 'Correct Answer', 'Result'].forEach((h, i) => ctx.fillText(h, colX[i], y + 25));
+  y += TBL_HEAD_H;
+
+  QUESTIONS.forEach((q, qi) => {
+    const correct = checkCorrect(qi);
+    roundRect(ctx, PAD, y, W - PAD * 2, TBL_ROW_H, 0, qi % 2 === 0 ? '#fff' : '#f8fafc', null);
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(PAD, y + TBL_ROW_H); ctx.lineTo(W - PAD, y + TBL_ROW_H); ctx.stroke();
+
+    const mid = y + TBL_ROW_H / 2 + 5;
+
+    ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px "Segoe UI", sans-serif';
+    ctx.fillText(qi + 1, colX[0], mid);
+
+    const [tbg, tfg] = q.type === 'mc' ? ['#ede9fe','#6d28d9'] : q.type === 'tf' ? ['#fff7ed','#c2410c'] : ['#ecfdf5','#065f46'];
+    const typeLabel  = q.type === 'mc' ? 'MC' : q.type === 'tf' ? 'T/F' : 'Fill';
+    roundRect(ctx, colX[1], y + 10, 36, 22, 5, tbg, null);
+    ctx.fillStyle = tfg; ctx.font = 'bold 11px "Segoe UI", sans-serif';
+    ctx.fillText(typeLabel, colX[1] + 5, y + 26);
+
+    ctx.fillStyle = '#1e293b'; ctx.font = '12px "Segoe UI", sans-serif';
+    ctx.fillText(`${q.topic}`, colX[2], mid - 7);
+    ctx.fillStyle = '#64748b'; ctx.font = '11px "Segoe UI", sans-serif';
+    ctx.fillText(truncate(stripHtml(q.text), 42), colX[2], mid + 8);
+
+    ctx.fillStyle = correct ? '#15803d' : '#b91c1c';
+    ctx.font = '12px "Segoe UI", sans-serif';
+    ctx.fillText(truncate(getDisplayAnswer(qi), 28), colX[3], mid);
+
+    ctx.fillStyle = '#15803d';
+    ctx.fillText(truncate(getCorrectDisplay(qi), 28), colX[4], mid);
+
+    roundRect(ctx, colX[5] - 2, y + 9, 90, 24, 6, correct ? '#dcfce7' : '#fee2e2', null);
+    ctx.fillStyle = correct ? '#166534' : '#991b1b';
+    ctx.font = 'bold 12px "Segoe UI", sans-serif';
+    ctx.fillText(correct ? '✓ Correct' : '✗ Wrong', colX[5] + 6, y + 26);
+
+    y += TBL_ROW_H;
+  });
+
+  // Questions to Review
+  if (wrong.length > 0) {
+    y += SEC_GAP;
+    ctx.fillStyle = '#1e293b';
+    ctx.font = 'bold 15px "Segoe UI", sans-serif';
+    ctx.fillText('Questions to Review', PAD, y);
+    y += 18;
+
+    wrong.forEach(qi => {
+      const q = QUESTIONS[qi];
+      roundRect(ctx, PAD, y, W - PAD * 2, WRONG_ROW_H, 10, '#fff', '#fecaca');
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(PAD, y, 5, WRONG_ROW_H);
+
+      ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px "Segoe UI", sans-serif';
+      ctx.fillText(`Q${qi + 1}  ·  ${q.topic}  ·  ${TYPE_LABELS[q.type]}`, PAD + 16, y + 18);
+
+      ctx.fillStyle = '#1e293b'; ctx.font = '13px "Segoe UI", sans-serif';
+      ctx.fillText(truncate(stripHtml(q.text), 90), PAD + 16, y + 36);
+
+      ctx.fillStyle = '#b91c1c'; ctx.font = '12px "Segoe UI", sans-serif';
+      ctx.fillText(`✗ Your answer:     ${truncate(getDisplayAnswer(qi), 55)}`, PAD + 16, y + 57);
+
+      ctx.fillStyle = '#166534'; ctx.font = '12px "Segoe UI", sans-serif';
+      ctx.fillText(`✓ Correct answer:  ${truncate(getCorrectDisplay(qi), 55)}`, PAD + 16, y + 74);
+
+      y += WRONG_ROW_H + 8;
+    });
+  }
+
+  // Footer
+  y += SEC_GAP;
+  ctx.fillStyle = '#e2e8f0';
+  ctx.fillRect(PAD, y, W - PAD * 2, 1);
+  y += 14;
+  ctx.fillStyle = '#94a3b8'; ctx.font = '12px "Segoe UI", sans-serif';
+  ctx.fillText(`${studentName}  ·  Python Do Now Quiz`, PAD, y + 12);
+  ctx.textAlign = 'right';
+  ctx.fillText(`Score: ${score}/${total} (${pct}%)  ·  ${dateStr}`, W - PAD, y + 12);
+  ctx.textAlign = 'left';
+
+  // Download
+  const safeName = studentName.replace(/[^a-z0-9]+/gi, '_');
+  const link = document.createElement('a');
+  link.download = `python_quiz_${safeName}_${Date.now()}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+</script>
+</body>
+</html>

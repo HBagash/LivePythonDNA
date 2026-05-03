@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -596,6 +596,342 @@
     .pro-max-btn.danger:hover { background: #dc2626; box-shadow: 0 4px 12px rgba(239,68,68,0.25); transform: translateY(-1px); }
     .pro-max-btn.outline { background: white; border: 1px solid rgba(0,0,0,0.15); color: #1e293b; }
     .pro-max-btn.outline:hover { background: #f8fafc; border-color: rgba(0,0,0,0.3); }
+    .pro-max-btn.primary { background: #2563eb; color: white; }
+    .pro-max-btn.primary:hover { background: #1d4ed8; box-shadow: 0 4px 12px rgba(37,99,235,0.25); transform: translateY(-1px); }
+
+    /* ── Question Bank Modal ─────────────────────────── */
+    .qb-modal {
+      max-width: 1080px; width: 100%;
+      max-height: 88vh;
+      padding: 24px 28px 20px;
+      text-align: left;
+      display: flex; flex-direction: column;
+    }
+    .qb-modal h2 { text-align: left; margin-bottom: 4px; }
+    .qb-modal p.sub { text-align: left; margin-bottom: 16px; }
+    .qb-toolbar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin-bottom: 14px;
+    }
+    .qb-toolbar input.qb-search {
+      flex: 1 1 220px; min-width: 180px;
+      padding: 8px 12px; border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.15);
+      background: white; font-size: 0.9rem; outline: none;
+    }
+    .qb-toolbar select {
+      padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.15);
+      background: white; font-size: 0.9rem; outline: none; font-family: inherit;
+    }
+    .qb-toolbar .qb-toolbar-spacer { flex: 1; }
+    .qb-toolbar label.qb-checkbox {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.85rem; color: #475569; cursor: pointer;
+      padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,0.6);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .qb-body {
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 16px; flex: 1; min-height: 0;
+    }
+    @media (max-width: 880px) { .qb-body { grid-template-columns: 1fr; } }
+    .qb-list {
+      background: rgba(255,255,255,0.7); border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 14px;
+      overflow: auto; max-height: 60vh;
+    }
+    .qb-list-empty { padding: 30px 16px; text-align: center; color: #64748b; font-size: 0.9rem; }
+    .qb-row {
+      display: grid; grid-template-columns: 36px 1fr auto; gap: 10px;
+      align-items: center;
+      padding: 10px 14px; border-bottom: 1px solid rgba(0,0,0,0.06);
+      cursor: pointer; transition: background 0.12s;
+    }
+    .qb-row:last-child { border-bottom: none; }
+    .qb-row:hover { background: rgba(37,99,235,0.05); }
+    .qb-row.selected { background: rgba(37,99,235,0.1); }
+    .qb-row.archived { opacity: 0.55; }
+    .qb-row .qb-num {
+      font-size: 0.8rem; font-weight: 700; color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+    }
+    .qb-row .qb-row-main { min-width: 0; }
+    .qb-row .qb-row-title {
+      font-weight: 600; font-size: 0.92rem; color: #0f172a;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .qb-row .qb-row-meta {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px;
+      font-size: 0.75rem; color: #64748b;
+    }
+    .qb-tag {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      background: rgba(15,23,42,0.06); color: #334155; font-weight: 600;
+    }
+    .qb-tag.type-mc { background: #ede9fe; color: #6d28d9; }
+    .qb-tag.type-tf { background: #fff7ed; color: #c2410c; }
+    .qb-tag.type-fill { background: #ecfdf5; color: #065f46; }
+    .qb-tag.diff-easy { background: #ecfdf5; color: #065f46; }
+    .qb-tag.diff-medium { background: #fef3c7; color: #92400e; }
+    .qb-tag.diff-hard { background: #fee2e2; color: #991b1b; }
+    .qb-tag.archived-tag { background: #f1f5f9; color: #475569; }
+    .qb-row-actions { display: flex; gap: 4px; }
+    .qb-row-actions button {
+      background: transparent; border: 1px solid rgba(0,0,0,0.08); border-radius: 6px;
+      padding: 4px 8px; font-size: 0.75rem; cursor: pointer; color: #475569;
+    }
+    .qb-row-actions button:hover { background: rgba(0,0,0,0.04); color: #0f172a; }
+
+    .qb-preview {
+      background: rgba(255,255,255,0.7); border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 14px; padding: 18px;
+      overflow: auto; max-height: 60vh;
+    }
+    .qb-preview-empty { color: #64748b; font-size: 0.9rem; text-align: center; padding: 30px 10px; }
+    .qb-preview h3 { font-size: 0.95rem; color: #0f172a; margin: 0 0 4px; font-weight: 700; }
+    .qb-preview .qb-preview-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .qb-preview .qb-preview-text {
+      font-size: 0.95rem; color: #1e293b; line-height: 1.5;
+      padding: 12px 14px; background: white; border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 10px; margin-bottom: 12px;
+    }
+    .qb-preview .qb-preview-text code {
+      background: #f1f5f9; padding: 1px 6px; border-radius: 4px;
+      font-family: 'Fira Code', monospace; font-size: 0.88rem;
+    }
+    .qb-preview-options { display: flex; flex-direction: column; gap: 6px; }
+    .qb-preview-option {
+      display: flex; gap: 10px; align-items: center;
+      padding: 8px 12px; border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 10px; background: white; font-size: 0.9rem;
+    }
+    .qb-preview-option.correct {
+      border-color: #16a34a; background: rgba(22,163,74,0.08);
+    }
+    .qb-preview-option .qb-letter {
+      width: 22px; height: 22px; border-radius: 50%; background: #f1f5f9;
+      color: #334155; font-weight: 700; font-size: 0.78rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .qb-preview-option.correct .qb-letter { background: #16a34a; color: white; }
+    .qb-preview-answer {
+      margin-top: 10px; font-size: 0.85rem; color: #334155;
+      padding: 8px 12px; background: rgba(22,163,74,0.08);
+      border: 1px solid rgba(22,163,74,0.25); border-radius: 8px;
+    }
+    .qb-preview-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
+    .qb-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap;
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.08);
+    }
+    .qb-foot-left { display: flex; gap: 8px; flex-wrap: wrap; }
+    .qb-foot-right { display: flex; gap: 8px; flex-wrap: wrap; }
+    .qb-status { font-size: 0.82rem; color: #64748b; }
+
+    /* ── Question Editor Modal ───────────────────────── */
+    .qe-modal {
+      max-width: 640px; width: 100%; max-height: 90vh;
+      padding: 24px 28px 20px;
+      text-align: left;
+      overflow: auto;
+    }
+    .qe-modal h2 { text-align: left; margin-bottom: 4px; }
+    .qe-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .qe-grid.full { grid-template-columns: 1fr; }
+    @media (max-width: 600px) { .qe-grid { grid-template-columns: 1fr; } }
+    .qe-field { display: flex; flex-direction: column; gap: 4px; }
+    .qe-field label { font-size: 0.78rem; font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: 0.3px; }
+    .qe-field input, .qe-field select, .qe-field textarea {
+      padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.15);
+      background: white; font-size: 0.92rem; outline: none; font-family: inherit;
+    }
+    .qe-field input:focus, .qe-field select:focus, .qe-field textarea:focus {
+      border-color: #2563eb;
+    }
+    .qe-field textarea { min-height: 70px; resize: vertical; }
+    .qe-field .qe-hint { font-size: 0.75rem; color: #64748b; margin-top: 2px; }
+    .qe-options-list { display: flex; flex-direction: column; gap: 6px; }
+    .qe-option-row { display: flex; gap: 8px; align-items: center; }
+    .qe-option-row input[type="text"] { flex: 1; }
+    .qe-option-row .qe-correct {
+      display: flex; align-items: center; gap: 4px; font-size: 0.82rem;
+      color: #475569; padding: 6px 10px; border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 8px; background: white; cursor: pointer;
+    }
+    .qe-option-row .qe-correct.checked { background: rgba(22,163,74,0.1); border-color: #16a34a; color: #166534; }
+    .qe-option-row button.qe-remove {
+      background: transparent; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px;
+      padding: 6px 8px; font-size: 0.85rem; cursor: pointer; color: #ef4444;
+    }
+    .qe-add-option {
+      align-self: flex-start; margin-top: 4px; padding: 6px 12px;
+      background: white; border: 1px dashed rgba(0,0,0,0.2); border-radius: 8px;
+      font-size: 0.82rem; cursor: pointer; color: #475569;
+    }
+    .qe-add-option:hover { border-color: #2563eb; color: #2563eb; }
+    .qe-tf { display: flex; gap: 8px; }
+    .qe-tf button {
+      flex: 1; padding: 10px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.1);
+      background: white; font-size: 0.95rem; font-weight: 600; cursor: pointer; color: #475569;
+    }
+    .qe-tf button.checked { background: rgba(22,163,74,0.1); border-color: #16a34a; color: #166534; }
+    .qe-errors {
+      background: #fee2e2; border: 1px solid #fecaca; color: #991b1b;
+      padding: 10px 12px; border-radius: 8px; font-size: 0.85rem;
+      margin-bottom: 12px; display: none;
+    }
+    .qe-errors.show { display: block; }
+    .qe-errors ul { margin: 4px 0 0 18px; padding: 0; }
+    .qe-foot {
+      display: flex; justify-content: space-between; gap: 8px;
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.08);
+      flex-wrap: wrap;
+    }
+    .qe-foot-left { display: flex; gap: 8px; flex-wrap: wrap; }
+    .qe-foot-right { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* ── Do Now Creator Modal (Phase 5) ──────────────── */
+    .dnc-modal {
+      max-width: 1080px; width: 100%;
+      max-height: 90vh;
+      padding: 24px 28px 20px;
+      text-align: left;
+      display: flex; flex-direction: column;
+    }
+    .dnc-modal h2 { text-align: left; margin-bottom: 4px; }
+    .dnc-modal p.sub { text-align: left; margin-bottom: 14px; }
+    .dnc-meta {
+      display: grid; grid-template-columns: 2fr 1fr auto; gap: 10px;
+      margin-bottom: 12px; align-items: end;
+    }
+    @media (max-width: 720px) { .dnc-meta { grid-template-columns: 1fr; } }
+    .dnc-meta .qe-field { display: flex; flex-direction: column; gap: 4px; }
+    .dnc-meta label {
+      font-size: 0.78rem; font-weight: 600; color: #475569;
+      text-transform: uppercase; letter-spacing: 0.3px;
+    }
+    .dnc-meta input, .dnc-meta select {
+      padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.15);
+      background: white; font-size: 0.92rem; outline: none; font-family: inherit;
+    }
+    .dnc-status-bar {
+      display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+      font-size: 0.82rem; color: #475569; margin-bottom: 10px;
+    }
+    .dnc-status-pill {
+      padding: 2px 10px; border-radius: 999px; font-weight: 600; font-size: 0.78rem;
+      background: #f1f5f9; color: #475569; border: 1px solid rgba(0,0,0,0.06);
+    }
+    .dnc-status-pill.draft { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .dnc-status-pill.published { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .dnc-body {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px; flex: 1; min-height: 0;
+    }
+    @media (max-width: 880px) { .dnc-body { grid-template-columns: 1fr; } }
+    .dnc-pane {
+      background: rgba(255,255,255,0.7); border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 14px; display: flex; flex-direction: column;
+      max-height: 60vh; overflow: hidden;
+    }
+    .dnc-pane-head {
+      padding: 10px 14px; border-bottom: 1px solid rgba(0,0,0,0.06);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.85rem; font-weight: 600; color: #0f172a;
+    }
+    .dnc-pane-head input.dnc-search {
+      flex: 1; padding: 6px 10px; border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.15); background: white;
+      font-size: 0.85rem; outline: none; min-width: 100px;
+    }
+    .dnc-list { flex: 1; overflow: auto; }
+    .dnc-list-empty { padding: 28px 14px; text-align: center; color: #64748b; font-size: 0.88rem; }
+    .dnc-row {
+      display: grid; grid-template-columns: 26px 1fr auto; gap: 10px;
+      align-items: center;
+      padding: 9px 14px; border-bottom: 1px solid rgba(0,0,0,0.06);
+      cursor: pointer; transition: background 0.12s;
+    }
+    .dnc-row:last-child { border-bottom: none; }
+    .dnc-row:hover { background: rgba(37,99,235,0.05); }
+    .dnc-row.in-set { background: rgba(37,99,235,0.08); }
+    .dnc-row .dnc-num {
+      font-size: 0.78rem; font-weight: 700; color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+    }
+    .dnc-row .dnc-row-main { min-width: 0; }
+    .dnc-row .dnc-row-title {
+      font-weight: 600; font-size: 0.9rem; color: #0f172a;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .dnc-row .dnc-row-meta {
+      display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px;
+      font-size: 0.72rem; color: #64748b;
+    }
+    .dnc-row-actions { display: flex; gap: 4px; }
+    .dnc-row-actions button {
+      background: transparent; border: 1px solid rgba(0,0,0,0.08); border-radius: 6px;
+      padding: 4px 8px; font-size: 0.75rem; cursor: pointer; color: #2563eb;
+    }
+    .dnc-row-actions button:hover { background: rgba(37,99,235,0.06); }
+    .dnc-row-actions button.minus { color: #ef4444; }
+    .dnc-row-actions button.minus:hover { background: rgba(239,68,68,0.08); }
+    .dnc-row-actions button.move {
+      color: #475569; padding: 4px 6px; font-weight: 700;
+    }
+    .dnc-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap;
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.08);
+    }
+    .dnc-foot-left { display: flex; gap: 8px; flex-wrap: wrap; }
+    .dnc-foot-right { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Student preview overlay */
+    .dnc-preview-overlay {
+      position: fixed; inset: 0;
+      background: rgba(15,23,42,0.6);
+      display: none; align-items: center; justify-content: center;
+      z-index: 10003;
+    }
+    .dnc-preview-overlay.show { display: flex; }
+    .dnc-preview-card {
+      background: white; border-radius: 14px;
+      max-width: 760px; width: 90%; max-height: 86vh; overflow: auto;
+      padding: 22px 26px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    }
+    .dnc-preview-card h2 { margin: 0 0 4px; font-size: 1.2rem; color: #0f172a; }
+    .dnc-preview-card .dnc-preview-sub { color: #64748b; font-size: 0.85rem; margin-bottom: 14px; }
+    .dnc-preview-q {
+      margin-bottom: 14px; padding: 14px 16px;
+      border: 1px solid rgba(0,0,0,0.08); border-radius: 10px; background: #f8fafc;
+    }
+    .dnc-preview-q .dnc-preview-q-num {
+      font-size: 0.72rem; font-weight: 700; color: #2563eb;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .dnc-preview-q .dnc-preview-q-text { font-size: 0.95rem; margin: 4px 0 8px; }
+    .dnc-preview-q code {
+      background: #f1f5f9; border: 1px solid #dde4ed;
+      padding: 1px 6px; border-radius: 4px;
+      font-family: 'Consolas', monospace; font-size: 0.86em;
+    }
+    .dnc-preview-foot {
+      display: flex; justify-content: flex-end; gap: 8px;
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(0,0,0,0.08);
+    }
+
+    /* Active assignment chip in admin bar */
+    .active-assignment-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(34,197,94,0.12); color: #166534;
+      font-size: 0.78rem; font-weight: 600;
+      border: 1px solid rgba(34,197,94,0.25);
+    }
 
     /* ════════════════════════════════════════════════
        PDF REPORT — only visible during print()
@@ -763,8 +1099,11 @@
 <div id="name-modal" class="modal-backdrop">
   <div class="modal">
     <h2>Welcome! 👋</h2>
-    <p>Please enter your full name before starting the Do Now activity. Your teacher will see your results.</p>
-    <input id="name-input" type="text" placeholder="e.g. Jane Smith" autocomplete="off" />
+    <p>Enter your first name and the first letter of your surname. Your teacher will see results as <strong>"Jane S."</strong> — your full surname is never saved.</p>
+    <div style="display:flex;gap:8px;">
+      <input id="name-input" type="text" placeholder="First name (e.g. Jane)" autocomplete="off" style="flex:2;" />
+      <input id="surname-initial-input" type="text" maxlength="1" placeholder="S" autocomplete="off" style="flex:1;text-transform:uppercase;" />
+    </div>
     <div class="err" id="name-err"></div>
     <button onclick="submitName()">Start Quiz</button>
   </div>
@@ -788,17 +1127,53 @@
     <button class="close-btn" onclick="closeDataManager()">✕</button>
     <h2>Data Manager</h2>
     <p class="sub">Export backups, import JSON, or clear student data.</p>
-    
+
+    <h3 style="margin: 8px 0 6px; font-size: 0.95rem; color:#334155;">Submission Backup</h3>
     <div class="pro-max-card-grid">
       <div class="pro-max-card export" onclick="dataExportJson()">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-        <span>Export JSON</span>
+        <span>Export Submissions</span>
       </div>
       <div class="pro-max-card import" onclick="triggerImportJson()">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
-        <span>Import JSON</span>
+        <span>Import Submissions</span>
       </div>
       <input type="file" id="import-file-input" accept=".json" style="display:none;" onchange="dataImportJson(event)">
+    </div>
+
+    <h3 style="margin: 16px 0 6px; font-size: 0.95rem; color:#334155;">Question Bank</h3>
+    <p class="sub" style="margin-top:0;">The set of questions students see. Separate from submission backups.</p>
+    <div class="pro-max-card-grid">
+      <div class="pro-max-card export" onclick="bankExportJson()">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+        <span>Export Question Bank</span>
+      </div>
+      <div class="pro-max-card import" onclick="triggerBankImport()">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+        <span>Import Question Bank</span>
+      </div>
+      <input type="file" id="bank-import-input" accept=".json" style="display:none;" onchange="bankImportJson(event)">
+    </div>
+    <div style="display:flex; justify-content: space-between; align-items:center; margin-top: 8px;">
+      <span style="font-size: 0.85rem; color:#64748b;" id="bank-status">Active: <span id="bank-status-count">…</span> question(s)</span>
+      <button class="pro-max-btn outline" onclick="bankResetToDefault()">Reset to default</button>
+    </div>
+
+    <h3 style="margin: 16px 0 6px; font-size: 0.95rem; color:#334155;">Assignments (Do Nows)</h3>
+    <p class="sub" style="margin-top:0;">Saved drafts and published Do Nows. Separate from question bank and submission backups.</p>
+    <div class="pro-max-card-grid">
+      <div class="pro-max-card export" onclick="assignmentsExportJson()">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+        <span>Export Assignments</span>
+      </div>
+      <div class="pro-max-card import" onclick="triggerAssignmentsImport()">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+        <span>Import Assignments</span>
+      </div>
+      <input type="file" id="assignments-import-input" accept=".json" style="display:none;" onchange="assignmentsImportJson(event)">
+    </div>
+    <div style="display:flex; justify-content: space-between; align-items:center; margin-top: 8px;">
+      <span style="font-size: 0.85rem; color:#64748b;" id="assignments-status">Saved drafts: <span id="assignments-status-count">…</span></span>
     </div>
     
     <div class="pro-max-section">
@@ -814,6 +1189,239 @@
         <span style="font-size: 0.9rem; color: #475569;">Delete all submissions system-wide</span>
         <button class="pro-max-btn danger outline" onclick="dataClearAll()">Clear All Data</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Question Bank Modal (Phase 4) ─────────────── -->
+<div id="question-bank-modal" class="pro-max-backdrop" style="display:none;">
+  <div class="pro-max-modal qb-modal">
+    <button class="close-btn" onclick="closeQuestionBank()">✕</button>
+    <h2>Question Bank</h2>
+    <p class="sub">Preview, create, edit, duplicate, archive or remove questions. Import/Export here are for the question bank only — not student submissions.</p>
+
+    <div class="qb-toolbar">
+      <input class="qb-search" id="qb-search" type="text" placeholder="Search title or text…" oninput="qbRender()" />
+      <select id="qb-filter-topic" onchange="qbRender()"><option value="">All topics</option></select>
+      <select id="qb-filter-type" onchange="qbRender()">
+        <option value="">All types</option>
+        <option value="mc">Multiple Choice</option>
+        <option value="tf">True / False</option>
+        <option value="fill">Fill in the Blank</option>
+      </select>
+      <select id="qb-filter-difficulty" onchange="qbRender()">
+        <option value="">All difficulties</option>
+        <option value="easy">Easy</option>
+        <option value="medium">Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+      <select id="qb-filter-tag" onchange="qbRender()"><option value="">All tags</option></select>
+      <label class="qb-checkbox"><input type="checkbox" id="qb-show-archived" onchange="qbRender()" /> Show archived</label>
+    </div>
+
+    <div class="qb-body">
+      <div class="qb-list" id="qb-list">
+        <div class="qb-list-empty">No questions match your filters.</div>
+      </div>
+      <div class="qb-preview" id="qb-preview">
+        <div class="qb-preview-empty">Select a question on the left to preview it.</div>
+      </div>
+    </div>
+
+    <div class="qb-foot">
+      <div class="qb-foot-left">
+        <button class="pro-max-btn primary" onclick="qbNewQuestion()">+ New question</button>
+        <button class="pro-max-btn outline" onclick="qbTriggerImport()">Import bank JSON</button>
+        <button class="pro-max-btn outline" onclick="qbExport()">Export bank JSON</button>
+        <input type="file" id="qb-import-input" accept=".json" style="display:none;" onchange="qbImport(event)">
+      </div>
+      <div class="qb-foot-right">
+        <span class="qb-status" id="qb-status">…</span>
+        <button class="pro-max-btn outline" onclick="closeQuestionBank()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Question Editor Modal (Phase 4) ────────────── -->
+<div id="question-editor-modal" class="pro-max-backdrop" style="display:none; z-index: 10001;">
+  <div class="pro-max-modal qe-modal">
+    <button class="close-btn" onclick="qeClose()">✕</button>
+    <h2 id="qe-title">New question</h2>
+    <p class="sub" id="qe-subtitle">Fill out the fields below. Validation runs on save.</p>
+
+    <div class="qe-errors" id="qe-errors"></div>
+
+    <div class="qe-grid">
+      <div class="qe-field">
+        <label for="qe-type">Type</label>
+        <select id="qe-type" onchange="qeOnTypeChange()">
+          <option value="mc">Multiple Choice</option>
+          <option value="tf">True / False</option>
+          <option value="fill">Fill in the Blank</option>
+        </select>
+      </div>
+      <div class="qe-field">
+        <label for="qe-difficulty">Difficulty</label>
+        <select id="qe-difficulty">
+          <option value="">(none)</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="qe-grid">
+      <div class="qe-field">
+        <label for="qe-topic">Topic *</label>
+        <input id="qe-topic" type="text" placeholder="e.g. Syntax Errors" />
+      </div>
+      <div class="qe-field">
+        <label for="qe-subtopic">Subtopic</label>
+        <input id="qe-subtopic" type="text" placeholder="(optional)" />
+      </div>
+    </div>
+
+    <div class="qe-grid full">
+      <div class="qe-field">
+        <label for="qe-titleinput">Title</label>
+        <input id="qe-titleinput" type="text" placeholder="Short label shown in the bank list" />
+      </div>
+      <div class="qe-field">
+        <label for="qe-tags">Tags</label>
+        <input id="qe-tags" type="text" placeholder="Comma-separated, e.g. python, basics" />
+      </div>
+      <div class="qe-field">
+        <label for="qe-text">Question text *</label>
+        <textarea id="qe-text" placeholder="The prompt students see. HTML allowed (e.g. <code>print()</code>)."></textarea>
+        <span class="qe-hint">HTML is rendered as-is — escape angle brackets only when you don't want formatting.</span>
+      </div>
+    </div>
+
+    <!-- MC fields -->
+    <div class="qe-grid full" id="qe-mc-fields">
+      <div class="qe-field">
+        <label>Options *</label>
+        <div class="qe-options-list" id="qe-options-list"></div>
+        <button type="button" class="qe-add-option" onclick="qeAddOption()">+ Add option</button>
+        <span class="qe-hint">Mark exactly one option as correct.</span>
+      </div>
+    </div>
+
+    <!-- TF fields -->
+    <div class="qe-grid full" id="qe-tf-fields" style="display:none;">
+      <div class="qe-field">
+        <label>Correct answer *</label>
+        <div class="qe-tf">
+          <button type="button" id="qe-tf-true" onclick="qeSetTfAnswer(true)">True</button>
+          <button type="button" id="qe-tf-false" onclick="qeSetTfAnswer(false)">False</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fill fields -->
+    <div class="qe-grid" id="qe-fill-fields" style="display:none;">
+      <div class="qe-field">
+        <label for="qe-accepted">Accepted answers *</label>
+        <input id="qe-accepted" type="text" placeholder="Comma-separated, case-insensitive" />
+        <span class="qe-hint">Any of these (case-insensitive) counts as correct.</span>
+      </div>
+      <div class="qe-field">
+        <label for="qe-display">Display answer</label>
+        <input id="qe-display" type="text" placeholder="What to show as the canonical answer" />
+      </div>
+      <div class="qe-field">
+        <label for="qe-placeholder">Input placeholder</label>
+        <input id="qe-placeholder" type="text" placeholder="Hint shown inside the input" />
+      </div>
+    </div>
+
+    <div class="qe-foot">
+      <div class="qe-foot-left">
+        <button class="pro-max-btn outline" onclick="qeClose()">Cancel</button>
+      </div>
+      <div class="qe-foot-right">
+        <button class="pro-max-btn primary" onclick="qeSave()">Save question</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Do Now Creator Modal (Phase 5) ────────────── -->
+<div id="donow-creator-modal" class="pro-max-backdrop" style="display:none;">
+  <div class="pro-max-modal dnc-modal">
+    <button class="close-btn" onclick="closeDoNowCreator()">✕</button>
+    <h2>Do Now Creator</h2>
+    <p class="sub">Pick questions from the bank and publish a Do Now to a class. Drafts are kept on this device; publishing pushes to Firebase so students see it.</p>
+
+    <div class="dnc-meta">
+      <div class="qe-field">
+        <label for="dnc-title">Title *</label>
+        <input id="dnc-title" type="text" placeholder="e.g. Python Basics Do Now" oninput="dncDirty()" />
+      </div>
+      <div class="qe-field">
+        <label for="dnc-class">Class *</label>
+        <input id="dnc-class" type="text" placeholder="e.g. 8YCT2" oninput="dncDirty()" />
+      </div>
+      <div class="qe-field">
+        <label>Drafts</label>
+        <select id="dnc-draft-select" onchange="dncLoadFromSelect()">
+          <option value="">— New Do Now —</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="dnc-status-bar">
+      <span class="dnc-status-pill" id="dnc-status-pill">draft</span>
+      <span id="dnc-status-text">Unsaved.</span>
+      <span style="flex:1;"></span>
+      <span id="dnc-count-text" style="color:#64748b;">0 questions selected</span>
+    </div>
+
+    <div class="dnc-body">
+      <div class="dnc-pane">
+        <div class="dnc-pane-head">
+          <span>Question Bank</span>
+          <input class="dnc-search" id="dnc-bank-search" type="text" placeholder="Search…" oninput="dncRender()" />
+        </div>
+        <div class="dnc-list" id="dnc-bank-list">
+          <div class="dnc-list-empty">No questions in the bank yet — open the Question Bank first.</div>
+        </div>
+      </div>
+      <div class="dnc-pane">
+        <div class="dnc-pane-head">
+          <span>This Do Now</span>
+          <button class="pro-max-btn outline" style="padding:4px 10px; font-size:0.78rem;" onclick="dncClearSelection()">Clear all</button>
+        </div>
+        <div class="dnc-list" id="dnc-selection-list">
+          <div class="dnc-list-empty">No questions added yet. Click + on the bank to add.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dnc-foot">
+      <div class="dnc-foot-left">
+        <button class="pro-max-btn outline" onclick="dncPreviewAsStudent()">Preview as student</button>
+        <button class="pro-max-btn outline" onclick="dncSaveDraft()">Save draft</button>
+        <button class="pro-max-btn danger outline" onclick="dncDeleteDraft()">Delete draft</button>
+      </div>
+      <div class="dnc-foot-right">
+        <button class="pro-max-btn outline" onclick="closeDoNowCreator()">Close</button>
+        <button class="pro-max-btn primary" onclick="dncPublish()">Publish to class</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Do Now Creator student-preview overlay -->
+<div id="dnc-preview-overlay" class="dnc-preview-overlay" onclick="if(event.target===this) dncClosePreview()">
+  <div class="dnc-preview-card">
+    <h2 id="dnc-preview-title">Preview</h2>
+    <div class="dnc-preview-sub" id="dnc-preview-sub">As your students will see it.</div>
+    <div id="dnc-preview-body"></div>
+    <div class="dnc-preview-foot">
+      <button class="pro-max-btn outline" onclick="dncClosePreview()">Close preview</button>
     </div>
   </div>
 </div>
@@ -953,18 +1561,638 @@ const QUESTIONS = [
 const LETTERS = ['A', 'B', 'C', 'D'];
 const TYPE_LABELS = { mc: 'Multiple Choice', tf: 'True / False', fill: 'Fill in the Blank' };
 
+/* ----------------------------------------------------
+   Question + submission helpers (Phase 1)
+   Normalize the legacy QUESTIONS shape so future
+   authoring tools can rely on stable ids/metadata
+   without breaking existing arrays or saved data.
+   ---------------------------------------------------- */
+const QUESTION_SCHEMA_VERSION = 1;
+const SUPPORTED_QUESTION_TYPES = ['mc', 'tf', 'fill'];
+
+function slugifyForId(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 40);
+}
+
+function getQuestionId(q, index) {
+  if (q && typeof q.id === 'string' && q.id.trim()) return q.id.trim();
+  const topicSlug = slugifyForId(q && q.topic) || 'topic';
+  const idxPart = String((index == null ? 0 : index) + 1).padStart(3, '0');
+  return 'legacy-' + topicSlug + '-' + idxPart;
+}
+
+function normalizeQuestion(raw, index) {
+  const r = raw || {};
+  const idx = (index == null) ? 0 : index;
+  const out = {
+    schemaVersion: QUESTION_SCHEMA_VERSION,
+    id: getQuestionId(r, idx),
+    type: r.type,
+    topic: r.topic || '',
+    title: r.title || '',
+    subtopic: r.subtopic || '',
+    difficulty: r.difficulty || '',
+    tags: Array.isArray(r.tags) ? r.tags.slice() : [],
+    text: r.text || '',
+    options: Array.isArray(r.options) ? r.options.slice() : [],
+    answer: r.answer,
+    accepted: Array.isArray(r.accepted) ? r.accepted.slice() : [],
+    display: r.display || '',
+    placeholder: r.placeholder || '',
+    archived: !!r.archived,
+    createdAt: r.createdAt || '',
+    updatedAt: r.updatedAt || ''
+  };
+  return out;
+}
+
+function validateQuestion(raw) {
+  const errors = [];
+  const q = raw || {};
+  if (!q.type || !SUPPORTED_QUESTION_TYPES.includes(q.type)) {
+    errors.push('type must be one of mc, tf, fill');
+  }
+  if (!q.topic || typeof q.topic !== 'string') errors.push('topic is required');
+  if (!q.text || typeof q.text !== 'string') errors.push('text is required');
+  if (q.type === 'mc') {
+    if (!Array.isArray(q.options) || q.options.length < 2) {
+      errors.push('mc.options must have at least 2 items');
+    } else if (typeof q.answer !== 'number' || q.answer < 0 || q.answer >= q.options.length) {
+      errors.push('mc.answer must be a valid option index');
+    }
+  } else if (q.type === 'tf') {
+    if (typeof q.answer !== 'boolean') errors.push('tf.answer must be a boolean');
+  } else if (q.type === 'fill') {
+    if (!Array.isArray(q.accepted) || q.accepted.length === 0) {
+      errors.push('fill.accepted must be a non-empty array');
+    }
+  }
+  return { valid: errors.length === 0, errors };
+}
+
+function normalizeSubmission(raw) {
+  const s = raw || {};
+  const out = Object.assign({}, s);
+  out.perQuestion = Array.isArray(s.perQuestion) ? s.perQuestion.map((pq, i) => {
+    const item = Object.assign({}, pq || {});
+    if (item.qIndex == null && typeof i === 'number') item.qIndex = i;
+    if (!item.questionId && item.qIndex != null && activeQuestions[item.qIndex]) {
+      item.questionId = activeQuestions[item.qIndex].id;
+    }
+    return item;
+  }) : [];
+  // Phase 2: derive a privacy-safe display field for legacy submissions
+  // that only carry the old full-name `studentName`. New submissions store
+  // displayName/firstName/lastInitial directly.
+  if (!out.displayName) {
+    if (out.firstName) {
+      out.displayName = out.lastInitial
+        ? out.firstName + ' ' + out.lastInitial.toUpperCase() + '.'
+        : out.firstName;
+    } else if (out.studentName) {
+      out.displayName = deriveDisplayFromFullName(out.studentName);
+    }
+  }
+  return out;
+}
+
+/* ════════════════════════════════════════════════════
+   PHASE 2 — STUDENT IDENTITY HELPERS
+   Stops storing full surnames. Everything externally
+   visible is "First L." (or just "First").
+   ════════════════════════════════════════════════════ */
+
+// Generate a stable, opaque local id. Not tied to the name so that two
+// students called "Jane" don't collide and a name change doesn't break it.
+function generateStudentId() {
+  const rand = (typeof crypto !== 'undefined' && crypto.getRandomValues)
+    ? Array.from(crypto.getRandomValues(new Uint8Array(8)))
+        .map(b => b.toString(16).padStart(2, '0')).join('')
+    : Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
+  return 'stu-' + Date.now().toString(36) + '-' + rand;
+}
+
+// Pull a privacy-safe display ("Jane S." or just "Jane") from a typed value
+// without keeping the full surname. Used for both new prompts and legacy data.
+function parseIdentityFromName(raw) {
+  const cleaned = String(raw || '').trim().replace(/\s+/g, ' ');
+  if (!cleaned) return { firstName: '', lastInitial: '', displayName: '' };
+  const parts = cleaned.split(' ');
+  const firstName = capitaliseWord(parts[0]);
+  let lastInitial = '';
+  if (parts.length > 1) {
+    const surname = parts[parts.length - 1];
+    const ch = surname.replace(/[^a-zA-Z]/g, '').charAt(0);
+    if (ch) lastInitial = ch.toUpperCase();
+  }
+  const displayName = lastInitial ? firstName + ' ' + lastInitial + '.' : firstName;
+  return { firstName, lastInitial, displayName };
+}
+
+function capitaliseWord(w) {
+  const s = String(w || '').trim();
+  if (!s) return '';
+  return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+}
+
+// For legacy submissions still keyed by full studentName: derive a display
+// without surfacing the surname.
+function deriveDisplayFromFullName(name) {
+  return parseIdentityFromName(name).displayName || String(name || '').trim();
+}
+
+// Single helper for any UI/export code that needs to show a student.
+// Accepts either a submission object or a bare identity object.
+function getStudentDisplayName(s) {
+  if (!s) return 'Student';
+  if (s.displayName) return s.displayName;
+  if (s.firstName) {
+    return s.lastInitial
+      ? s.firstName + ' ' + String(s.lastInitial).toUpperCase() + '.'
+      : s.firstName;
+  }
+  if (s.studentName) return deriveDisplayFromFullName(s.studentName);
+  return 'Student';
+}
+
+/* ════════════════════════════════════════════════════
+   PHASE 3 — QUESTION BANK STORAGE
+   activeQuestions is now the single runtime source.
+   It is populated from (in order):
+     1. a published assignment/Do Now (Phase 5, not yet wired)
+     2. the teacher's saved question bank in localStorage
+     3. DEFAULT_QUESTION_BANK (snapshot of the legacy QUESTIONS)
+   ════════════════════════════════════════════════════ */
+const QUESTION_BANK_STORAGE_KEY = 'questionBank';
+const DEFAULT_QUESTION_BANK = QUESTIONS.map((q, i) => normalizeQuestion(q, i));
+
+// Mutable runtime view. Replaced wholesale on bank load/import; callers
+// must not cache references to individual entries across a reload.
+let activeQuestions = DEFAULT_QUESTION_BANK.slice();
+
+function cloneBank(bank) {
+  return (bank || []).map((q, i) => normalizeQuestion(q, i));
+}
+
+// Validate an array of raw questions before saving. Returns
+// { valid, questions, errors } where errors is grouped per item so the
+// UI can show "Q3: fill.accepted must be a non-empty array" etc.
+function validateQuestionBank(rawList) {
+  const errors = [];
+  if (!Array.isArray(rawList)) {
+    return { valid: false, questions: [], errors: ['Bank must be a JSON array of questions.'] };
+  }
+  if (rawList.length === 0) {
+    return { valid: false, questions: [], errors: ['Bank is empty — at least one question is required.'] };
+  }
+  const seenIds = new Set();
+  const questions = [];
+  rawList.forEach((raw, i) => {
+    const label = 'Q' + (i + 1) + (raw && raw.id ? ' (' + raw.id + ')' : '');
+    const result = validateQuestion(raw);
+    if (!result.valid) {
+      result.errors.forEach(msg => errors.push(label + ': ' + msg));
+      return;
+    }
+    const norm = normalizeQuestion(raw, i);
+    if (seenIds.has(norm.id)) {
+      errors.push(label + ': duplicate id "' + norm.id + '"');
+      return;
+    }
+    seenIds.add(norm.id);
+    questions.push(norm);
+  });
+  return { valid: errors.length === 0, questions, errors };
+}
+
+function loadQuestionBank() {
+  try {
+    const raw = localStorage.getItem(QUESTION_BANK_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    const list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.questions) ? parsed.questions : null);
+    if (!list) return null;
+    const result = validateQuestionBank(list);
+    if (!result.valid) {
+      console.warn('Saved question bank failed validation, ignoring:', result.errors);
+      return null;
+    }
+    return result.questions;
+  } catch (e) {
+    console.warn('loadQuestionBank failed:', e);
+    return null;
+  }
+}
+
+function saveQuestionBank(bank) {
+  const result = validateQuestionBank(bank);
+  if (!result.valid) {
+    return { ok: false, errors: result.errors };
+  }
+  try {
+    const envelope = {
+      schemaVersion: QUESTION_SCHEMA_VERSION,
+      kind: 'questionBank',
+      savedAt: new Date().toISOString(),
+      questions: result.questions
+    };
+    localStorage.setItem(QUESTION_BANK_STORAGE_KEY, JSON.stringify(envelope));
+    return { ok: true, questions: result.questions };
+  } catch (e) {
+    return { ok: false, errors: ['Could not write to localStorage: ' + (e && e.message ? e.message : e)] };
+  }
+}
+
+function exportQuestionBank() {
+  const envelope = {
+    schemaVersion: QUESTION_SCHEMA_VERSION,
+    kind: 'questionBank',
+    exportedAt: new Date().toISOString(),
+    questions: cloneBank(activeQuestions)
+  };
+  return JSON.stringify(envelope, null, 2);
+}
+
+// Parse and validate an imported file. Does NOT save on its own — the
+// caller decides whether to commit (so a bad file never overwrites the
+// current bank). Returns { ok, questions, errors }.
+function importQuestionBank(text) {
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch (e) {
+    return { ok: false, errors: ['File is not valid JSON: ' + (e && e.message ? e.message : e)] };
+  }
+  // Reject submission backups (which are an array of objects with
+  // submittedAt/perQuestion) — they look array-shaped but aren't a bank.
+  if (Array.isArray(parsed) && parsed.length && parsed[0] && (parsed[0].submittedAt || parsed[0].perQuestion)) {
+    return { ok: false, errors: ['This looks like a submission backup, not a question bank. Use "Import Submissions" instead.'] };
+  }
+  // Phase 7: also reject assignment backups so the wrong file fails loudly.
+  if (parsed && (parsed.kind === 'submissionBackup' || Array.isArray(parsed.submissions))) {
+    return { ok: false, errors: ['This is a submission backup. Use "Import Submissions" instead.'] };
+  }
+  if (parsed && (parsed.kind === 'assignmentBackup' || Array.isArray(parsed.assignments))) {
+    return { ok: false, errors: ['This is an assignment (Do Now) backup. Use "Import Assignments" instead.'] };
+  }
+  if (Array.isArray(parsed) && parsed.length && parsed[0] && parsed[0].questionIds && parsed[0].classCode) {
+    return { ok: false, errors: ['This looks like an assignment list, not a question bank. Use "Import Assignments" instead.'] };
+  }
+  const list = Array.isArray(parsed)
+    ? parsed
+    : (parsed && Array.isArray(parsed.questions) ? parsed.questions : null);
+  if (!list) {
+    return { ok: false, errors: ['Expected an array of questions, or an object with a "questions" array.'] };
+  }
+  if (parsed && parsed.kind && parsed.kind !== 'questionBank') {
+    return { ok: false, errors: ['File kind is "' + parsed.kind + '", expected "questionBank".'] };
+  }
+  const result = validateQuestionBank(list);
+  return { ok: result.valid, questions: result.questions, errors: result.errors };
+}
+
+// Apply a validated bank to runtime state. Resets `answers` to match the
+// new question count so render/scoring stay consistent.
+function setActiveQuestions(bank) {
+  activeQuestions = cloneBank(bank);
+  if (typeof answers !== 'undefined' && Array.isArray(answers)) {
+    answers.length = 0;
+    for (let i = 0; i < activeQuestions.length; i++) answers.push(null);
+  }
+}
+
+/* ════════════════════════════════════════════════════
+   PHASE 5 — DO NOW (ASSIGNMENT) MODEL & STORAGE
+   An assignment is a teacher-published Do Now that picks
+   N questions from the bank and points at one classCode.
+   Drafts live in localStorage; published copies live in
+   Firestore so students see whichever Do Now matches
+   their active class.
+   ════════════════════════════════════════════════════ */
+const ASSIGNMENT_SCHEMA_VERSION = 1;
+const ASSIGNMENT_DRAFTS_KEY = 'assignmentDrafts';
+
+function generateAssignmentId(classCode) {
+  const today = new Date().toISOString().slice(0, 10);
+  const cc = String(classCode || 'CLASS').toUpperCase().replace(/[^A-Z0-9-]/g, '') || 'CLASS';
+  const rand = Math.random().toString(36).slice(2, 7).toUpperCase();
+  return 'donow-' + today + '-' + cc + '-' + rand;
+}
+
+function normalizeAssignment(raw) {
+  const r = raw || {};
+  return {
+    schemaVersion: ASSIGNMENT_SCHEMA_VERSION,
+    id: r.id || '',
+    title: r.title || '',
+    classCode: (r.classCode || '').toUpperCase(),
+    questionIds: Array.isArray(r.questionIds) ? r.questionIds.slice() : [],
+    questionsSnapshot: Array.isArray(r.questionsSnapshot)
+      ? r.questionsSnapshot.map(q => normalizeQuestion(q, 0))
+      : [],
+    topicFocus: Array.isArray(r.topicFocus) ? r.topicFocus.slice() : [],
+    status: r.status === 'published' ? 'published' : 'draft',
+    createdAt: r.createdAt || '',
+    updatedAt: r.updatedAt || '',
+    publishedAt: r.publishedAt || ''
+  };
+}
+
+function validateAssignment(raw) {
+  const errors = [];
+  const a = raw || {};
+  if (!a.title || !String(a.title).trim()) errors.push('Title is required.');
+  if (!a.classCode || !String(a.classCode).trim()) errors.push('Class code is required.');
+  if (!Array.isArray(a.questionIds) || a.questionIds.length === 0) {
+    errors.push('At least one question is required.');
+  }
+  return { valid: errors.length === 0, errors };
+}
+
+// Build an assignment payload from a list of bank-question ids. Stores a
+// stripped snapshot of each question so old reports survive bank edits.
+function buildAssignmentFromBank(meta, bank) {
+  const byId = new Map((bank || []).map(q => [q.id, q]));
+  const questionIds = (meta.questionIds || []).filter(id => byId.has(id));
+  const snapshot = questionIds.map(id => normalizeQuestion(byId.get(id), 0));
+  const topics = Array.from(new Set(snapshot.map(q => q.topic).filter(Boolean)));
+  return normalizeAssignment(Object.assign({}, meta, {
+    questionIds,
+    questionsSnapshot: snapshot,
+    topicFocus: topics
+  }));
+}
+
+function loadAssignmentDrafts() {
+  try {
+    const raw = localStorage.getItem(ASSIGNMENT_DRAFTS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.map(normalizeAssignment);
+  } catch (e) {
+    console.warn('loadAssignmentDrafts failed:', e);
+    return [];
+  }
+}
+
+function saveAssignmentDrafts(drafts) {
+  try {
+    localStorage.setItem(ASSIGNMENT_DRAFTS_KEY, JSON.stringify(drafts.map(normalizeAssignment)));
+    return true;
+  } catch (e) {
+    console.error('saveAssignmentDrafts failed:', e);
+    return false;
+  }
+}
+
+function upsertAssignmentDraft(draft) {
+  const drafts = loadAssignmentDrafts();
+  const idx = drafts.findIndex(d => d.id === draft.id);
+  if (idx >= 0) drafts[idx] = draft; else drafts.push(draft);
+  saveAssignmentDrafts(drafts);
+  return drafts;
+}
+
+function deleteAssignmentDraft(id) {
+  const drafts = loadAssignmentDrafts().filter(d => d.id !== id);
+  saveAssignmentDrafts(drafts);
+  return drafts;
+}
+
+/* Phase 7 — Assignment backup helpers
+ * Exported file is a versioned envelope so it can't be confused with a
+ * question bank or submission backup. Import accepts either the envelope
+ * or a bare array of assignments and rejects wrong-kind files cleanly. */
+function exportAssignmentDrafts() {
+  const drafts = loadAssignmentDrafts();
+  const envelope = {
+    schemaVersion: ASSIGNMENT_SCHEMA_VERSION,
+    kind: 'assignmentBackup',
+    exportedAt: new Date().toISOString(),
+    assignments: drafts
+  };
+  return JSON.stringify(envelope, null, 2);
+}
+
+function importAssignmentDrafts(text) {
+  let parsed;
+  try { parsed = JSON.parse(text); }
+  catch (e) { return { ok: false, errors: ['File is not valid JSON: ' + (e && e.message ? e.message : e)] }; }
+
+  // Refuse wrong-kind files before doing any work.
+  if (parsed && (parsed.kind === 'submissionBackup' || Array.isArray(parsed.submissions))) {
+    return { ok: false, errors: ['This is a submission backup. Use "Import Submissions" instead.'] };
+  }
+  if (parsed && (parsed.kind === 'questionBank' || Array.isArray(parsed.questions))) {
+    return { ok: false, errors: ['This is a question bank. Use "Import Question Bank" instead.'] };
+  }
+  if (Array.isArray(parsed) && parsed.length && parsed[0] && (parsed[0].submittedAt || parsed[0].perQuestion)) {
+    return { ok: false, errors: ['This looks like a submission backup. Use "Import Submissions" instead.'] };
+  }
+
+  const list = Array.isArray(parsed)
+    ? parsed
+    : (parsed && Array.isArray(parsed.assignments) ? parsed.assignments : null);
+  if (!list) {
+    return { ok: false, errors: ['Expected an array of assignments, or an object with an "assignments" array.'] };
+  }
+  if (parsed && parsed.kind && parsed.kind !== 'assignmentBackup') {
+    return { ok: false, errors: ['File kind is "' + parsed.kind + '", expected "assignmentBackup".'] };
+  }
+
+  const errors = [];
+  const cleaned = [];
+  list.forEach((a, i) => {
+    const norm = normalizeAssignment(a);
+    const v = validateAssignment(norm);
+    if (!v.valid) {
+      errors.push('Assignment ' + (i + 1) + ' (' + (norm.title || norm.id || 'untitled') + '): ' + v.errors.join(', '));
+      return;
+    }
+    if (!norm.id) norm.id = generateAssignmentId(norm.classCode);
+    cleaned.push(norm);
+  });
+  if (cleaned.length === 0) {
+    return { ok: false, errors: errors.length ? errors : ['No valid assignments found.'] };
+  }
+  return { ok: true, assignments: cleaned, errors };
+}
+
+// Push a published assignment to Firestore. The doc id is the assignment
+// id; we also write a per-class pointer at activeAssignments/{classCode}
+// so students can resolve their class to a Do Now in one read.
+async function publishAssignmentToFirestore(assignment) {
+  if (!firebaseReady || !db) {
+    return { ok: false, error: 'Firebase not connected.' };
+  }
+  const cc = (assignment.classCode || '').toUpperCase();
+  if (!cc) return { ok: false, error: 'Class code missing.' };
+  try {
+    const payload = Object.assign({}, assignment, {
+      status: 'published',
+      publishedAt: assignment.publishedAt || new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    });
+    await db.collection('assignments').doc(assignment.id).set(payload);
+    await db.collection('activeAssignments').doc(cc).set({
+      assignmentId: assignment.id,
+      title: assignment.title,
+      classCode: cc,
+      publishedAt: payload.publishedAt
+    });
+    return { ok: true, assignment: payload };
+  } catch (e) {
+    console.error('publishAssignmentToFirestore failed:', e);
+    return { ok: false, error: (e && e.message) || String(e) };
+  }
+}
+
+// Resolve the active assignment for a class. Returns null if Firebase is
+// unavailable or no assignment is published for that class — callers should
+// fall back to the saved question bank in that case.
+async function fetchActiveAssignmentForClass(classCode) {
+  if (!firebaseReady || !db) return null;
+  const cc = (classCode || '').toUpperCase();
+  if (!cc) return null;
+  try {
+    const ptr = await db.collection('activeAssignments').doc(cc).get();
+    if (!ptr.exists) return null;
+    const aid = ptr.data() && ptr.data().assignmentId;
+    if (!aid) return null;
+    const doc = await db.collection('assignments').doc(aid).get();
+    if (!doc.exists) return null;
+    return normalizeAssignment(doc.data());
+  } catch (e) {
+    console.warn('fetchActiveAssignmentForClass failed:', e);
+    return null;
+  }
+}
+
+// Runtime pointer to the assignment currently being taken (if any). Used
+// by submission tagging and by render code that wants to show the title.
+let activeAssignment = null;
+
 /* ════════════════════════════════════════════════════
    STATE
    ════════════════════════════════════════════════════ */
-const answers = new Array(QUESTIONS.length).fill(null);
-let studentName = '';
+const answers = new Array(activeQuestions.length).fill(null);
+let studentIdentity = null; // { studentId, firstName, lastInitial, displayName }
 let classCode = '';
 let quizStartTime = null;
+const STUDENT_IDENTITY_STORAGE_KEY = 'studentIdentity';
+
+// Phase 3: pick up a saved bank (if any) before the first render. A future
+// Phase 5 published assignment would slot in ahead of this.
+(function bootstrapQuestionBank() {
+  const saved = loadQuestionBank();
+  if (saved && saved.length) setActiveQuestions(saved);
+})();
+
+/* ════════════════════════════════════════════════════
+   PHASE 7 — ONE-TIME LOCAL SUBMISSIONS MIGRATION
+   For old submissions written before Phase 2, derive a
+   privacy-safe displayName from studentName so future
+   exports never have to reach for the surname. The
+   original studentName is preserved (read-only) so
+   legacy delete/dedupe paths still resolve. A flag in
+   localStorage stops this re-running.
+   ════════════════════════════════════════════════════ */
+const SUBMISSION_MIGRATION_FLAG = 'submissionMigration_v1_done';
+const SUBMISSION_BACKUP_SCHEMA_VERSION = 1;
+
+function migrateLegacySubmissions() {
+  try {
+    if (localStorage.getItem(SUBMISSION_MIGRATION_FLAG) === 'true') return { changed: 0, total: 0 };
+    const raw = localStorage.getItem('quizSubmissions');
+    if (!raw) {
+      localStorage.setItem(SUBMISSION_MIGRATION_FLAG, 'true');
+      return { changed: 0, total: 0 };
+    }
+    const list = JSON.parse(raw);
+    if (!Array.isArray(list)) {
+      localStorage.setItem(SUBMISSION_MIGRATION_FLAG, 'true');
+      return { changed: 0, total: 0 };
+    }
+    let changed = 0;
+    const migrated = list.map(s => {
+      if (!s || typeof s !== 'object') return s;
+      // Already privacy-safe? Leave alone.
+      if (s.displayName && (s.studentId || s.firstName)) return s;
+      const copy = Object.assign({}, s);
+      if (!copy.displayName) {
+        if (copy.firstName || copy.lastInitial) {
+          copy.displayName = (copy.firstName || '') + (copy.lastInitial ? ' ' + copy.lastInitial.toUpperCase() + '.' : '');
+        } else if (copy.studentName) {
+          copy.displayName = deriveDisplayFromFullName(copy.studentName);
+        }
+      }
+      if (copy.displayName !== s.displayName) {
+        copy._migratedAt = new Date().toISOString();
+        changed++;
+      }
+      return copy;
+    });
+    if (changed > 0) {
+      localStorage.setItem('quizSubmissions', JSON.stringify(migrated));
+    }
+    localStorage.setItem(SUBMISSION_MIGRATION_FLAG, 'true');
+    return { changed, total: list.length };
+  } catch (e) {
+    console.warn('migrateLegacySubmissions failed:', e);
+    return { changed: 0, total: 0, error: e && e.message };
+  }
+}
+
+(function bootstrapMigrations() {
+  const r = migrateLegacySubmissions();
+  if (r && r.changed > 0) {
+    console.log('[Phase 7] Migrated', r.changed, 'legacy submissions to derive displayName.');
+  }
+})();
+
+/* ════════════════════════════════════════════════════
+   PHASE 7 — SMOKE-TEST CHECKLIST
+   Before shipping a change that touches the bank,
+   assignments, dashboard, or backups, walk through:
+   1. Question Bank: create, edit, duplicate, archive,
+      delete a question. Reload — changes persist.
+   2. Bank Import/Export: export, then import the same
+      file — bank state is unchanged. Import a wrong
+      file (submission backup or assignments) — gets
+      rejected with a clear message.
+   3. Assignments: open Do Now Creator, build one,
+      save draft, publish to a class. Reload — the
+      draft is still there. Export, then import the
+      same file — drafts merge cleanly.
+   4. Student flow: take the published Do Now end to
+      end. Submission carries assignmentId/Title and
+      privacy-safe identity (no full surname).
+   5. Dashboard: assignment filter pill appears, topic
+      mastery sorts low → high, hide-names still masks,
+      "Legacy Do Now" still labels old submissions.
+   6. Exports: CSV has Class + Assignment columns and
+      a per-question detail block. PDF has the Do Now
+      column and Subtopic Mastery (when applicable).
+      JSON submission backup imports back cleanly.
+   7. Destructive actions: Reset bank, Clear class,
+      Clear all — each requires a typed confirmation
+      token. Cancelling at any prompt leaves data
+      untouched.
+   ════════════════════════════════════════════════════ */
 
 /* ════════════════════════════════════════════════════
    NAME PROMPT
    ════════════════════════════════════════════════════ */
 document.getElementById('name-input').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') submitName();
+});
+document.getElementById('surname-initial-input').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') submitName();
 });
 
@@ -988,56 +2216,130 @@ function renderStudentTag() {
   const classBadge = classCode
     ? '<span style="opacity:.6;margin:0 6px;">·</span><span style="background:rgba(255,255,255,.25);padding:2px 8px;border-radius:999px;font-size:.78rem;">' + escapeHtml(classCode) + '</span>'
     : '';
-  tag.innerHTML = '👤 ' + escapeHtml(studentName) + classBadge +
+  const assignmentBadge = activeAssignment && activeAssignment.title
+    ? '<span style="opacity:.6;margin:0 6px;">·</span><span style="background:rgba(255,255,255,.18);padding:2px 8px;border-radius:999px;font-size:.78rem;">' + escapeHtml(activeAssignment.title) + '</span>'
+    : '';
+  tag.innerHTML = '👤 ' + escapeHtml(getStudentDisplayName(studentIdentity)) + classBadge + assignmentBadge +
     ' <a href="#" onclick="forgetMe();return false;" style="color:white;opacity:.7;margin-left:8px;font-size:.78rem;text-decoration:underline;">not you?</a>';
   tag.style.display = 'inline-block';
 }
 
-function startQuizFor(name) {
-  studentName = name;
+function startQuizFor(identity) {
+  studentIdentity = identity;
   classCode = '';
+  activeAssignment = null;
   quizStartTime = Date.now();
   document.getElementById('name-modal').style.display = 'none';
   document.getElementById('quiz-main').style.display = 'block';
   renderStudentTag();
   renderQuestions();
   // Fetch active class in the background; lock it in once available so
-  // it doesn't change if the teacher switches class mid-quiz.
-  fetchActiveClass().then(c => {
+  // it doesn't change if the teacher switches class mid-quiz. Once we know
+  // the class, look up its currently published Do Now and (if found)
+  // swap the student's questions to that assignment's snapshot.
+  fetchActiveClass().then(async (c) => {
     classCode = c;
+    if (c) {
+      const assignment = await fetchActiveAssignmentForClass(c);
+      if (assignment && assignment.questionsSnapshot && assignment.questionsSnapshot.length) {
+        activeAssignment = assignment;
+        setActiveQuestions(assignment.questionsSnapshot);
+        // Reset start time so the duration reflects the real assignment view.
+        quizStartTime = Date.now();
+        renderQuestions();
+      }
+    }
     renderStudentTag();
   });
 }
 
 function submitName() {
-  const input = document.getElementById('name-input');
+  const firstInput = document.getElementById('name-input');
+  const initialInput = document.getElementById('surname-initial-input');
   const err = document.getElementById('name-err');
-  const val = input.value.trim();
-  if (val.length < 2) {
-    err.textContent = 'Please enter your full name (at least 2 characters).';
+  const firstRaw = firstInput.value.trim();
+  const initialRaw = initialInput.value.trim();
+
+  // Phase 2: derive a privacy-safe identity. If the user typed a full name in
+  // the first-name box, parseIdentityFromName drops the surname automatically.
+  const parsed = parseIdentityFromName(firstRaw);
+  let firstName = parsed.firstName;
+  let lastInitial = parsed.lastInitial;
+
+  // Explicit initial input wins over anything inferred from the first-name box.
+  if (initialRaw) {
+    const ch = initialRaw.replace(/[^a-zA-Z]/g, '').charAt(0);
+    if (ch) lastInitial = ch.toUpperCase();
+  }
+
+  if (!firstName || firstName.length < 2) {
+    err.textContent = 'Please enter your first name (at least 2 letters).';
     return;
   }
-  if (!/[a-zA-Z]/.test(val)) {
-    err.textContent = 'Name must contain letters.';
+  if (!/^[a-zA-Z][a-zA-Z'\-]*$/.test(firstName)) {
+    err.textContent = 'First name can only contain letters, hyphens or apostrophes.';
     return;
   }
-  try { localStorage.setItem('studentName', val); } catch (e) {}
-  startQuizFor(val);
+  err.textContent = '';
+
+  const displayName = lastInitial ? firstName + ' ' + lastInitial + '.' : firstName;
+  const identity = {
+    studentId: generateStudentId(),
+    firstName,
+    lastInitial,
+    displayName
+  };
+
+  try {
+    // Privacy-safe key: only the minimised identity is persisted. The full
+    // surname (if the student typed one) is never written to localStorage.
+    localStorage.setItem(STUDENT_IDENTITY_STORAGE_KEY, JSON.stringify(identity));
+    // Clean up any pre-Phase-2 full-name key that might still be on this device.
+    localStorage.removeItem('studentName');
+  } catch (e) {}
+
+  startQuizFor(identity);
 }
 
 function forgetMe() {
   try {
+    localStorage.removeItem(STUDENT_IDENTITY_STORAGE_KEY);
     localStorage.removeItem('studentName');
   } catch (e) {}
   location.reload();
 }
 
-// Auto-start if we already know who you are
+// Auto-start if we already know who you are. Prefers the new privacy-safe
+// identity; falls back to migrating an old `studentName` value once.
 (function tryRememberedName() {
   try {
-    const remembered = localStorage.getItem('studentName');
-    if (remembered && remembered.trim().length >= 2) {
-      startQuizFor(remembered.trim());
+    const stored = localStorage.getItem(STUDENT_IDENTITY_STORAGE_KEY);
+    if (stored) {
+      const id = JSON.parse(stored);
+      if (id && id.firstName) {
+        if (!id.studentId) id.studentId = generateStudentId();
+        if (!id.displayName) {
+          id.displayName = id.lastInitial
+            ? id.firstName + ' ' + id.lastInitial.toUpperCase() + '.'
+            : id.firstName;
+        }
+        startQuizFor(id);
+        return;
+      }
+    }
+    const legacy = localStorage.getItem('studentName');
+    if (legacy && legacy.trim().length >= 2) {
+      const parsed = parseIdentityFromName(legacy);
+      const identity = {
+        studentId: generateStudentId(),
+        firstName: parsed.firstName,
+        lastInitial: parsed.lastInitial,
+        displayName: parsed.displayName
+      };
+      // Migrate: drop the full-name key so the surname is no longer stored.
+      localStorage.setItem(STUDENT_IDENTITY_STORAGE_KEY, JSON.stringify(identity));
+      localStorage.removeItem('studentName');
+      startQuizFor(identity);
     }
   } catch (e) {}
 })();
@@ -1049,7 +2351,7 @@ function renderQuestions() {
   const container = document.getElementById('questions-container');
   container.innerHTML = '';
 
-  QUESTIONS.forEach((q, qi) => {
+  activeQuestions.forEach((q, qi) => {
     const card = document.createElement('div');
     card.className = 'question-card';
     card.id = `card-${qi}`;
@@ -1088,7 +2390,7 @@ function renderQuestions() {
 
     container.appendChild(card);
   });
-  document.getElementById('progress-label').textContent = `0 / ${QUESTIONS.length} answered`;
+  document.getElementById('progress-label').textContent = `0 / ${activeQuestions.length} answered`;
 }
 
 /* ════════════════════════════════════════════════════
@@ -1136,7 +2438,7 @@ function isAnswered(qi) {
 
 function updateProgress() {
   const done = answers.filter((_, i) => isAnswered(i)).length;
-  const total = QUESTIONS.length;
+  const total = activeQuestions.length;
   document.getElementById('progress-bar').style.width = (done / total * 100) + '%';
   document.getElementById('progress-label').textContent = `${done} / ${total} answered`;
 }
@@ -1145,26 +2447,27 @@ function updateProgress() {
    SCORING
    ════════════════════════════════════════════════════ */
 function checkCorrect(qi) {
-  const q = QUESTIONS[qi];
+  const q = activeQuestions[qi];
   const a = answers[qi];
-  if (!isAnswered(qi)) return false;
+  if (!q || !isAnswered(qi)) return false;
   if (q.type === 'mc') return a === q.answer;
   if (q.type === 'tf') return a === q.answer;
-  if (q.type === 'fill') return q.accepted.includes(a.toLowerCase().trim());
+  if (q.type === 'fill') return q.accepted.includes(String(a).toLowerCase().trim());
   return false;
 }
 
 function getDisplayAnswer(qi) {
-  const q = QUESTIONS[qi];
+  const q = activeQuestions[qi];
   const a = answers[qi];
-  if (!isAnswered(qi)) return 'Not answered';
+  if (!q || !isAnswered(qi)) return 'Not answered';
   if (q.type === 'mc') return stripHtml(q.options[a]);
   if (q.type === 'tf') return a ? 'True' : 'False';
   return a;
 }
 
 function getCorrectDisplay(qi) {
-  const q = QUESTIONS[qi];
+  const q = activeQuestions[qi];
+  if (!q) return '';
   if (q.type === 'mc') return stripHtml(q.options[q.answer]);
   if (q.type === 'tf') return q.answer ? 'True' : 'False';
   return q.display;
@@ -1178,13 +2481,14 @@ async function submitQuiz() {
   btn.disabled = true;
   btn.textContent = 'Submitting…';
 
-  const total  = QUESTIONS.length;
-  const score  = QUESTIONS.map((_, i) => checkCorrect(i)).filter(Boolean).length;
+  const total  = activeQuestions.length;
+  const score  = activeQuestions.map((_, i) => checkCorrect(i)).filter(Boolean).length;
   const pct    = Math.round(score / total * 100);
   const durationSec = Math.round((Date.now() - quizStartTime) / 1000);
 
-  const perQuestion = QUESTIONS.map((q, i) => ({
+  const perQuestion = activeQuestions.map((q, i) => ({
     qIndex: i,
+    questionId: q.id,
     topic: q.topic,
     type: q.type,
     questionText: stripHtml(q.text),
@@ -1194,9 +2498,19 @@ async function submitQuiz() {
     answered: isAnswered(i)
   }));
 
+  const id = studentIdentity || {};
   const submission = {
-    studentName,
+    // Phase 2: privacy-safe identity. Full surnames are never stored.
+    studentId: id.studentId || generateStudentId(),
+    firstName: id.firstName || '',
+    lastInitial: id.lastInitial || '',
+    displayName: id.displayName || getStudentDisplayName(id),
     classCode,
+    // Phase 5: tag submissions with the assignment they belong to so the
+    // dashboard can filter, and so a later bank edit can't rewrite history.
+    assignmentId: (activeAssignment && activeAssignment.id) || '',
+    assignmentTitle: (activeAssignment && activeAssignment.title) || '',
+    assignmentPublishedAt: (activeAssignment && activeAssignment.publishedAt) || '',
     score,
     total,
     percentage: pct,
@@ -1232,7 +2546,7 @@ async function submitQuiz() {
 
   // Show student a friendly result
   setTimeout(() => {
-    alert(`Thanks ${studentName}! You scored ${score}/${total} (${pct}%).`);
+    alert(`Thanks ${getStudentDisplayName(studentIdentity)}! You scored ${score}/${total} (${pct}%).`);
   }, 200);
 }
 
@@ -1360,6 +2674,7 @@ async function openAdminPanel() {
         .sort((a, b) => (b.submittedAt || '').localeCompare(a.submittedAt || ''));
     } catch (e) { submissions = []; }
   }
+  submissions = submissions.map(s => normalizeSubmission(s));
   renderAdminPanel(submissions, source);
 }
 
@@ -1373,7 +2688,9 @@ let adminFilter = 'all';      // 'today' | '7d' | 'all'
 let adminTab = 'overview';    // 'overview' | 'detail'
 let adminHideNames = false;   // toggle for screen sharing
 let adminClass = 'ALL';       // class code filter, 'ALL' = every class
+let adminAssignment = 'ALL';  // assignment filter: 'ALL' | '__LEGACY__' | assignmentId
 let activeClassLabel = '';    // currently active class (set by teacher, applied to new submissions)
+let adminActiveAssignment = null; // Phase 5: currently published Do Now for the active class
 let adminIgnoreBlanks = false; // when true, unanswered questions don't count against stats
 
 function toggleIgnoreBlanks() {
@@ -1383,17 +2700,31 @@ function toggleIgnoreBlanks() {
 
 function setAdminClass(c) {
   adminClass = c;
+  // Changing class can hide the currently-selected assignment, so reset it.
+  adminAssignment = 'ALL';
+  renderAdminPanel(window.__allSubmissions || [], window.__adminSource || 'local');
+}
+
+function setAdminAssignment(a) {
+  adminAssignment = a;
   renderAdminPanel(window.__allSubmissions || [], window.__adminSource || 'local');
 }
 
 async function loadActiveClassLabel() {
-  if (!firebaseReady || !db) { activeClassLabel = ''; return; }
+  if (!firebaseReady || !db) { activeClassLabel = ''; adminActiveAssignment = null; return; }
   try {
     const doc = await db.collection('config').doc('activeClass').get();
     activeClassLabel = (doc.exists && doc.data()?.label) ? doc.data().label : '';
   } catch (e) {
     console.warn('Could not load active class:', e);
     activeClassLabel = '';
+  }
+  // Phase 5: also resolve which Do Now is currently published to that class
+  // so the dashboard can show it next to the active-class chip.
+  if (activeClassLabel) {
+    adminActiveAssignment = await fetchActiveAssignmentForClass(activeClassLabel);
+  } else {
+    adminActiveAssignment = null;
   }
 }
 
@@ -1452,17 +2783,34 @@ async function clearActiveClass() {
   }
 }
 
-async function deleteSubmission(name, classCode, submittedAt) {
+async function deleteSubmission(lookupKey, classCode, submittedAt) {
   if (!firebaseReady || !db) {
     alert('Firebase is not connected — cannot delete submissions remotely.');
     return;
   }
-  if (!confirm(`Delete ${name}'s submission from ${classCode || 'untagged'}?\n\nThis cannot be undone. The student would need to re-take the quiz.`)) return;
+  // Find the local copy first so we can show a privacy-safe display name
+  // in the confirm dialog even when the caller only has an opaque studentId.
+  const subs = window.__adminSubmissions || window.__allSubmissions || [];
+  const local = subs.find(s =>
+    (s.studentId === lookupKey || s.studentName === lookupKey) &&
+    (s.submittedAt === submittedAt) &&
+    ((s.classCode || '') === (classCode || ''))
+  );
+  const friendly = local ? getStudentDisplayName(local) : (lookupKey || 'this student');
+  if (!confirm(`Delete ${friendly}'s submission from ${classCode || 'untagged'}?\n\nThis cannot be undone. The student would need to re-take the quiz.`)) return;
   try {
-    // Find the matching doc(s) — match on name + classCode + submittedAt for safety
-    const snap = await db.collection('quizSubmissions')
-      .where('studentName', '==', name)
-      .get();
+    // Phase 2: prefer studentId, fall back to legacy studentName for old data.
+    let snap;
+    const lookingByStudentId = !!(local && local.studentId) || (lookupKey && lookupKey.startsWith('stu-'));
+    if (lookingByStudentId) {
+      const sid = (local && local.studentId) || lookupKey;
+      snap = await db.collection('quizSubmissions').where('studentId', '==', sid).get();
+      if (snap.empty && local && local.studentName) {
+        snap = await db.collection('quizSubmissions').where('studentName', '==', local.studentName).get();
+      }
+    } else {
+      snap = await db.collection('quizSubmissions').where('studentName', '==', lookupKey).get();
+    }
     let deleted = 0;
     for (const d of snap.docs) {
       const data = d.data();
@@ -1492,11 +2840,15 @@ function toggleHideNames() {
   renderAdminPanel(window.__allSubmissions || [], window.__adminSource || 'local');
 }
 
-// Mask a name to initials (e.g. "Jane Smith" → "J. S.") when hide-names is on
-function displayName(name) {
+// Mask a submission/identity to initials when hide-names is on. Data is
+// already privacy-safe ("Jane S."), so masking just collapses to "J. S."
+function displayName(s) {
+  const name = getStudentDisplayName(s);
   if (!adminHideNames) return name || 'Unknown';
   if (!name) return 'Student';
-  const parts = name.trim().split(/\s+/);
+  // strip the trailing dot on a single-letter initial first ("Jane S." → "Jane S")
+  const cleaned = name.replace(/\.$/, '').trim();
+  const parts = cleaned.split(/\s+/).filter(Boolean);
   return parts.map(p => p[0].toUpperCase() + '.').join(' ');
 }
 
@@ -1518,13 +2870,23 @@ function setAdminFilter(f) {
 }
 
 // Keep only each student's BEST attempt (so a student who retries doesn't skew stats).
-// Keyed by name+class so the same student in two classes is counted in each.
+// Keyed by studentId+class+assignment for new submissions, falling back to a
+// normalised display for legacy ones that pre-date Phase 2. Including the
+// assignment id means a student who took two different Do Nows in the same
+// class contributes one best attempt to each, instead of one being shadowed.
 function deduplicateBestPerStudent(submissions) {
   const best = new Map();
   for (const s of submissions) {
-    const name = (s.studentName || '').trim().toLowerCase();
-    if (!name) continue;
-    const key = name + '|' + (s.classCode || '').toUpperCase();
+    let identityKey = '';
+    if (s.studentId) {
+      identityKey = 'id:' + s.studentId;
+    } else {
+      const name = getStudentDisplayName(s) || (s.studentName || '');
+      const norm = name.trim().toLowerCase();
+      if (!norm) continue;
+      identityKey = 'name:' + norm;
+    }
+    const key = identityKey + '|' + (s.classCode || '').toUpperCase() + '|' + (s.assignmentId || '__legacy__');
     const existing = best.get(key);
     if (!existing || (s.percentage || 0) > (existing.percentage || 0)) {
       best.set(key, s);
@@ -1552,13 +2914,48 @@ function renderAdminPanel(submissions, source) {
   }
 
   const dateFiltered = filterSubmissions(submissions, adminFilter);
-  const filtered = adminClass === 'ALL'
+  const classFiltered = adminClass === 'ALL'
     ? dateFiltered
     : adminClass === '__UNTAGGED__'
       ? dateFiltered.filter(s => !s.classCode)
       : dateFiltered.filter(s => (s.classCode || '').toUpperCase() === adminClass);
 
-  // For multi-class view: dedupe per student per class (a student in two classes counts twice)
+  // Phase 6: build the assignment options visible in the current class scope.
+  // Each option remembers a title so legacy submissions (no assignmentId) can
+  // be grouped under a single "Legacy Do Now" pill.
+  const assignmentMap = new Map();
+  classFiltered.forEach(s => {
+    const aid = s.assignmentId || '__LEGACY__';
+    if (!assignmentMap.has(aid)) {
+      assignmentMap.set(aid, {
+        id: aid,
+        title: s.assignmentTitle || (aid === '__LEGACY__' ? 'Legacy Do Now' : aid),
+        count: 0
+      });
+    }
+    assignmentMap.get(aid).count += 1;
+  });
+  const assignmentOptions = Array.from(assignmentMap.values())
+    .sort((a, b) => {
+      if (a.id === '__LEGACY__') return 1;
+      if (b.id === '__LEGACY__') return -1;
+      return a.title.localeCompare(b.title);
+    });
+
+  // If the current assignment filter is no longer in scope (e.g. class
+  // changed and that assignment isn't in the new class), fall back to ALL.
+  if (adminAssignment !== 'ALL' && !assignmentMap.has(adminAssignment)) {
+    adminAssignment = 'ALL';
+  }
+
+  const filtered = adminAssignment === 'ALL'
+    ? classFiltered
+    : adminAssignment === '__LEGACY__'
+      ? classFiltered.filter(s => !s.assignmentId)
+      : classFiltered.filter(s => s.assignmentId === adminAssignment);
+
+  // For multi-class view: dedupe per student per class+assignment so that a
+  // student who took two different Do Nows in one class shows up in both.
   const bestAttempts = deduplicateBestPerStudent(filtered);
 
   // When "ignore blanks" is on, recompute each student's percentage as correct/answered
@@ -1605,9 +3002,23 @@ function renderAdminPanel(submissions, source) {
   distribution[3].count = percentages.filter(p => p >= 30 && p < 50).length;
   distribution[4].count = percentages.filter(p => p < 30).length;
 
+  // Phase 6: build a questionId → bank entry map so we can attach subtopic
+  // (and any other bank-only metadata) to a submission's perQuestion items.
+  // perQuestion only stores topic at submit time, so subtopic has to be
+  // resolved from the current bank by id.
+  const bankById = new Map();
+  (activeQuestions || []).forEach(q => { if (q && q.id) bankById.set(q.id, q); });
+  const subtopicForPq = (pq) => {
+    if (!pq) return '';
+    if (pq.questionId && bankById.has(pq.questionId)) return bankById.get(pq.questionId).subtopic || '';
+    if (pq.qIndex != null && activeQuestions[pq.qIndex]) return activeQuestions[pq.qIndex].subtopic || '';
+    return '';
+  };
+
   // Per-topic accuracy (using best attempt per student)
   // Denominator counts each student×question as 1; if ignoring blanks, unanswered ones don't count
   const topicStats = {};
+  const subtopicStats = {}; // keyed by "topic|subtopic"
   bestAttempts.forEach(sub => {
     (sub.perQuestion || []).forEach(q => {
       if (adminIgnoreBlanks && !q.answered) return;
@@ -1615,6 +3026,15 @@ function renderAdminPanel(submissions, source) {
       topicStats[q.topic].total += 1;
       if (q.correct) topicStats[q.topic].correct += 1;
       if (!q.answered) topicStats[q.topic].blanks += 1;
+
+      const sub2 = subtopicForPq(q);
+      if (sub2) {
+        const key = q.topic + '|' + sub2;
+        if (!subtopicStats[key]) subtopicStats[key] = { topic: q.topic, subtopic: sub2, correct: 0, total: 0, blanks: 0 };
+        subtopicStats[key].total += 1;
+        if (q.correct) subtopicStats[key].correct += 1;
+        if (!q.answered) subtopicStats[key].blanks += 1;
+      }
     });
   });
   const topicRows = Object.entries(topicStats)
@@ -1626,28 +3046,36 @@ function renderAdminPanel(submissions, source) {
       blanks: s.blanks
     }))
     .sort((a, b) => a.pct - b.pct);
+  const subtopicRows = Object.values(subtopicStats)
+    .map(s => ({ ...s, pct: s.total ? Math.round(s.correct / s.total * 100) : 0 }))
+    .sort((a, b) => a.pct - b.pct);
 
-  // Per-question difficulty
-  const qStats = QUESTIONS.map((q, idx) => ({
-    idx,
-    topic: q.topic,
-    type: q.type,
-    text: stripHtml(q.text),
-    correct: 0,
-    total: 0,
-    blanks: 0
-  }));
-  bestAttempts.forEach(sub => {
-    (sub.perQuestion || []).forEach(pq => {
-      const idx = pq.qIndex;
-      if (!qStats[idx]) return;
-      if (adminIgnoreBlanks && !pq.answered) return;
-      qStats[idx].total += 1;
-      if (pq.correct) qStats[idx].correct += 1;
-      if (!pq.answered) qStats[idx].blanks += 1;
+  // Per-question difficulty. Phase 5: prefer matching by stable questionId
+  // so a student who took Do Now A and one who took Do Now B both contribute
+  // to the right bank entry. qIndex stays as a legacy fallback for old
+  // submissions that pre-date question ids.
+  const qStatsById = new Map();
+  activeQuestions.forEach((q, idx) => {
+    qStatsById.set(q.id, {
+      idx, id: q.id, topic: q.topic, type: q.type,
+      text: stripHtml(q.text), correct: 0, total: 0, blanks: 0
     });
   });
-  const qRows = qStats
+  bestAttempts.forEach(sub => {
+    (sub.perQuestion || []).forEach(pq => {
+      let row = pq.questionId ? qStatsById.get(pq.questionId) : null;
+      if (!row && pq.qIndex != null) {
+        const fallback = activeQuestions[pq.qIndex];
+        if (fallback) row = qStatsById.get(fallback.id);
+      }
+      if (!row) return;
+      if (adminIgnoreBlanks && !pq.answered) return;
+      row.total += 1;
+      if (pq.correct) row.correct += 1;
+      if (!pq.answered) row.blanks += 1;
+    });
+  });
+  const qRows = Array.from(qStatsById.values())
     .filter(q => q.total > 0)
     .map(q => ({ ...q, pct: Math.round(q.correct / q.total * 100) }))
     .sort((a, b) => a.pct - b.pct);
@@ -1656,6 +3084,25 @@ function renderAdminPanel(submissions, source) {
   const struggling = bestAttempts
     .filter(s => s._adjustedPercentage < 60)
     .sort((a, b) => a._adjustedPercentage - b._adjustedPercentage);
+
+  // Phase 6: a one-line scope label shown next to charts so a teacher
+  // looking at a screenshot knows which class+Do Now+date the chart is for.
+  const scopeParts = [];
+  scopeParts.push(adminClass === 'ALL' ? 'All classes' : adminClass === '__UNTAGGED__' ? 'Untagged' : 'Class ' + adminClass);
+  if (adminAssignment !== 'ALL') {
+    const opt = assignmentMap.get(adminAssignment);
+    scopeParts.push(opt ? opt.title : adminAssignment);
+  }
+  scopeParts.push(adminFilter === 'today' ? 'today' : adminFilter === '7d' ? 'last 7 days' : 'all time');
+  const scopeLabel = '· ' + scopeParts.join(' · ');
+
+  // Phase 6: question-bank analytics — aggregated across the current scope.
+  // - hardestQuestions: lowest accuracy first (need at least one attempt)
+  // - mostUsed: most-attempted (across multiple Do Nows in scope)
+  // - lowMasteryTopics: topic accuracy < 60%
+  const hardestQuestions = qRows.slice(0, 5);
+  const mostUsed = [...qRows].sort((a, b) => b.total - a.total).slice(0, 5);
+  const lowMasteryTopics = topicRows.filter(t => t.pct < 60).slice(0, 5);
 
   // The headline action callout
   const action = computeTeacherAction(topicRows, qRows, struggling, studentCount);
@@ -1689,7 +3136,7 @@ function renderAdminPanel(submissions, source) {
 
     <!-- TOPIC MASTERY (the most useful single chart) -->
     <div class="admin-section">
-      <h3>Topic Mastery</h3>
+      <h3>Topic Mastery <span style="font-weight:400;color:var(--muted);font-size:.85rem;">${scopeLabel}</span></h3>
       <p class="section-sub">Sorted lowest to highest. ${adminIgnoreBlanks ? 'Blanks excluded.' : 'Blanks count as wrong.'} Red &lt;60%, amber 60-79%, green ≥80%.</p>
       ${renderTopicChart(topicRows)}
     </div>
@@ -1712,13 +3159,14 @@ function renderAdminPanel(submissions, source) {
                 .slice(0, 3)
                 .map(([t, n]) => `<span class="topic-chip">${escapeHtml(t)} (${n})</span>`)
                 .join(' ');
+              const lookupKey = s.studentId || s.studentName || '';
               return `<tr>
-                <td><strong>${escapeHtml(displayName(s.studentName))}</strong></td>
+                <td><strong>${escapeHtml(displayName(s))}</strong></td>
                 <td><span class="score-pill bad">${s._adjustedPercentage}%</span>${(s.total - s._answered) > 0 ? `<span class="blank-badge" title="${s.total - s._answered} unanswered">·${s.total - s._answered} blank</span>` : ''}</td>
                 <td>${weakList || '<span style="color:var(--muted);">—</span>'}</td>
                 <td>
-                  <button onclick="showDetailByName('${escapeAttr(s.studentName)}','${escapeAttr(s.classCode || '')}')" class="link-btn">View answers →</button>
-                  <button onclick="deleteSubmission('${escapeAttr(s.studentName)}','${escapeAttr(s.classCode || '')}','${escapeAttr(s.submittedAt || '')}')" class="delete-btn" title="Delete this submission">✕</button>
+                  <button onclick="showDetailByStudent('${escapeAttr(lookupKey)}','${escapeAttr(s.classCode || '')}','${escapeAttr(s.submittedAt || '')}')" class="link-btn">View answers →</button>
+                  <button onclick="deleteSubmission('${escapeAttr(lookupKey)}','${escapeAttr(s.classCode || '')}','${escapeAttr(s.submittedAt || '')}')" class="delete-btn" title="Delete this submission">✕</button>
                 </td>
               </tr>`;
             }).join('')}
@@ -1756,17 +3204,79 @@ function renderAdminPanel(submissions, source) {
 
     <!-- Per-question difficulty -->
     <div class="admin-section">
-      <h3>Question Difficulty</h3>
+      <h3>Question Difficulty <span style="font-weight:400;color:var(--muted);font-size:.85rem;">${scopeLabel}</span></h3>
       <p class="section-sub">Sorted lowest accuracy first. ${adminIgnoreBlanks ? 'Showing accuracy among students who attempted each question.' : 'Blanks count as wrong — toggle "Ignoring blanks" in the header to filter them out.'}</p>
       ${renderQuestionChart(qRows)}
     </div>
+
+    <!-- Subtopic mastery (Phase 6): only shown when at least one question
+         in scope has a subtopic on its bank entry. -->
+    ${subtopicRows.length > 0 ? `
+      <div class="admin-section">
+        <h3>Subtopic Mastery <span style="font-weight:400;color:var(--muted);font-size:.85rem;">${scopeLabel}</span></h3>
+        <p class="section-sub">Drill-down into the topics above. Only shown for questions tagged with a subtopic in the bank.</p>
+        ${renderSubtopicChart(subtopicRows)}
+      </div>
+    ` : ''}
+
+    <!-- Question Bank Analytics (Phase 6) -->
+    ${(hardestQuestions.length || mostUsed.length || lowMasteryTopics.length) ? `
+      <div class="admin-section">
+        <h3>Question Bank Analytics <span style="font-weight:400;color:var(--muted);font-size:.85rem;">${scopeLabel}</span></h3>
+        <p class="section-sub">Aggregated across every Do Now in the current view — useful when picking what to revisit or rewrite.</p>
+        <div class="dashboard-row">
+          <div class="chart-card" style="background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:16px;">
+            <h4 style="font-size:.95rem; margin-bottom:8px;">Hardest questions</h4>
+            ${hardestQuestions.length === 0 ? '<div class="empty-state">No data.</div>' : `
+              <ol style="padding-left:20px; font-size:.88rem; color:var(--text);">
+                ${hardestQuestions.map(q => `
+                  <li style="margin-bottom:6px;">
+                    <strong style="color:${pctColor(q.pct)};">${q.pct}%</strong>
+                    <span style="color:var(--muted); font-size:.78rem;">(${q.correct}/${q.total})</span>
+                    — ${escapeHtml(q.topic)}: ${escapeHtml(truncate(q.text, 70))}
+                  </li>
+                `).join('')}
+              </ol>
+            `}
+          </div>
+          <div class="chart-card" style="background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:16px;">
+            <h4 style="font-size:.95rem; margin-bottom:8px;">Most-used questions</h4>
+            ${mostUsed.length === 0 ? '<div class="empty-state">No data.</div>' : `
+              <ol style="padding-left:20px; font-size:.88rem; color:var(--text);">
+                ${mostUsed.map(q => `
+                  <li style="margin-bottom:6px;">
+                    <strong>${q.total}</strong>
+                    <span style="color:var(--muted); font-size:.78rem;">attempt${q.total === 1 ? '' : 's'}</span>
+                    — ${escapeHtml(q.topic)}: ${escapeHtml(truncate(q.text, 70))}
+                  </li>
+                `).join('')}
+              </ol>
+            `}
+          </div>
+          <div class="chart-card" style="background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:16px;">
+            <h4 style="font-size:.95rem; margin-bottom:8px;">Topics below 60%</h4>
+            ${lowMasteryTopics.length === 0 ? '<p style="color:#15803d; font-size:.88rem;">None — no topic is below 60%.</p>' : `
+              <ol style="padding-left:20px; font-size:.88rem; color:var(--text);">
+                ${lowMasteryTopics.map(t => `
+                  <li style="margin-bottom:6px;">
+                    <strong style="color:${pctColor(t.pct)};">${t.pct}%</strong>
+                    <span style="color:var(--muted); font-size:.78rem;">(${t.correct}/${t.total})</span>
+                    — ${escapeHtml(t.topic)}
+                  </li>
+                `).join('')}
+              </ol>
+            `}
+          </div>
+        </div>
+      </div>
+    ` : ''}
 
     <!-- All students -->
     <div class="admin-section">
       <h3>All Students <span style="font-weight:400;color:var(--muted);font-size:.85rem;">(best attempt)</span></h3>
       <table class="submissions">
         <thead>
-          <tr><th>Student</th>${adminClass === 'ALL' ? '<th>Class</th>' : ''}<th>Score</th><th>Time taken</th><th>Submitted</th><th></th></tr>
+          <tr><th>Student</th>${adminClass === 'ALL' ? '<th>Class</th>' : ''}<th>Do Now</th><th>Score</th><th>Time taken</th><th>Submitted</th><th></th></tr>
         </thead>
         <tbody>
           ${[...bestAttempts].sort((a, b) => b._adjustedPercentage - a._adjustedPercentage).map(s => {
@@ -1777,15 +3287,20 @@ function renderAdminPanel(submissions, source) {
             const blankBadge = (s.total - s._answered) > 0
               ? `<span class="blank-badge" title="${s.total - s._answered} unanswered">·${s.total - s._answered} blank</span>` : '';
             const denom = adminIgnoreBlanks ? s._answered : s.total;
+            const lookupKey = s.studentId || s.studentName || '';
+            const assignmentLabel = s.assignmentTitle
+              ? `<span class="class-tag-mini" title="${escapeAttr(s.assignmentId || '')}">${escapeHtml(s.assignmentTitle)}</span>`
+              : `<span style="color:var(--muted);font-size:.78rem;">Legacy Do Now</span>`;
             return `<tr>
-              <td><strong>${escapeHtml(displayName(s.studentName))}</strong></td>
+              <td><strong>${escapeHtml(displayName(s))}</strong></td>
               ${adminClass === 'ALL' ? `<td><span class="class-tag-mini">${escapeHtml(s.classCode || '—')}</span></td>` : ''}
+              <td>${assignmentLabel}</td>
               <td><span class="score-pill ${cls}">${pct}%</span> <span style="color:var(--muted);font-size:.78rem;">${s.score}/${denom}</span> ${blankBadge}</td>
               <td>${dur}</td>
               <td>${dt}</td>
               <td>
-                <button onclick="showDetailByName('${escapeAttr(s.studentName)}','${escapeAttr(s.classCode || '')}')" class="link-btn">Detail →</button>
-                <button onclick="deleteSubmission('${escapeAttr(s.studentName)}','${escapeAttr(s.classCode || '')}','${escapeAttr(s.submittedAt || '')}')" class="delete-btn" title="Delete this submission">✕</button>
+                <button onclick="showDetailByStudent('${escapeAttr(lookupKey)}','${escapeAttr(s.classCode || '')}','${escapeAttr(s.submittedAt || '')}')" class="link-btn">Detail →</button>
+                <button onclick="deleteSubmission('${escapeAttr(lookupKey)}','${escapeAttr(s.classCode || '')}','${escapeAttr(s.submittedAt || '')}')" class="delete-btn" title="Delete this submission">✕</button>
               </td>
             </tr>`;
           }).join('')}
@@ -1827,6 +3342,14 @@ function renderAdminPanel(submissions, source) {
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
         </button>
 
+        <button class="action-icon-btn" onclick="openQuestionBank()" title="Question Bank">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+        </button>
+
+        <button class="action-icon-btn" onclick="openDoNowCreator()" title="Do Now Creator">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+        </button>
+
         <button class="action-icon-btn primary" onclick="openDataManager()" title="Data Manager">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
         </button>
@@ -1849,7 +3372,11 @@ function renderAdminPanel(submissions, source) {
         ${activeClassLabel
           ? `<span class="pill">${escapeHtml(activeClassLabel)}</span>`
           : `<span style="color:#ef4444; font-weight:600; font-size:.85rem;">— not set —</span>`}
+        ${adminActiveAssignment
+          ? `<span class="active-assignment-chip" title="Published ${escapeAttr(new Date(adminActiveAssignment.publishedAt || '').toLocaleString())}">📘 ${escapeHtml(adminActiveAssignment.title)} (${adminActiveAssignment.questionsSnapshot?.length || 0} Qs)</span>`
+          : (activeClassLabel ? `<span style="color:#64748b; font-size:.82rem;">no Do Now published</span>` : '')}
         <button class="btn" onclick="setActiveClass()">${activeClassLabel ? 'Change' : 'Set class'}</button>
+        ${activeClassLabel ? `<button class="btn" onclick="openDoNowCreator()">${adminActiveAssignment ? 'Edit Do Now' : 'Create Do Now'}</button>` : ''}
         ${activeClassLabel ? `<button class="btn" style="color:#ef4444;" onclick="clearActiveClass()">Clear</button>` : ''}
       </div>
 
@@ -1863,6 +3390,20 @@ function renderAdminPanel(submissions, source) {
             return `<button class="class-pill ${adminClass === c ? 'active' : ''}" onclick="setAdminClass('${escapeAttr(c)}')">${escapeHtml(c)} <span class="class-pill-count">${count}</span></button>`;
           }).join('')}
           ${submissions.some(s => !s.classCode) ? `<button class="class-pill ${adminClass === '__UNTAGGED__' ? 'active' : ''}" onclick="setAdminClass('__UNTAGGED__')">Untagged <span class="class-pill-count">${submissions.filter(s => !s.classCode).length}</span></button>` : ''}
+        </div>
+      </div>
+    ` : ''}
+
+    ${assignmentOptions.length > 1 ? `
+      <div class="class-selector-wrap" style="margin-top:-4px;">
+        <span class="class-selector-label">Do Now:</span>
+        <div class="class-pills">
+          <button class="class-pill ${adminAssignment === 'ALL' ? 'active' : ''}" onclick="setAdminAssignment('ALL')">All Do Nows (${assignmentOptions.length})</button>
+          ${assignmentOptions.map(opt => {
+            const id = opt.id;
+            const label = id === '__LEGACY__' ? 'Legacy Do Now' : opt.title;
+            return `<button class="class-pill ${adminAssignment === id ? 'active' : ''}" onclick="setAdminAssignment('${escapeAttr(id)}')" title="${escapeAttr(id === '__LEGACY__' ? 'Submissions without an assignment id' : id)}">📘 ${escapeHtml(label)} <span class="class-pill-count">${opt.count}</span></button>`;
+          }).join('')}
         </div>
       </div>
     ` : ''}
@@ -1991,6 +3532,30 @@ function renderDistributionChart(dist, studentCount) {
   `;
 }
 
+function renderSubtopicChart(rows) {
+  if (!rows || rows.length === 0) return '<div class="empty-state">No subtopic data.</div>';
+  return `<div class="topic-chart">
+    ${rows.map(r => {
+      const cls = r.pct >= 80 ? 'good' : r.pct >= 60 ? 'mid' : 'bad';
+      return `
+        <div class="topic-row-v2">
+          <div class="topic-name">
+            <span style="color:var(--muted); font-size:.78rem; font-weight:500;">${escapeHtml(r.topic)} ›</span>
+            ${escapeHtml(r.subtopic)}
+          </div>
+          <div class="topic-bar-wrap-v2">
+            <div class="topic-bar-v2 ${cls}" style="width:${r.pct}%;">
+              ${r.pct >= 25 ? `<span class="bar-label">${r.pct}%</span>` : ''}
+            </div>
+            ${r.pct < 25 ? `<span class="bar-label-out">${r.pct}%</span>` : ''}
+          </div>
+          <div class="topic-count">${r.correct}/${r.total}</div>
+        </div>
+      `;
+    }).join('')}
+  </div>`;
+}
+
 function renderTopicChart(topicRows) {
   if (topicRows.length === 0) return '<div class="empty-state">No data.</div>';
   return `<div class="topic-chart">
@@ -2040,13 +3605,22 @@ function renderQuestionChart(qRows) {
   </div>`;
 }
 
-function showDetailByName(name, classCode) {
+function showDetailByStudent(lookupKey, classCode, submittedAt) {
   const subs = window.__adminSubmissions || [];
   const cc = (classCode || '').toUpperCase();
-  const sub = subs.find(s => s.studentName === name && (cc === '' || (s.classCode || '').toUpperCase() === cc))
-           || subs.find(s => s.studentName === name);
+  const matches = (s) => {
+    if (!lookupKey) return false;
+    return s.studentId === lookupKey || s.studentName === lookupKey;
+  };
+  const sub = subs.find(s => matches(s) && (submittedAt ? s.submittedAt === submittedAt : true) && (cc === '' || (s.classCode || '').toUpperCase() === cc))
+           || subs.find(s => matches(s) && (cc === '' || (s.classCode || '').toUpperCase() === cc))
+           || subs.find(s => matches(s));
   if (!sub) return;
   showDetail(subs.indexOf(sub));
+}
+// Back-compat shim in case any older inline handler still calls the old name.
+function showDetailByName(name, classCode) {
+  showDetailByStudent(name, classCode, '');
 }
 
 function showDetail(idx) {
@@ -2054,8 +3628,12 @@ function showDetail(idx) {
   if (!sub) return;
   const sec = document.getElementById('detail-section');
   sec.style.display = 'block';
+  const donowLine = sub.assignmentTitle
+    ? `<div style="font-size:.85rem; color:var(--muted); margin-top:2px;">📘 ${escapeHtml(sub.assignmentTitle)}${sub.classCode ? ' · Class ' + escapeHtml(sub.classCode) : ''}</div>`
+    : (sub.classCode ? `<div style="font-size:.85rem; color:var(--muted); margin-top:2px;">Class ${escapeHtml(sub.classCode)} · Legacy Do Now</div>` : '');
   sec.innerHTML = `
-    <h3>🔎 ${escapeHtml(displayName(sub.studentName))} — ${sub.score}/${sub.total} (${sub.percentage}%)</h3>
+    <h3>🔎 ${escapeHtml(displayName(sub))} — ${sub.score}/${sub.total} (${sub.percentage}%)</h3>
+    ${donowLine}
     <table class="submissions" style="margin-top:8px;">
       <thead><tr><th>#</th><th>Topic</th><th>Question</th><th>Their Answer</th><th>Correct</th><th>Result</th></tr></thead>
       <tbody>
@@ -2081,19 +3659,61 @@ function escapeHtml(s) {
 function exportCsv() {
   const subs = window.__adminSubmissions || [];
   if (subs.length === 0) { alert('No submissions to export.'); return; }
-  const rows = [['Student', 'Class', 'Score', 'Total', 'Answered', 'Blank', 'Raw %', 'Adjusted % (answered only)', 'DurationSec', 'SubmittedAt']];
+  // Phase 6: every export row carries class + assignment title + topic/subtopic
+  // so the file is useful when multiple Do Nows are mixed together. Names use
+  // the privacy-safe displayName, never a stored full surname.
+  const bankById = new Map();
+  (typeof activeQuestions !== 'undefined' ? activeQuestions : []).forEach(q => { if (q && q.id) bankById.set(q.id, q); });
+  const subtopicFor = (pq) => {
+    if (!pq) return '';
+    if (pq.questionId && bankById.has(pq.questionId)) return bankById.get(pq.questionId).subtopic || '';
+    if (pq.qIndex != null && activeQuestions && activeQuestions[pq.qIndex]) return activeQuestions[pq.qIndex].subtopic || '';
+    return '';
+  };
+
+  const summaryRows = [['Student', 'Class', 'Assignment', 'Score', 'Total', 'Answered', 'Blank', 'Raw %', 'Adjusted % (answered only)', 'DurationSec', 'SubmittedAt']];
   subs.forEach(s => {
     const answered = s._answered != null ? s._answered : (s.perQuestion || []).filter(q => q.answered).length;
     const blanks = s.total - answered;
     const adjusted = answered > 0 ? Math.round(s.score / answered * 100) : 0;
-    rows.push([s.studentName, s.classCode || '', s.score, s.total, answered, blanks, s.percentage, adjusted, s.durationSec || '', s.submittedAt || '']);
+    const assignmentLabel = s.assignmentTitle || (s.assignmentId ? s.assignmentId : 'Legacy Do Now');
+    summaryRows.push([getStudentDisplayName(s), s.classCode || '', assignmentLabel, s.score, s.total, answered, blanks, s.percentage, adjusted, s.durationSec || '', s.submittedAt || '']);
   });
-  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+
+  // Per-question detail block — same file, separated by a blank row so Excel
+  // and Sheets just treat it as a second region under the summary.
+  const detailRows = [
+    [],
+    ['Student', 'Class', 'Assignment', 'Q#', 'Topic', 'Subtopic', 'Type', 'Question', 'Their Answer', 'Correct Answer', 'Result', 'Answered']
+  ];
+  subs.forEach(s => {
+    const assignmentLabel = s.assignmentTitle || (s.assignmentId ? s.assignmentId : 'Legacy Do Now');
+    (s.perQuestion || []).forEach((pq, i) => {
+      detailRows.push([
+        getStudentDisplayName(s),
+        s.classCode || '',
+        assignmentLabel,
+        (pq.qIndex != null ? pq.qIndex + 1 : i + 1),
+        pq.topic || '',
+        subtopicFor(pq),
+        pq.type || '',
+        pq.questionText || '',
+        pq.studentAnswer != null ? String(pq.studentAnswer) : '',
+        pq.correctAnswer != null ? String(pq.correctAnswer) : '',
+        pq.correct ? 'correct' : (pq.answered ? 'wrong' : 'blank'),
+        pq.answered ? 'yes' : 'no'
+      ]);
+    });
+  });
+
+  const allRows = summaryRows.concat(detailRows);
+  const csv = allRows.map(r => r.map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(',')).join('\n');
   const blob = new Blob([csv], { type: 'text/csv' });
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
   const suffix = adminClass === 'ALL' ? 'all-classes' : adminClass;
-  link.download = `quiz_${suffix}_${Date.now()}.csv`;
+  const aSuffix = adminAssignment === 'ALL' ? '' : '_' + (adminAssignment === '__LEGACY__' ? 'legacy' : adminAssignment).replace(/[^a-z0-9-]/gi, '-');
+  link.download = `quiz_${suffix}${aSuffix}_${Date.now()}.csv`;
   link.click();
 }
 
@@ -2152,28 +3772,67 @@ function exportPdf() {
     .map(([topic, s]) => ({ topic, pct: s.total ? Math.round(s.correct / s.total * 100) : 0, correct: s.correct, total: s.total, blanks: s.blanks }))
     .sort((a, b) => a.pct - b.pct);
 
-  // Question stats
-  const qStats = QUESTIONS.map((q, idx) => ({
-    idx, topic: q.topic, type: q.type, text: stripHtml(q.text),
-    correct: 0, total: 0, blanks: 0
-  }));
-  subs.forEach(sub => {
-    (sub.perQuestion || []).forEach(pq => {
-      const idx = pq.qIndex;
-      if (!qStats[idx]) return;
-      if (adminIgnoreBlanks && !pq.answered) return;
-      qStats[idx].total += 1;
-      if (pq.correct) qStats[idx].correct += 1;
-      if (!pq.answered) qStats[idx].blanks += 1;
+  // Question stats — Phase 6: aggregate by stable questionId so PDFs that
+  // span multiple Do Nows count each bank entry once, not once per index.
+  const qStatsById = new Map();
+  activeQuestions.forEach((q, idx) => {
+    qStatsById.set(q.id, {
+      idx, id: q.id, topic: q.topic, subtopic: q.subtopic || '', type: q.type,
+      text: stripHtml(q.text), correct: 0, total: 0, blanks: 0
     });
   });
-  const qRows = qStats.filter(q => q.total > 0)
+  subs.forEach(sub => {
+    (sub.perQuestion || []).forEach(pq => {
+      let row = pq.questionId ? qStatsById.get(pq.questionId) : null;
+      if (!row && pq.qIndex != null) {
+        const fallback = activeQuestions[pq.qIndex];
+        if (fallback) row = qStatsById.get(fallback.id);
+      }
+      if (!row) return;
+      if (adminIgnoreBlanks && !pq.answered) return;
+      row.total += 1;
+      if (pq.correct) row.correct += 1;
+      if (!pq.answered) row.blanks += 1;
+    });
+  });
+  const qRows = Array.from(qStatsById.values())
+    .filter(q => q.total > 0)
     .map(q => ({ ...q, pct: Math.round(q.correct / q.total * 100) }))
     .sort((a, b) => a.pct - b.pct);
 
   const now = new Date();
   const dateStr = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const blanksMode = adminIgnoreBlanks ? 'Blanks excluded from accuracy' : 'Blanks counted as wrong';
+
+  // Phase 6: build an assignment-scope label for the PDF cover and a per-row
+  // assignment column for the student table, so the report self-documents
+  // which Do Now(s) it covers when multiple are mixed in.
+  const assignmentTitles = Array.from(new Set(subs.map(s => s.assignmentTitle || (s.assignmentId ? '' : 'Legacy Do Now')).filter(Boolean)));
+  const assignmentScope = adminAssignment === 'ALL'
+    ? (assignmentTitles.length === 1 ? assignmentTitles[0] : `${assignmentTitles.length} Do Now${assignmentTitles.length === 1 ? '' : 's'}`)
+    : (adminAssignment === '__LEGACY__' ? 'Legacy Do Now' : (subs.find(s => s.assignmentId === adminAssignment)?.assignmentTitle || adminAssignment));
+
+  // Subtopic mastery for the PDF — only emit when at least one bank entry
+  // has a subtopic, otherwise the heading is noise.
+  const bankByIdPdf = new Map();
+  activeQuestions.forEach(q => { if (q && q.id) bankByIdPdf.set(q.id, q); });
+  const subStatsPdf = {};
+  subs.forEach(sub => {
+    (sub.perQuestion || []).forEach(pq => {
+      if (adminIgnoreBlanks && !pq.answered) return;
+      let st = '';
+      if (pq.questionId && bankByIdPdf.has(pq.questionId)) st = bankByIdPdf.get(pq.questionId).subtopic || '';
+      else if (pq.qIndex != null && activeQuestions[pq.qIndex]) st = activeQuestions[pq.qIndex].subtopic || '';
+      if (!st) return;
+      const key = pq.topic + '|' + st;
+      if (!subStatsPdf[key]) subStatsPdf[key] = { topic: pq.topic, subtopic: st, correct: 0, total: 0 };
+      subStatsPdf[key].total += 1;
+      if (pq.correct) subStatsPdf[key].correct += 1;
+    });
+  });
+  const subRowsPdf = Object.values(subStatsPdf)
+    .map(s => ({ ...s, pct: s.total ? Math.round(s.correct / s.total * 100) : 0 }))
+    .sort((a, b) => a.pct - b.pct);
 
   const sortedSubs = [...subs].sort((a, b) =>
     (b._adjustedPercentage != null ? b._adjustedPercentage : b.percentage)
@@ -2191,7 +3850,7 @@ function exportPdf() {
         </div>
         <div class="pdf-meta">
           <div>${dateStr}</div>
-          <div class="pdf-meta-sub">${studentCount} student${studentCount === 1 ? '' : 's'}  ·  ${blanksMode}</div>
+          <div class="pdf-meta-sub">${studentCount} student${studentCount === 1 ? '' : 's'}  ·  ${escapeHtml(assignmentScope)}  ·  ${blanksMode}</div>
         </div>
       </div>
 
@@ -2227,6 +3886,22 @@ function exportPdf() {
           </div>`;
         }).join('')}
       </div>
+
+      ${subRowsPdf.length > 0 ? `
+      <h3 class="pdf-section-h" style="margin-top:18px;">Subtopic Mastery</h3>
+      <div class="pdf-topic-chart">
+        ${subRowsPdf.map(r => {
+          const cls = r.pct >= 80 ? 'good' : r.pct >= 60 ? 'mid' : 'bad';
+          return `<div class="pdf-topic-row">
+            <div class="pdf-topic-name"><span style="color:#94a3b8; font-weight:500; font-size:9pt;">${escapeHtml(r.topic)} ›</span> ${escapeHtml(r.subtopic)}</div>
+            <div class="pdf-topic-bar-wrap">
+              <div class="pdf-topic-bar ${cls}" style="width:${r.pct}%;"></div>
+            </div>
+            <div class="pdf-topic-pct">${r.pct}% <span class="pdf-topic-frac">${r.correct}/${r.total}</span></div>
+          </div>`;
+        }).join('')}
+      </div>
+      ` : ''}
     </div>
 
     <div class="pdf-page pdf-page-break">
@@ -2254,17 +3929,19 @@ function exportPdf() {
     <div class="pdf-page pdf-page-break">
       <h3 class="pdf-section-h">All Students <span style="font-weight:400;color:#64748b;font-size:.8rem;">(best attempt, sorted by score)</span></h3>
       <table class="pdf-table">
-        <thead><tr><th>#</th><th>Student</th><th>Class</th><th>Score</th><th>Answered</th><th>Time</th></tr></thead>
+        <thead><tr><th>#</th><th>Student</th><th>Class</th><th>Do Now</th><th>Score</th><th>Answered</th><th>Time</th></tr></thead>
         <tbody>
           ${sortedSubs.map((s, i) => {
             const pct = s._adjustedPercentage != null ? s._adjustedPercentage : s.percentage;
             const cls = pct >= 80 ? 'good' : pct >= 60 ? 'mid' : 'bad';
             const answered = s._answered != null ? s._answered : (s.perQuestion || []).filter(q => q.answered).length;
             const dur = s.durationSec != null ? `${Math.floor(s.durationSec/60)}m ${s.durationSec%60}s` : '—';
+            const donow = s.assignmentTitle || (s.assignmentId ? s.assignmentId : 'Legacy Do Now');
             return `<tr>
               <td>${i + 1}</td>
-              <td><strong>${escapeHtml(displayName(s.studentName))}</strong></td>
+              <td><strong>${escapeHtml(displayName(s))}</strong></td>
               <td>${escapeHtml(s.classCode || '—')}</td>
+              <td>${escapeHtml(donow)}</td>
               <td><span class="pdf-score-pill ${cls}">${pct}%</span> <span class="pdf-frac">${s.score}/${s.total}</span></td>
               <td>${answered}/${s.total}${(s.total - answered) > 0 ? ` <span class="pdf-blank-note">·${s.total - answered} blank</span>` : ''}</td>
               <td>${dur}</td>
@@ -2305,10 +3982,1002 @@ function adminSignOut() {
 function openDataManager() {
   document.getElementById('data-manager-modal').style.display = 'flex';
   populateClassOptionsForClear();
+  refreshBankStatus();
+  refreshAssignmentsStatus();
+}
+
+function refreshBankStatus() {
+  const el = document.getElementById('bank-status-count');
+  if (el) el.textContent = String(activeQuestions.length);
+}
+
+function bankExportJson() {
+  const json = exportQuestionBank();
+  const blob = new Blob([json], { type: 'application/json' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `python_donow_questionBank_${Date.now()}.json`;
+  link.click();
+}
+
+function triggerBankImport() {
+  document.getElementById('bank-import-input').click();
+}
+
+function bankImportJson(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const result = importQuestionBank(e.target.result);
+    if (!result.ok) {
+      alert('Question bank import failed:\n\n' + result.errors.slice(0, 10).join('\n')
+        + (result.errors.length > 10 ? '\n…and ' + (result.errors.length - 10) + ' more' : ''));
+      event.target.value = '';
+      return;
+    }
+    const save = saveQuestionBank(result.questions);
+    if (!save.ok) {
+      alert('Could not save question bank:\n\n' + save.errors.join('\n'));
+      event.target.value = '';
+      return;
+    }
+    setActiveQuestions(result.questions);
+    refreshBankStatus();
+    alert('Imported ' + result.questions.length + ' question(s). The next quiz attempt will use this bank.');
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+function bankResetToDefault() {
+  // Phase 7: extra confirmation step — this is destructive (removes the
+  // teacher's saved bank from the device). The first prompt explains what
+  // happens; the second forces the teacher to type a confirmation token
+  // so it can't be triggered by an accidental Enter-press.
+  if (!confirm('Reset the question bank to the built-in default?\n\nYour saved bank (if any) will be removed from this device. Submission history and assignment drafts are NOT affected. We strongly recommend exporting the bank first.')) return;
+  const token = prompt('To confirm, type RESET (in capitals).');
+  if (token !== 'RESET') { alert('Reset cancelled.'); return; }
+  try { localStorage.removeItem(QUESTION_BANK_STORAGE_KEY); } catch (e) {}
+  setActiveQuestions(DEFAULT_QUESTION_BANK);
+  refreshBankStatus();
+  qbRefreshFromActive();
+  alert('Question bank reset to default (' + activeQuestions.length + ' questions).');
+}
+
+/* ════════════════════════════════════════════════════
+   PHASE 7 — ASSIGNMENT (DO NOW) BACKUP UI
+   Drives the Export/Import Assignments cards in the
+   Data Manager. The actual JSON shaping/validation
+   lives next to the assignment helpers above.
+   ════════════════════════════════════════════════════ */
+function refreshAssignmentsStatus() {
+  const el = document.getElementById('assignments-status-count');
+  if (!el) return;
+  try { el.textContent = String(loadAssignmentDrafts().length); }
+  catch (e) { el.textContent = '?'; }
+}
+
+function assignmentsExportJson() {
+  const drafts = loadAssignmentDrafts();
+  if (drafts.length === 0) {
+    if (!confirm('No assignment drafts to export. Continue and export an empty file anyway?')) return;
+  }
+  const json = exportAssignmentDrafts();
+  const blob = new Blob([json], { type: 'application/json' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `python_donow_assignments_${Date.now()}.json`;
+  link.click();
+}
+
+function triggerAssignmentsImport() {
+  document.getElementById('assignments-import-input').click();
+}
+
+function assignmentsImportJson(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const result = importAssignmentDrafts(e.target.result);
+    if (!result.ok) {
+      alert('Assignment import failed:\n\n' + result.errors.slice(0, 10).join('\n')
+        + (result.errors.length > 10 ? '\n…and ' + (result.errors.length - 10) + ' more' : ''));
+      event.target.value = '';
+      return;
+    }
+    // Merge by id rather than replace so existing drafts aren't lost.
+    const existing = loadAssignmentDrafts();
+    const byId = new Map(existing.map(d => [d.id, d]));
+    let added = 0, replaced = 0;
+    result.assignments.forEach(a => {
+      if (byId.has(a.id)) replaced++; else added++;
+      byId.set(a.id, a);
+    });
+    saveAssignmentDrafts(Array.from(byId.values()));
+    refreshAssignmentsStatus();
+    const partialNote = result.errors.length ? `\n\n${result.errors.length} entries were skipped:\n` + result.errors.slice(0, 5).join('\n') : '';
+    alert(`Imported ${added} new and replaced ${replaced} existing assignment(s).${partialNote}`);
+    event.target.value = '';
+  };
+  reader.readAsText(file);
 }
 
 function closeDataManager() {
   document.getElementById('data-manager-modal').style.display = 'none';
+}
+
+/* ════════════════════════════════════════════════════
+   PHASE 4 — TEACHER QUESTION BANK UI
+   Working copy of the bank that can be edited in
+   memory, then committed via saveQuestionBank +
+   setActiveQuestions when the teacher hits save/etc.
+   ════════════════════════════════════════════════════ */
+let qbWorking = [];          // editable copy of the bank (includes archived)
+let qbSelectedId = null;     // currently previewed question id
+let qbDirty = false;         // unsaved changes flag (kept for the status pill)
+let qeMode = 'create';       // 'create' | 'edit'
+let qeEditingId = null;
+let qeOptionDraft = [];      // [{text, correct}] used while editing MC
+let qeTfAnswer = null;       // true | false | null
+const QB_DIFFICULTIES = ['easy', 'medium', 'hard'];
+
+function openQuestionBank() {
+  qbRefreshFromActive();
+  qbSelectedId = qbWorking.find(q => !q.archived)?.id || (qbWorking[0] && qbWorking[0].id) || null;
+  document.getElementById('question-bank-modal').style.display = 'flex';
+  qbRender();
+}
+
+function closeQuestionBank() {
+  document.getElementById('question-bank-modal').style.display = 'none';
+}
+
+// Pull a fresh editable copy from activeQuestions. Called on open and
+// after import/reset so the UI reflects whatever the runtime is using.
+function qbRefreshFromActive() {
+  qbWorking = cloneBank(activeQuestions);
+  qbDirty = false;
+}
+
+// Persist the working copy: validate non-archived entries and write the
+// whole bank (archived included) so the teacher's archive doesn't vanish.
+// activeQuestions is set to the non-archived subset since archived
+// questions should not appear in the student quiz.
+function qbCommit(message) {
+  const nonArchived = qbWorking.filter(q => !q.archived);
+  if (nonArchived.length === 0) {
+    alert('You need at least one active (non-archived) question before saving.');
+    return false;
+  }
+  const result = saveQuestionBank(qbWorking);
+  if (!result.ok) {
+    alert('Could not save question bank:\n\n' + result.errors.join('\n'));
+    return false;
+  }
+  setActiveQuestions(nonArchived);
+  refreshBankStatus();
+  qbDirty = false;
+  qbRender();
+  if (message) {
+    const status = document.getElementById('qb-status');
+    if (status) status.textContent = message;
+  }
+  return true;
+}
+
+function qbCollectFilters() {
+  return {
+    search: (document.getElementById('qb-search')?.value || '').trim().toLowerCase(),
+    topic: document.getElementById('qb-filter-topic')?.value || '',
+    type: document.getElementById('qb-filter-type')?.value || '',
+    difficulty: document.getElementById('qb-filter-difficulty')?.value || '',
+    tag: document.getElementById('qb-filter-tag')?.value || '',
+    showArchived: !!document.getElementById('qb-show-archived')?.checked
+  };
+}
+
+function qbApplyFilters(list, f) {
+  return list.filter(q => {
+    if (!f.showArchived && q.archived) return false;
+    if (f.topic && q.topic !== f.topic) return false;
+    if (f.type && q.type !== f.type) return false;
+    if (f.difficulty && q.difficulty !== f.difficulty) return false;
+    if (f.tag && !(q.tags || []).includes(f.tag)) return false;
+    if (f.search) {
+      const hay = ((q.title || '') + ' ' + (q.text || '')).toLowerCase();
+      if (!hay.includes(f.search)) return false;
+    }
+    return true;
+  });
+}
+
+function qbPopulateFilterOptions() {
+  const topics = Array.from(new Set(qbWorking.map(q => q.topic).filter(Boolean))).sort();
+  const tags = Array.from(new Set(qbWorking.flatMap(q => q.tags || []).filter(Boolean))).sort();
+
+  const topicSel = document.getElementById('qb-filter-topic');
+  if (topicSel) {
+    const cur = topicSel.value;
+    topicSel.innerHTML = '<option value="">All topics</option>' + topics.map(t => `<option value="${escapeAttr(t)}">${escapeHtml(t)}</option>`).join('');
+    if (topics.includes(cur)) topicSel.value = cur;
+  }
+  const tagSel = document.getElementById('qb-filter-tag');
+  if (tagSel) {
+    const cur = tagSel.value;
+    tagSel.innerHTML = '<option value="">All tags</option>' + tags.map(t => `<option value="${escapeAttr(t)}">${escapeHtml(t)}</option>`).join('');
+    if (tags.includes(cur)) tagSel.value = cur;
+  }
+}
+
+function qbRender() {
+  const modal = document.getElementById('question-bank-modal');
+  if (!modal || modal.style.display === 'none') return;
+  qbPopulateFilterOptions();
+
+  const filters = qbCollectFilters();
+  const filtered = qbApplyFilters(qbWorking, filters);
+
+  const listEl = document.getElementById('qb-list');
+  if (filtered.length === 0) {
+    listEl.innerHTML = '<div class="qb-list-empty">No questions match your filters.</div>';
+  } else {
+    listEl.innerHTML = filtered.map((q, idx) => {
+      const typeLabel = TYPE_LABELS[q.type] || q.type;
+      const titleText = q.title || stripHtml(q.text).slice(0, 80) || '(untitled)';
+      const meta = [
+        `<span class="qb-tag type-${q.type}">${escapeHtml(typeLabel)}</span>`,
+        q.topic ? `<span class="qb-tag">${escapeHtml(q.topic)}</span>` : '',
+        q.difficulty ? `<span class="qb-tag diff-${q.difficulty}">${escapeHtml(q.difficulty)}</span>` : '',
+        q.archived ? `<span class="qb-tag archived-tag">archived</span>` : ''
+      ].filter(Boolean).join('');
+      const isSelected = q.id === qbSelectedId;
+      return `
+        <div class="qb-row ${isSelected ? 'selected' : ''} ${q.archived ? 'archived' : ''}" onclick="qbSelect('${escapeAttr(q.id)}')">
+          <div class="qb-num">#${idx + 1}</div>
+          <div class="qb-row-main">
+            <div class="qb-row-title">${escapeHtml(titleText)}</div>
+            <div class="qb-row-meta">${meta}</div>
+          </div>
+          <div class="qb-row-actions" onclick="event.stopPropagation()">
+            <button title="Edit" onclick="qbEdit('${escapeAttr(q.id)}')">Edit</button>
+            <button title="Duplicate" onclick="qbDuplicate('${escapeAttr(q.id)}')">Duplicate</button>
+            <button title="${q.archived ? 'Unarchive' : 'Archive'}" onclick="qbToggleArchive('${escapeAttr(q.id)}')">${q.archived ? 'Restore' : 'Archive'}</button>
+            <button title="Delete" onclick="qbDelete('${escapeAttr(q.id)}')">Delete</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // Preview panel
+  const preview = document.getElementById('qb-preview');
+  const sel = qbWorking.find(q => q.id === qbSelectedId);
+  if (!sel) {
+    preview.innerHTML = '<div class="qb-preview-empty">Select a question on the left to preview it.</div>';
+  } else {
+    preview.innerHTML = qbRenderPreview(sel);
+  }
+
+  // Status pill
+  const statusEl = document.getElementById('qb-status');
+  if (statusEl) {
+    const total = qbWorking.length;
+    const active = qbWorking.filter(q => !q.archived).length;
+    statusEl.textContent = `${active} active · ${total - active} archived` + (qbDirty ? ' · unsaved' : '');
+  }
+}
+
+function qbRenderPreview(q) {
+  const typeLabel = TYPE_LABELS[q.type] || q.type;
+  let body = '';
+  if (q.type === 'mc') {
+    body = '<div class="qb-preview-options">' + (q.options || []).map((opt, oi) => `
+      <div class="qb-preview-option ${oi === q.answer ? 'correct' : ''}">
+        <div class="qb-letter">${LETTERS[oi] || (oi + 1)}</div>
+        <span>${opt}</span>
+      </div>`).join('') + '</div>';
+  } else if (q.type === 'tf') {
+    body = `<div class="qb-preview-options">
+      <div class="qb-preview-option ${q.answer === true ? 'correct' : ''}"><div class="qb-letter">T</div><span>True</span></div>
+      <div class="qb-preview-option ${q.answer === false ? 'correct' : ''}"><div class="qb-letter">F</div><span>False</span></div>
+    </div>`;
+  } else if (q.type === 'fill') {
+    const display = q.display || (q.accepted && q.accepted[0]) || '';
+    body = `
+      <div class="qb-preview-option" style="opacity:0.7;"><div class="qb-letter">▢</div><span><em>${escapeHtml(q.placeholder || 'Student types here…')}</em></span></div>
+      <div class="qb-preview-answer"><strong>Correct:</strong> ${escapeHtml(display)}${q.accepted && q.accepted.length > 1 ? ' &nbsp; <span style="color:#64748b;">also accepts: ' + q.accepted.slice(1).map(escapeHtml).join(', ') + '</span>' : ''}</div>`;
+  }
+
+  const meta = [
+    `<span class="qb-tag type-${q.type}">${escapeHtml(typeLabel)}</span>`,
+    q.topic ? `<span class="qb-tag">${escapeHtml(q.topic)}</span>` : '',
+    q.subtopic ? `<span class="qb-tag">${escapeHtml(q.subtopic)}</span>` : '',
+    q.difficulty ? `<span class="qb-tag diff-${q.difficulty}">${escapeHtml(q.difficulty)}</span>` : '',
+    q.archived ? `<span class="qb-tag archived-tag">archived</span>` : '',
+    ...(q.tags || []).map(t => `<span class="qb-tag">#${escapeHtml(t)}</span>`)
+  ].filter(Boolean).join('');
+
+  return `
+    <h3>${escapeHtml(q.title || '(untitled)')}</h3>
+    <div class="qb-preview-meta">${meta}</div>
+    <div class="qb-preview-text">${q.text || ''}</div>
+    ${body}
+    <div class="qb-preview-actions">
+      <button class="pro-max-btn primary" onclick="qbEdit('${escapeAttr(q.id)}')">Edit</button>
+      <button class="pro-max-btn outline" onclick="qbDuplicate('${escapeAttr(q.id)}')">Duplicate</button>
+      <button class="pro-max-btn outline" onclick="qbToggleArchive('${escapeAttr(q.id)}')">${q.archived ? 'Restore' : 'Archive'}</button>
+      <button class="pro-max-btn danger" onclick="qbDelete('${escapeAttr(q.id)}')">Delete</button>
+    </div>`;
+}
+
+function qbSelect(id) {
+  qbSelectedId = id;
+  qbRender();
+}
+
+function qbToggleArchive(id) {
+  const q = qbWorking.find(x => x.id === id);
+  if (!q) return;
+  q.archived = !q.archived;
+  q.updatedAt = new Date().toISOString();
+  qbCommit(q.archived ? 'Question archived.' : 'Question restored.');
+}
+
+function qbDelete(id) {
+  const q = qbWorking.find(x => x.id === id);
+  if (!q) return;
+  if (!confirm('Delete "' + (q.title || stripHtml(q.text).slice(0, 60)) + '"? This cannot be undone.')) return;
+  qbWorking = qbWorking.filter(x => x.id !== id);
+  if (qbSelectedId === id) {
+    qbSelectedId = (qbWorking[0] && qbWorking[0].id) || null;
+  }
+  qbCommit('Question deleted.');
+}
+
+function qbDuplicate(id) {
+  const orig = qbWorking.find(x => x.id === id);
+  if (!orig) return;
+  const copy = JSON.parse(JSON.stringify(orig));
+  copy.id = qbGenerateId(copy.topic);
+  copy.title = (copy.title || stripHtml(copy.text).slice(0, 40)) + ' (copy)';
+  copy.archived = false;
+  copy.createdAt = new Date().toISOString();
+  copy.updatedAt = copy.createdAt;
+  // Insert directly after the original to keep grouping
+  const idx = qbWorking.findIndex(x => x.id === id);
+  qbWorking.splice(idx + 1, 0, normalizeQuestion(copy, idx + 1));
+  qbSelectedId = copy.id;
+  qbCommit('Question duplicated.');
+}
+
+function qbGenerateId(topic) {
+  const slug = slugifyForId(topic) || 'question';
+  // Suffix: short timestamp + random to keep ids stable across edits
+  const t = Date.now().toString(36);
+  const rand = Math.random().toString(36).slice(2, 6);
+  return slug + '-' + t + '-' + rand;
+}
+
+/* ── Editor modal ─────────────────────────────────── */
+function qbNewQuestion() {
+  qeOpen('create', null);
+}
+
+function qbEdit(id) {
+  const q = qbWorking.find(x => x.id === id);
+  if (!q) return;
+  qeOpen('edit', q);
+}
+
+function qeOpen(mode, q) {
+  qeMode = mode;
+  qeEditingId = q ? q.id : null;
+  document.getElementById('qe-title').textContent = mode === 'edit' ? 'Edit question' : 'New question';
+  document.getElementById('qe-subtitle').textContent = mode === 'edit'
+    ? 'Changes save back into the question bank when you press save.'
+    : 'Fill out the fields below. Validation runs on save.';
+
+  // Defaults
+  const t = q || { type: 'mc', options: ['', ''], answer: 0, accepted: [], tags: [] };
+  document.getElementById('qe-type').value = t.type || 'mc';
+  document.getElementById('qe-difficulty').value = t.difficulty || '';
+  document.getElementById('qe-topic').value = t.topic || '';
+  document.getElementById('qe-subtopic').value = t.subtopic || '';
+  document.getElementById('qe-titleinput').value = t.title || '';
+  document.getElementById('qe-tags').value = (t.tags || []).join(', ');
+  document.getElementById('qe-text').value = t.text || '';
+  document.getElementById('qe-accepted').value = (t.accepted || []).join(', ');
+  document.getElementById('qe-display').value = t.display || '';
+  document.getElementById('qe-placeholder').value = t.placeholder || '';
+
+  // Option draft for MC
+  if (t.type === 'mc') {
+    qeOptionDraft = (t.options || ['', '']).map((opt, i) => ({
+      text: opt || '',
+      correct: i === (typeof t.answer === 'number' ? t.answer : 0)
+    }));
+  } else {
+    qeOptionDraft = [{ text: '', correct: true }, { text: '', correct: false }];
+  }
+
+  // TF answer
+  qeTfAnswer = (t.type === 'tf' && typeof t.answer === 'boolean') ? t.answer : null;
+
+  qeRenderTypeSpecific();
+  qeClearErrors();
+  document.getElementById('question-editor-modal').style.display = 'flex';
+}
+
+function qeClose() {
+  document.getElementById('question-editor-modal').style.display = 'none';
+}
+
+function qeOnTypeChange() {
+  const newType = document.getElementById('qe-type').value;
+  if (newType === 'mc' && qeOptionDraft.length < 2) {
+    qeOptionDraft = [{ text: '', correct: true }, { text: '', correct: false }];
+  }
+  if (newType === 'tf' && qeTfAnswer == null) {
+    qeTfAnswer = true;
+  }
+  qeRenderTypeSpecific();
+}
+
+function qeRenderTypeSpecific() {
+  const type = document.getElementById('qe-type').value;
+  document.getElementById('qe-mc-fields').style.display = type === 'mc' ? '' : 'none';
+  document.getElementById('qe-tf-fields').style.display = type === 'tf' ? '' : 'none';
+  document.getElementById('qe-fill-fields').style.display = type === 'fill' ? '' : 'none';
+
+  if (type === 'mc') qeRenderOptions();
+  if (type === 'tf') {
+    document.getElementById('qe-tf-true').classList.toggle('checked', qeTfAnswer === true);
+    document.getElementById('qe-tf-false').classList.toggle('checked', qeTfAnswer === false);
+  }
+}
+
+function qeRenderOptions() {
+  const list = document.getElementById('qe-options-list');
+  list.innerHTML = qeOptionDraft.map((opt, i) => `
+    <div class="qe-option-row">
+      <span style="font-weight:700; color:#94a3b8; font-size:0.85rem; width: 18px;">${LETTERS[i] || (i + 1)}</span>
+      <input type="text" value="${escapeAttr(opt.text || '')}" placeholder="Option text (HTML allowed)" oninput="qeUpdateOption(${i}, this.value)" />
+      <span class="qe-correct ${opt.correct ? 'checked' : ''}" onclick="qeMarkCorrect(${i})">${opt.correct ? '✓ Correct' : 'Mark correct'}</span>
+      ${qeOptionDraft.length > 2 ? `<button type="button" class="qe-remove" onclick="qeRemoveOption(${i})" title="Remove option">✕</button>` : ''}
+    </div>`).join('');
+}
+
+function qeUpdateOption(i, val) {
+  if (qeOptionDraft[i]) qeOptionDraft[i].text = val;
+}
+
+function qeMarkCorrect(i) {
+  qeOptionDraft = qeOptionDraft.map((opt, idx) => Object.assign({}, opt, { correct: idx === i }));
+  qeRenderOptions();
+}
+
+function qeAddOption() {
+  if (qeOptionDraft.length >= 6) {
+    alert('Six options is the practical maximum.');
+    return;
+  }
+  qeOptionDraft.push({ text: '', correct: false });
+  qeRenderOptions();
+}
+
+function qeRemoveOption(i) {
+  if (qeOptionDraft.length <= 2) return;
+  const wasCorrect = qeOptionDraft[i].correct;
+  qeOptionDraft.splice(i, 1);
+  if (wasCorrect && qeOptionDraft.length > 0) qeOptionDraft[0].correct = true;
+  qeRenderOptions();
+}
+
+function qeSetTfAnswer(val) {
+  qeTfAnswer = val;
+  document.getElementById('qe-tf-true').classList.toggle('checked', val === true);
+  document.getElementById('qe-tf-false').classList.toggle('checked', val === false);
+}
+
+function qeClearErrors() {
+  const el = document.getElementById('qe-errors');
+  el.classList.remove('show');
+  el.innerHTML = '';
+}
+
+function qeShowErrors(errors) {
+  const el = document.getElementById('qe-errors');
+  el.innerHTML = '<strong>Could not save:</strong><ul>' + errors.map(e => `<li>${escapeHtml(e)}</li>`).join('') + '</ul>';
+  el.classList.add('show');
+}
+
+function qeBuildFromForm() {
+  const type = document.getElementById('qe-type').value;
+  const tags = document.getElementById('qe-tags').value.split(',').map(s => s.trim()).filter(Boolean);
+  const accepted = document.getElementById('qe-accepted').value.split(',').map(s => s.trim()).filter(Boolean);
+
+  const base = {
+    type,
+    topic: document.getElementById('qe-topic').value.trim(),
+    subtopic: document.getElementById('qe-subtopic').value.trim(),
+    title: document.getElementById('qe-titleinput').value.trim(),
+    difficulty: document.getElementById('qe-difficulty').value || '',
+    tags,
+    text: document.getElementById('qe-text').value.trim(),
+    options: [],
+    answer: undefined,
+    accepted: [],
+    display: '',
+    placeholder: '',
+    archived: false
+  };
+
+  if (type === 'mc') {
+    base.options = qeOptionDraft.map(o => o.text);
+    const correctIdx = qeOptionDraft.findIndex(o => o.correct);
+    base.answer = correctIdx >= 0 ? correctIdx : 0;
+  } else if (type === 'tf') {
+    base.answer = qeTfAnswer === true ? true : (qeTfAnswer === false ? false : undefined);
+  } else if (type === 'fill') {
+    base.accepted = accepted.map(s => s.toLowerCase());
+    base.display = document.getElementById('qe-display').value.trim();
+    base.placeholder = document.getElementById('qe-placeholder').value.trim();
+  }
+
+  return base;
+}
+
+function qeSave() {
+  qeClearErrors();
+  const built = qeBuildFromForm();
+
+  // Editor-specific friendly checks before delegating to validateQuestion
+  const friendly = [];
+  if (built.type === 'mc') {
+    if (built.options.some(o => !o || !o.trim())) friendly.push('All MC options must have text.');
+    if (qeOptionDraft.filter(o => o.correct).length !== 1) friendly.push('Mark exactly one option as the correct answer.');
+  }
+  if (built.type === 'tf' && typeof built.answer !== 'boolean') {
+    friendly.push('Choose True or False as the correct answer.');
+  }
+
+  const v = validateQuestion(built);
+  const allErrors = [...friendly, ...(v.valid ? [] : v.errors)];
+  if (allErrors.length) {
+    qeShowErrors(allErrors);
+    return;
+  }
+
+  const now = new Date().toISOString();
+  let saved;
+  if (qeMode === 'edit' && qeEditingId) {
+    const idx = qbWorking.findIndex(x => x.id === qeEditingId);
+    if (idx < 0) { qeShowErrors(['Original question no longer exists.']); return; }
+    const merged = Object.assign({}, qbWorking[idx], built, {
+      id: qbWorking[idx].id,
+      createdAt: qbWorking[idx].createdAt || now,
+      updatedAt: now
+    });
+    qbWorking[idx] = normalizeQuestion(merged, idx);
+    saved = qbWorking[idx];
+  } else {
+    const id = qbGenerateId(built.topic);
+    const newQ = normalizeQuestion(Object.assign({}, built, { id, createdAt: now, updatedAt: now }), qbWorking.length);
+    qbWorking.push(newQ);
+    saved = newQ;
+  }
+
+  // Validate uniqueness of ids before committing.
+  const ids = new Set();
+  for (const q of qbWorking) {
+    if (ids.has(q.id)) { qeShowErrors(['Duplicate question id detected: ' + q.id]); return; }
+    ids.add(q.id);
+  }
+
+  if (qbCommit(qeMode === 'edit' ? 'Question updated.' : 'Question created.')) {
+    qbSelectedId = saved.id;
+    qbRender();
+    qeClose();
+  }
+}
+
+/* ── Import / Export from the bank UI ─────────────── */
+function qbExport() {
+  // Export the full working bank (includes archived) so the teacher can
+  // restore their archive on another device. Uses the standard envelope.
+  const envelope = {
+    schemaVersion: QUESTION_SCHEMA_VERSION,
+    kind: 'questionBank',
+    exportedAt: new Date().toISOString(),
+    questions: cloneBank(qbWorking)
+  };
+  const blob = new Blob([JSON.stringify(envelope, null, 2)], { type: 'application/json' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `python_donow_questionBank_${Date.now()}.json`;
+  link.click();
+}
+
+function qbTriggerImport() {
+  document.getElementById('qb-import-input').click();
+}
+
+function qbImport(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const result = importQuestionBank(e.target.result);
+    if (!result.ok) {
+      alert('Question bank import failed:\n\n' + result.errors.slice(0, 10).join('\n')
+        + (result.errors.length > 10 ? '\n…and ' + (result.errors.length - 10) + ' more' : ''));
+      event.target.value = '';
+      return;
+    }
+    if (!confirm('Replace the current question bank with the imported one (' + result.questions.length + ' question(s))?')) {
+      event.target.value = '';
+      return;
+    }
+    qbWorking = cloneBank(result.questions);
+    qbSelectedId = (qbWorking[0] && qbWorking[0].id) || null;
+    qbCommit('Imported ' + result.questions.length + ' question(s).');
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+/* ════════════════════════════════════════════════════
+   PHASE 5 — DO NOW CREATOR UI
+   In-memory editor for one assignment at a time. The
+   list of bank questions on the left is read-only;
+   click + to add, click − to remove, ↑/↓ to reorder.
+   "Save draft" persists the current edit to localStorage
+   keyed by assignment id. "Publish" pushes to Firestore
+   and points activeAssignments/{class} at it so students
+   on that class load it on their next quiz.
+   ════════════════════════════════════════════════════ */
+let dncEditing = null;     // {id, title, classCode, questionIds, status, createdAt, ...}
+let dncIsDirty = false;
+
+function makeBlankDncDraft() {
+  const now = new Date().toISOString();
+  return normalizeAssignment({
+    id: '',
+    title: '',
+    classCode: activeClassLabel || '',
+    questionIds: [],
+    status: 'draft',
+    createdAt: now,
+    updatedAt: now
+  });
+}
+
+function openDoNowCreator() {
+  dncEditing = makeBlankDncDraft();
+  dncIsDirty = false;
+  document.getElementById('donow-creator-modal').style.display = 'flex';
+  dncRepopulateForm();
+  dncPopulateDraftSelect();
+  dncRender();
+}
+
+function closeDoNowCreator() {
+  if (dncIsDirty && !confirm('You have unsaved changes. Close anyway?')) return;
+  document.getElementById('donow-creator-modal').style.display = 'none';
+}
+
+function dncDirty() {
+  dncIsDirty = true;
+  dncReadFormIntoDraft();
+  dncUpdateStatusBar();
+}
+
+function dncReadFormIntoDraft() {
+  if (!dncEditing) return;
+  dncEditing.title = (document.getElementById('dnc-title').value || '').trim();
+  dncEditing.classCode = (document.getElementById('dnc-class').value || '')
+    .trim().toUpperCase().replace(/\s+/g, '');
+}
+
+function dncRepopulateForm() {
+  document.getElementById('dnc-title').value = dncEditing.title || '';
+  document.getElementById('dnc-class').value = dncEditing.classCode || '';
+}
+
+function dncPopulateDraftSelect() {
+  const sel = document.getElementById('dnc-draft-select');
+  const drafts = loadAssignmentDrafts();
+  const opts = ['<option value="">— New Do Now —</option>'].concat(
+    drafts.map(d => {
+      const status = d.status === 'published' ? ' (published)' : '';
+      const label = (d.title || '(untitled)') + ' — ' + (d.classCode || '?') + status;
+      return `<option value="${escapeAttr(d.id)}" ${dncEditing && d.id === dncEditing.id ? 'selected' : ''}>${escapeHtml(label)}</option>`;
+    })
+  );
+  sel.innerHTML = opts.join('');
+}
+
+function dncLoadFromSelect() {
+  const id = document.getElementById('dnc-draft-select').value;
+  if (!id) {
+    dncEditing = makeBlankDncDraft();
+  } else {
+    const drafts = loadAssignmentDrafts();
+    const found = drafts.find(d => d.id === id);
+    dncEditing = found ? normalizeAssignment(found) : makeBlankDncDraft();
+  }
+  dncIsDirty = false;
+  dncRepopulateForm();
+  dncRender();
+}
+
+function dncUpdateStatusBar() {
+  const pill = document.getElementById('dnc-status-pill');
+  const text = document.getElementById('dnc-status-text');
+  const count = document.getElementById('dnc-count-text');
+  const status = (dncEditing && dncEditing.status) || 'draft';
+  pill.className = 'dnc-status-pill ' + status;
+  pill.textContent = status;
+  if (status === 'published' && dncEditing.publishedAt) {
+    text.textContent = 'Published ' + new Date(dncEditing.publishedAt).toLocaleString() + (dncIsDirty ? ' · unsaved edits' : '');
+  } else {
+    text.textContent = dncIsDirty ? 'Unsaved changes.' : (dncEditing && dncEditing.updatedAt ? 'Saved ' + new Date(dncEditing.updatedAt).toLocaleString() : 'New draft.');
+  }
+  const n = (dncEditing && dncEditing.questionIds.length) || 0;
+  count.textContent = n + ' question' + (n === 1 ? '' : 's') + ' selected';
+}
+
+function dncRender() {
+  const modal = document.getElementById('donow-creator-modal');
+  if (!modal || modal.style.display === 'none') return;
+  if (!dncEditing) dncEditing = makeBlankDncDraft();
+
+  const search = (document.getElementById('dnc-bank-search')?.value || '').trim().toLowerCase();
+  const inSet = new Set(dncEditing.questionIds);
+
+  // Left pane: bank (active questions only — archived not shown)
+  const bankList = document.getElementById('dnc-bank-list');
+  const visible = activeQuestions.filter(q => {
+    if (!search) return true;
+    return (q.title || '').toLowerCase().includes(search)
+        || stripHtml(q.text || '').toLowerCase().includes(search)
+        || (q.topic || '').toLowerCase().includes(search);
+  });
+  if (visible.length === 0) {
+    bankList.innerHTML = '<div class="dnc-list-empty">No questions match.</div>';
+  } else {
+    bankList.innerHTML = visible.map((q, idx) => {
+      const typeLabel = TYPE_LABELS[q.type] || q.type;
+      const titleText = q.title || stripHtml(q.text).slice(0, 60) || '(untitled)';
+      const meta = [
+        `<span class="qb-tag type-${q.type}">${escapeHtml(typeLabel)}</span>`,
+        q.topic ? `<span class="qb-tag">${escapeHtml(q.topic)}</span>` : ''
+      ].filter(Boolean).join('');
+      const already = inSet.has(q.id);
+      return `
+        <div class="dnc-row ${already ? 'in-set' : ''}">
+          <div class="dnc-num">#${idx + 1}</div>
+          <div class="dnc-row-main">
+            <div class="dnc-row-title">${escapeHtml(titleText)}</div>
+            <div class="dnc-row-meta">${meta}</div>
+          </div>
+          <div class="dnc-row-actions">
+            ${already
+              ? `<button class="minus" onclick="dncRemoveQuestion('${escapeAttr(q.id)}')" title="Remove">−</button>`
+              : `<button onclick="dncAddQuestion('${escapeAttr(q.id)}')" title="Add to Do Now">+</button>`}
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // Right pane: selection (in order)
+  const selList = document.getElementById('dnc-selection-list');
+  const banksById = new Map(activeQuestions.map(q => [q.id, q]));
+  if (dncEditing.questionIds.length === 0) {
+    selList.innerHTML = '<div class="dnc-list-empty">No questions added yet. Click + on the bank to add.</div>';
+  } else {
+    selList.innerHTML = dncEditing.questionIds.map((id, i) => {
+      const q = banksById.get(id);
+      if (!q) {
+        return `
+          <div class="dnc-row" style="opacity:0.6;">
+            <div class="dnc-num">#${i + 1}</div>
+            <div class="dnc-row-main">
+              <div class="dnc-row-title">(missing question — ${escapeHtml(id)})</div>
+              <div class="dnc-row-meta"><span class="qb-tag archived-tag">no longer in bank</span></div>
+            </div>
+            <div class="dnc-row-actions">
+              <button class="minus" onclick="dncRemoveQuestion('${escapeAttr(id)}')" title="Remove">−</button>
+            </div>
+          </div>`;
+      }
+      const typeLabel = TYPE_LABELS[q.type] || q.type;
+      const titleText = q.title || stripHtml(q.text).slice(0, 60) || '(untitled)';
+      const meta = [
+        `<span class="qb-tag type-${q.type}">${escapeHtml(typeLabel)}</span>`,
+        q.topic ? `<span class="qb-tag">${escapeHtml(q.topic)}</span>` : ''
+      ].filter(Boolean).join('');
+      return `
+        <div class="dnc-row in-set">
+          <div class="dnc-num">#${i + 1}</div>
+          <div class="dnc-row-main">
+            <div class="dnc-row-title">${escapeHtml(titleText)}</div>
+            <div class="dnc-row-meta">${meta}</div>
+          </div>
+          <div class="dnc-row-actions">
+            <button class="move" onclick="dncMove('${escapeAttr(id)}', -1)" title="Move up">↑</button>
+            <button class="move" onclick="dncMove('${escapeAttr(id)}', 1)" title="Move down">↓</button>
+            <button class="minus" onclick="dncRemoveQuestion('${escapeAttr(id)}')" title="Remove">−</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  dncUpdateStatusBar();
+}
+
+function dncAddQuestion(id) {
+  if (!dncEditing) dncEditing = makeBlankDncDraft();
+  if (dncEditing.questionIds.includes(id)) return;
+  dncEditing.questionIds.push(id);
+  dncIsDirty = true;
+  dncRender();
+}
+
+function dncRemoveQuestion(id) {
+  if (!dncEditing) return;
+  dncEditing.questionIds = dncEditing.questionIds.filter(x => x !== id);
+  dncIsDirty = true;
+  dncRender();
+}
+
+function dncMove(id, delta) {
+  if (!dncEditing) return;
+  const arr = dncEditing.questionIds;
+  const idx = arr.indexOf(id);
+  if (idx < 0) return;
+  const target = idx + delta;
+  if (target < 0 || target >= arr.length) return;
+  const tmp = arr[target]; arr[target] = arr[idx]; arr[idx] = tmp;
+  dncIsDirty = true;
+  dncRender();
+}
+
+function dncClearSelection() {
+  if (!dncEditing || dncEditing.questionIds.length === 0) return;
+  if (!confirm('Remove all questions from this Do Now?')) return;
+  dncEditing.questionIds = [];
+  dncIsDirty = true;
+  dncRender();
+}
+
+function dncSaveDraft() {
+  dncReadFormIntoDraft();
+  if (!dncEditing.title) { alert('Give the Do Now a title before saving.'); return; }
+  if (!dncEditing.classCode) { alert('Set the class code before saving.'); return; }
+  if (!dncEditing.id) dncEditing.id = generateAssignmentId(dncEditing.classCode);
+  if (!dncEditing.createdAt) dncEditing.createdAt = new Date().toISOString();
+  dncEditing.updatedAt = new Date().toISOString();
+  // Don't downgrade a published assignment to draft when re-saving from
+  // the editor — preserve whatever status it currently has.
+  const status = dncEditing.status || 'draft';
+  const built = buildAssignmentFromBank(
+    Object.assign({}, dncEditing, { status }),
+    activeQuestions
+  );
+  upsertAssignmentDraft(built);
+  dncEditing = built;
+  dncIsDirty = false;
+  dncPopulateDraftSelect();
+  dncRender();
+  alert('Draft saved.');
+}
+
+function dncDeleteDraft() {
+  if (!dncEditing || !dncEditing.id) {
+    if (confirm('Discard this unsaved Do Now?')) {
+      dncEditing = makeBlankDncDraft();
+      dncIsDirty = false;
+      dncRepopulateForm();
+      dncRender();
+    }
+    return;
+  }
+  if (!confirm('Delete this draft from this device? Published copies in Firebase are not affected.')) return;
+  deleteAssignmentDraft(dncEditing.id);
+  dncEditing = makeBlankDncDraft();
+  dncIsDirty = false;
+  dncRepopulateForm();
+  dncPopulateDraftSelect();
+  dncRender();
+}
+
+async function dncPublish() {
+  dncReadFormIntoDraft();
+  const v = validateAssignment(dncEditing);
+  if (!v.valid) { alert('Cannot publish:\n\n' + v.errors.join('\n')); return; }
+  if (!firebaseReady || !db) {
+    alert('Firebase is not connected. The Do Now will be saved as a draft instead.');
+    dncSaveDraft();
+    return;
+  }
+  if (!dncEditing.id) dncEditing.id = generateAssignmentId(dncEditing.classCode);
+  if (!dncEditing.createdAt) dncEditing.createdAt = new Date().toISOString();
+  const built = buildAssignmentFromBank(
+    Object.assign({}, dncEditing, {
+      status: 'published',
+      updatedAt: new Date().toISOString(),
+      publishedAt: new Date().toISOString()
+    }),
+    activeQuestions
+  );
+  // Confirmation: this overwrites whatever Do Now was previously active for
+  // this class, which is exactly what the teacher usually wants but is worth
+  // calling out before pushing to students.
+  if (!confirm(`Publish "${built.title}" to class ${built.classCode}?\n\nStudents on that class will load this Do Now on their next quiz, replacing any previously published one.`)) return;
+  const result = await publishAssignmentToFirestore(built);
+  if (!result.ok) {
+    alert('Publish failed: ' + result.error + '\n\nThe draft has been kept locally.');
+    upsertAssignmentDraft(built);
+    dncEditing = built;
+    dncIsDirty = false;
+    dncPopulateDraftSelect();
+    dncRender();
+    return;
+  }
+  upsertAssignmentDraft(result.assignment);
+  dncEditing = result.assignment;
+  dncIsDirty = false;
+  dncPopulateDraftSelect();
+  dncRender();
+  alert('Published to ' + built.classCode + '.');
+}
+
+function dncPreviewAsStudent() {
+  dncReadFormIntoDraft();
+  if (!dncEditing || dncEditing.questionIds.length === 0) {
+    alert('Add at least one question to preview.');
+    return;
+  }
+  const banksById = new Map(activeQuestions.map(q => [q.id, q]));
+  const titleEl = document.getElementById('dnc-preview-title');
+  const subEl = document.getElementById('dnc-preview-sub');
+  const bodyEl = document.getElementById('dnc-preview-body');
+  titleEl.textContent = dncEditing.title || 'Do Now Preview';
+  subEl.textContent = (dncEditing.classCode ? 'Class ' + dncEditing.classCode + ' · ' : '')
+    + dncEditing.questionIds.length + ' question' + (dncEditing.questionIds.length === 1 ? '' : 's');
+
+  bodyEl.innerHTML = dncEditing.questionIds.map((id, i) => {
+    const q = banksById.get(id);
+    if (!q) return `<div class="dnc-preview-q"><div class="dnc-preview-q-num">Q${i + 1}</div><div class="dnc-preview-q-text">(missing — ${escapeHtml(id)})</div></div>`;
+    let body = '';
+    if (q.type === 'mc') {
+      body = (q.options || []).map((opt, oi) =>
+        `<div class="qb-preview-option ${oi === q.answer ? 'correct' : ''}"><div class="qb-letter">${LETTERS[oi] || (oi + 1)}</div><span>${opt}</span></div>`
+      ).join('');
+      body = '<div class="qb-preview-options">' + body + '</div>';
+    } else if (q.type === 'tf') {
+      body = `<div class="qb-preview-options">
+        <div class="qb-preview-option ${q.answer === true ? 'correct' : ''}"><div class="qb-letter">T</div><span>True</span></div>
+        <div class="qb-preview-option ${q.answer === false ? 'correct' : ''}"><div class="qb-letter">F</div><span>False</span></div>
+      </div>`;
+    } else if (q.type === 'fill') {
+      const display = q.display || (q.accepted && q.accepted[0]) || '';
+      body = `<div class="qb-preview-answer"><strong>Correct:</strong> ${escapeHtml(display)}</div>`;
+    }
+    return `<div class="dnc-preview-q">
+      <div class="dnc-preview-q-num">Q${i + 1} · ${escapeHtml(TYPE_LABELS[q.type] || q.type)}${q.topic ? ' · ' + escapeHtml(q.topic) : ''}</div>
+      <div class="dnc-preview-q-text">${q.text || ''}</div>
+      ${body}
+    </div>`;
+  }).join('');
+
+  document.getElementById('dnc-preview-overlay').classList.add('show');
+}
+
+function dncClosePreview() {
+  document.getElementById('dnc-preview-overlay').classList.remove('show');
 }
 
 function populateClassOptionsForClear() {
@@ -2326,11 +4995,29 @@ function populateClassOptionsForClear() {
 function dataExportJson() {
   const subs = window.__allSubmissions || [];
   if (subs.length === 0) { alert('No data to export.'); return; }
-  const json = JSON.stringify(subs, null, 2);
+  // Phase 2: strip any legacy `studentName` field so backups never leak a
+  // full surname. We keep the privacy-safe identity fields (studentId,
+  // firstName, lastInitial, displayName) and drop the raw full name.
+  const sanitised = subs.map(s => {
+    const copy = Object.assign({}, s);
+    if ('studentName' in copy) delete copy.studentName;
+    if (!copy.displayName) copy.displayName = getStudentDisplayName(s);
+    return copy;
+  });
+  // Phase 7: wrap the backup in a versioned envelope so it can be told
+  // apart from question-bank / assignment files. The importer still
+  // accepts a bare array for backwards compatibility with older backups.
+  const envelope = {
+    schemaVersion: SUBMISSION_BACKUP_SCHEMA_VERSION,
+    kind: 'submissionBackup',
+    exportedAt: new Date().toISOString(),
+    submissions: sanitised
+  };
+  const json = JSON.stringify(envelope, null, 2);
   const blob = new Blob([json], { type: 'application/json' });
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
-  link.download = `python_donow_backup_${Date.now()}.json`;
+  link.download = `python_donow_submissions_${Date.now()}.json`;
   link.click();
 }
 
@@ -2343,23 +5030,59 @@ function dataImportJson(event) {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = async (e) => {
+    let parsed;
+    try { parsed = JSON.parse(e.target.result); }
+    catch (err) {
+      alert('That file is not valid JSON.\n\n' + (err && err.message ? err.message : err));
+      event.target.value = '';
+      return;
+    }
+
+    // Phase 7: extract a submissions array from either shape, and reject
+    // wrong-kind files (question banks, assignments) with a clear message
+    // pointing the teacher at the right importer.
+    const detection = detectBackupKind(parsed);
+    if (detection.kind === 'questionBank') {
+      alert('This looks like a Question Bank file (kind="questionBank"). Use "Import Question Bank" instead.');
+      event.target.value = '';
+      return;
+    }
+    if (detection.kind === 'assignmentBackup') {
+      alert('This looks like an Assignment (Do Now) backup. Use "Import Assignments" instead.');
+      event.target.value = '';
+      return;
+    }
+    let data;
+    if (Array.isArray(parsed)) {
+      // Legacy shape: bare array of submissions.
+      data = parsed;
+    } else if (parsed && Array.isArray(parsed.submissions) && (!parsed.kind || parsed.kind === 'submissionBackup')) {
+      data = parsed.submissions;
+    } else {
+      alert('Could not recognise this file as a submission backup.\n\nExpected an array of submissions, or an object with kind="submissionBackup" and a "submissions" array.');
+      event.target.value = '';
+      return;
+    }
+
     try {
-      const data = JSON.parse(e.target.result);
-      if (!Array.isArray(data)) throw new Error("Invalid format");
-      
       const existing = JSON.parse(localStorage.getItem('quizSubmissions') || '[]');
-      const existingSignatures = new Set(existing.map(s => s.studentName + '|' + s.submittedAt));
+      // Phase 2: signature uses studentId for new submissions and falls
+      // back to legacy studentName for older backups.
+      const sigOf = (s) => (s.studentId || s.studentName || s.displayName || '') + '|' + (s.submittedAt || '');
+      const existingSignatures = new Set(existing.map(sigOf));
       let addedCount = 0;
+      let skippedCount = 0;
       const merged = [...existing];
-      
+
       for (const item of data) {
-        if (!item.studentName || !item.submittedAt) continue;
-        const sig = item.studentName + '|' + item.submittedAt;
+        const hasIdentity = item && (item.studentId || item.studentName || item.displayName || item.firstName);
+        if (!hasIdentity || !item.submittedAt) { skippedCount++; continue; }
+        const sig = sigOf(item);
         if (!existingSignatures.has(sig)) {
           merged.push(item);
           existingSignatures.add(sig);
           addedCount++;
-          
+
           if (firebaseReady && db) {
             try {
                await db.collection('quizSubmissions').add(item);
@@ -2367,22 +5090,48 @@ function dataImportJson(event) {
           }
         }
       }
-      
+
       localStorage.setItem('quizSubmissions', JSON.stringify(merged));
-      alert(`Successfully imported ${addedCount} new submissions.`);
+      const skippedNote = skippedCount ? ` (${skippedCount} entries skipped — missing identity or submittedAt).` : '';
+      alert(`Imported ${addedCount} new submission(s).${skippedNote}`);
       openAdminPanel(); // Refresh UI
       closeDataManager();
     } catch (err) {
-      alert("Error reading JSON file. Make sure it's a valid backup format.");
+      alert('Could not import submissions: ' + (err && err.message ? err.message : err));
     }
     event.target.value = ''; // Reset file input
   };
   reader.readAsText(file);
 }
 
+// Phase 7: Sniff a parsed JSON file and report what kind of backup it is.
+// Used to reject mismatched files at the importer boundary with a clear
+// message instead of silently failing or partially applying.
+function detectBackupKind(parsed) {
+  if (parsed == null) return { kind: 'unknown' };
+  if (Array.isArray(parsed)) {
+    if (parsed.length === 0) return { kind: 'unknown' };
+    const first = parsed[0] || {};
+    if (first.submittedAt || first.perQuestion) return { kind: 'submissionBackup' };
+    if (first.questionIds && first.classCode) return { kind: 'assignmentBackup' };
+    if (first.type && (first.text || first.options || first.accepted != null || first.answer != null)) return { kind: 'questionBank' };
+    return { kind: 'unknown' };
+  }
+  if (typeof parsed === 'object') {
+    if (parsed.kind === 'submissionBackup' || Array.isArray(parsed.submissions)) return { kind: 'submissionBackup' };
+    if (parsed.kind === 'questionBank' || Array.isArray(parsed.questions)) return { kind: 'questionBank' };
+    if (parsed.kind === 'assignmentBackup' || Array.isArray(parsed.assignments)) return { kind: 'assignmentBackup' };
+  }
+  return { kind: 'unknown' };
+}
+
 async function dataClearAll() {
   if (!confirm("Are you sure you want to clear ALL data? This will delete all local submissions. If connected to Firebase, it will attempt to delete them there as well. We strongly recommend exporting a JSON backup first.")) return;
-  
+  // Phase 7: typed-token confirmation so an accidental Enter-press can't
+  // wipe every submission. The typed token has to match exactly.
+  const token = prompt('To confirm clearing ALL submissions, type DELETE ALL (in capitals).');
+  if (token !== 'DELETE ALL') { alert('Clear cancelled.'); return; }
+
   localStorage.removeItem('quizSubmissions');
   
   if (firebaseReady && db) {
@@ -2415,6 +5164,11 @@ async function dataClearClass() {
   
   const displayClass = c === '__UNTAGGED__' ? 'Untagged' : c;
   if (!confirm(`Are you sure you want to clear all submissions for class: ${displayClass}? We recommend exporting a JSON backup first.`)) return;
+  // Phase 7: typed-token confirmation. The token mirrors the class label
+  // so it doesn't auto-confirm if the teacher had a different class in
+  // mind a moment ago.
+  const token = prompt(`To confirm, type the class label exactly: ${displayClass}`);
+  if (token !== displayClass) { alert('Clear cancelled.'); return; }
   
   // Clear local
   const existing = JSON.parse(localStorage.getItem('quizSubmissions') || '[]');
@@ -2478,10 +5232,10 @@ function roundRect(ctx, x, y, w, h, r, fill, stroke) {
 }
 
 function generateStudentReport() {
-  const total  = QUESTIONS.length;
-  const score  = QUESTIONS.map((_, i) => checkCorrect(i)).filter(Boolean).length;
+  const total  = activeQuestions.length;
+  const score  = activeQuestions.map((_, i) => checkCorrect(i)).filter(Boolean).length;
   const pct    = Math.round(score / total * 100);
-  const wrong  = QUESTIONS.map((_, i) => i).filter(i => !checkCorrect(i));
+  const wrong  = activeQuestions.map((_, i) => i).filter(i => !checkCorrect(i));
   const dateStr = new Date().toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
   const scoreColor = pct >= 80 ? '#22c55e' : pct >= 60 ? '#f59e0b' : '#ef4444';
 
@@ -2525,7 +5279,8 @@ function generateStudentReport() {
   ctx.fillText('Python Basics Quiz — Do Now', PAD, 38);
   ctx.font = 'bold 16px "Segoe UI", sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,.95)';
-  ctx.fillText(classCode ? `${studentName}  ·  Class ${classCode}` : studentName, PAD, 62);
+  const reportName = getStudentDisplayName(studentIdentity);
+  ctx.fillText(classCode ? `${reportName}  ·  Class ${classCode}` : reportName, PAD, 62);
   ctx.font = '13px "Segoe UI", sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,.82)';
   ctx.fillText('Casting · Data Types · Print · Syntax & Logic Errors · Input', PAD, 82);
@@ -2567,7 +5322,7 @@ function generateStudentReport() {
   ['#', 'Type', 'Topic / Question', 'Your Answer', 'Correct Answer', 'Result'].forEach((h, i) => ctx.fillText(h, colX[i], y + 25));
   y += TBL_HEAD_H;
 
-  QUESTIONS.forEach((q, qi) => {
+  activeQuestions.forEach((q, qi) => {
     const correct = checkCorrect(qi);
     roundRect(ctx, PAD, y, W - PAD * 2, TBL_ROW_H, 0, qi % 2 === 0 ? '#fff' : '#f8fafc', null);
     ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
@@ -2613,7 +5368,7 @@ function generateStudentReport() {
     y += 18;
 
     wrong.forEach(qi => {
-      const q = QUESTIONS[qi];
+      const q = activeQuestions[qi];
       roundRect(ctx, PAD, y, W - PAD * 2, WRONG_ROW_H, 10, '#fff', '#fecaca');
       ctx.fillStyle = '#ef4444';
       ctx.fillRect(PAD, y, 5, WRONG_ROW_H);
@@ -2640,13 +5395,15 @@ function generateStudentReport() {
   ctx.fillRect(PAD, y, W - PAD * 2, 1);
   y += 14;
   ctx.fillStyle = '#94a3b8'; ctx.font = '12px "Segoe UI", sans-serif';
-  ctx.fillText(`${studentName}  ·  Python Do Now Quiz`, PAD, y + 12);
+  ctx.fillText(`${reportName}  ·  Python Do Now Quiz`, PAD, y + 12);
   ctx.textAlign = 'right';
   ctx.fillText(`Score: ${score}/${total} (${pct}%)  ·  ${dateStr}`, W - PAD, y + 12);
   ctx.textAlign = 'left';
 
-  // Download
-  const safeName = studentName.replace(/[^a-z0-9]+/gi, '_');
+  // Download. Filename uses the privacy-safe display ("Jane S.") or the
+  // opaque studentId — never a full surname.
+  const idForFile = (studentIdentity && studentIdentity.studentId) || '';
+  const safeName = (reportName.replace(/[^a-z0-9]+/gi, '_') || idForFile.replace(/[^a-z0-9]+/gi, '_') || 'student');
   const link = document.createElement('a');
   link.download = `python_quiz_${safeName}_${Date.now()}.png`;
   link.href = canvas.toDataURL('image/png');
